@@ -6,7 +6,9 @@ Le **[manuscrit](OUVRAGE.md)** suit un parcours fictif en santé mentale, de l'h
 
 ### Deuxième édition en préparation
 
-*Concevoir, piloter et sécuriser le système d'information hospitalier* réunira les deux textes et approfondira la sécurité des soins, des données et des services numériques. Le plan ci-dessous présente les **51 chapitres prévus**. Il ne constitue pas un décompte des chapitres terminés. Le PDF de lecture sera publié après assemblage du manuscrit.
+*Concevoir, piloter et sécuriser le système d'information hospitalier* approfondit la sécurité des soins, des données et des services numériques. Le manuscrit de travail est assemblé dans [`livre/`](livre/) : il comprend les **51 chapitres**, huit parties, une conclusion, des annexes et un lexique. Il reste à relire et à valider avant publication. [Télécharger le PDF de travail](SIH_manuscrit_travail.pdf).
+
+Le PDF est produit à partir des sources Markdown avec `python3 build_pdf.py` ; Pandoc et Google Chrome ou Chromium doivent être installés.
 
 | Partie | Chapitres |
 |---|---|
