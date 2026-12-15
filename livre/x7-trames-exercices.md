@@ -272,15 +272,18 @@ La connexion de s.joseph n'est pas une simple question d'hygiène : quelqu'un a 
 
 | Délai | Action | Acteur |
 |---|---|---|
-| 3 h 25 à 3 h 40 | Isoler du réseau les serveurs touchés, sans les éteindre ; couper l'accès aux sauvegardes | Technicien d'astreinte |
+| 3 h 25 à 3 h 40 | Ouvrir la main courante, protéger les sauvegardes et appliquer le confinement prévu au plan local avec les équipes de soins | Astreintes technique et clinique |
 | 3 h 30 | Prévenir l'astreinte de direction et l'astreinte DSI ou RSSI | Technicien d'astreinte |
-| 3 h 45 | Déclencher les procédures dégradées aux urgences et dans les unités | Cadre de nuit, astreinte de direction |
-| 4 h 00 | Décider la coupure d'Internet et des liaisons avec le GHT | Astreinte de direction, sur avis DSI |
-| 4 h 30 | Réunir la cellule de crise et ouvrir la main courante | Directeur ou son représentant |
-| Matinée | Signaler à l'ARS et au CERT Santé, alerter le prestataire de réponse et l'assureur | RSSI et direction |
-| Sous 72 h | Notifier la CNIL en cas de violation de données | DPO |
+| Sans délai dès qualification de la gravité | Signaler l'incident grave par le circuit sanitaire national et prévenir les partenaires concernés | Direction et RSSI |
+| 3 h 45 | Confirmer le passage en mode dégradé aux urgences et dans les unités | Cadre de nuit, astreinte de direction |
+| 4 h 00 | Arbitrer les liaisons à maintenir en fonction des besoins de soins et des relais disponibles | Direction, soignants et DSI |
+| 4 h 30 | Réunir la cellule élargie, vérifier les alertes et les contacts de secours | Directeur ou son représentant |
+| Matinée | Confirmer la mobilisation du prestataire de réponse et prévenir l'assureur | RSSI et direction |
+| Sans tarder, si possible sous 72 h | Notifier la CNIL si la violation est susceptible d'engendrer un risque pour les personnes | Responsable du traitement avec le DPO |
 
-Plusieurs réflexes sont à proscrire. Éteindre brutalement les machines fait perdre des éléments utiles à l'investigation ; on les isole du réseau, sauf consigne contraire des intervenants spécialisés. Restaurer immédiatement, sans avoir identifié le vecteur d'entrée ni les comptes compromis, expose à une réinfection. Se coordonner par la messagerie de l'établissement, potentiellement compromise, ou se connecter aux serveurs suspects avec un compte d'administrateur du domaine, revient à offrir de nouveaux identifiants à l'attaquant. Payer la rançon n'est pas recommandé par les autorités et ne garantit ni la restitution ni la non-publication des données. Les signalements à prévoir sont le signalement de l'incident grave de sécurité à l'ARS, traité avec le CERT Santé, que l'établissement doit effectuer sans délai ; la notification à la CNIL dans les 72 heures si une violation de données est avérée ou probable, ce qui est presque toujours le cas avec la double extorsion ; le signalement à l'ANSSI si l'entité relève d'un régime qui l'impose ; le dépôt de plainte ; la déclaration à l'assureur selon le contrat. Pour la continuité, la direction évalue avec le SAMU l'opportunité d'orienter certains patients vers d'autres établissements, et le déclenchement du plan blanc si l'activité est durablement compromise. Enfin, l'annuaire partagé impose d'associer immédiatement l'établissement de santé mentale : la coupure des liaisons et la réinitialisation des comptes le touchent directement, et il doit lui aussi basculer en mode dégradé (voir {{ch:incidents-crise}} et {{ch:cellule-de-crise}}).
+Le piège de cet exercice serait de décider une coupure générale avant de savoir comment les unités vont appeler du renfort ou recevoir les résultats urgents. Utiliser les canaux de crise prévus, faire préserver les preuves par les intervenants compétents et attendre la validation technique puis métier avant toute remise en service. Le paiement d'une rançon ne garantit ni la restitution ni la non-publication des données. La direction organise aussi la plainte, la déclaration à l'assureur et le signalement à l'ANSSI si le régime applicable l'exige.
+
+La perte de disponibilité peut à elle seule constituer une violation de données. Documenter chaque violation, même lorsqu'une notification n'est pas requise. Distinguer la notification de l'autorité de contrôle et l'information des personnes en cas de risque élevé, sous réserve des exceptions prévues par l'article 34 du RGPD. Pour la continuité, la direction évalue avec le SAMU l'opportunité d'orienter certains patients vers d'autres établissements et le déclenchement du plan blanc si l'activité est durablement compromise. L'annuaire partagé impose d'associer immédiatement l'établissement de santé mentale : la coupure des liaisons le touche directement (voir {{ch:incidents-crise}} et {{ch:cellule-de-crise}}).
 
 > **NOTE** — Ces exercices gagnent à être joués en équipe pluridisciplinaire, avec un minuteur et un observateur. Le corrigé compte moins que la discussion qu'il provoque entre soignants, informaticiens, directeurs et DPO, qui découvrent souvent à cette occasion qu'ils n'avaient pas la même lecture des priorités.
 

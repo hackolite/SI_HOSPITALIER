@@ -16,6 +16,12 @@ Le décret n° 2006-6 du 4 janvier 2006 a organisé la première procédure. Le 
 
 Ce régime a fait émerger un marché d'hébergeurs spécialisés et diffusé une culture contractuelle utile. Ses limites sont apparues avec le temps : instruction jugée longue, évaluation essentiellement documentaire, difficulté à suivre l'évolution d'une offre entre deux renouvellements, inadaptation aux chaînes de sous-traitance du cloud. Le consentement exprès du patient, exigé à l'origine, était difficile à recueillir et à tracer ; la loi de modernisation de notre système de santé de 2016 l'a remplacé par une information de la personne assortie d'un droit d'opposition pour motif légitime (rédaction à vérifier dans la version en vigueur).
 
+#### Que signifie « version 2 » dans un dossier ancien ?
+
+Un marché peut conserver l'expression « agrément version 2 » pour désigner une évolution du dossier d'instruction envisagée ou utilisée à l'époque. Ne pas confondre cette expression avec la deuxième version du référentiel de certification HDS publiée en 2024. Classer les pièces par nature : formulaire du candidat, décision administrative d'agrément, certificat émis par un organisme accrédité, puis contrat qui délimite la prestation achetée. La présence de « v2 » sur une pièce ne permet de déduire ni le régime applicable ni le périmètre couvert.
+
+**Scénario fictif.** Les achats retrouvent un ancien agrément dans le dossier d'un service d'archivage. Depuis sa délivrance, la société a changé de nom et confié la sauvegarde à un partenaire. La direction demande les certificats actuels des entités intervenantes, rapproche leur portée de la chaîne de prestations et conserve les anciennes pièces pour l'historique contractuel. Elle ne redépose pas le formulaire d'agrément numérique d'origine.
+
 #### La bascule vers la certification
 
 L'ordonnance n° 2017-27 du 12 janvier 2017 et le décret n° 2018-137 du 26 février 2018 ont substitué à l'agrément une certification, effective depuis le 1er avril 2018. L'État fixe un référentiel, des organismes certificateurs accrédités (par le COFRAC ou un organisme d'accréditation européen équivalent) auditent les hébergeurs sur pièces et sur site, et l'ANS publie la liste des hébergeurs certifiés. Le certificat est délivré pour trois ans, avec un audit de surveillance annuel, et énumère les activités couvertes. Des contrats anciens font encore référence à un agrément : ils doivent être revus.

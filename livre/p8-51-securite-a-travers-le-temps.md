@@ -1,8 +1,10 @@
 ## La sécurité du SI de santé à travers le temps
 
-Un quart de siècle sépare l'hôpital du début des années 2000, où la sécurité informatique se résumait souvent à un antivirus et à des sauvegardes sur bande, de l'établissement de 2026, tenu de signaler ses incidents, de certifier ses hébergeurs, d'exercer sa cellule de crise et de rendre compte de sa résilience. Ce chapitre prend du recul sur cette trajectoire. Ce n'est pas de l'histoire pour elle-même : comprendre ce qui a changé, ce qui a résisté et ce qui revient sous d'autres formes aide à décider aujourd'hui. Le chapitre dresse un état des lieux typique du début des années 2000, puis de la fin des années 2010, établit le bilan de 2026, propose des prospectives pour 2030-2035 et dégage les invariants qui traversent ces périodes. L'histoire générale de l'informatique et de la sécurité est retracée au {{ch:histoire-informatique-securite}} ; le regard porté ici est celui d'un établissement de santé, et plus précisément d'un établissement de santé mentale comme Mangot-Vulcin, dont les portraits successifs sont fictifs et composites.
+Au début des années 2000, la sécurité informatique de bien des hôpitaux se résumait à un antivirus et à des sauvegardes sur bande. En 2026, la direction doit aussi savoir quels incidents signaler, vérifier que les prestations d'hébergement soumises à certification sont couvertes et organiser des exercices de crise. Qu'est-ce qui a changé pour les équipes de soins ? Pour le comprendre, comparons les circuits de travail de 2002, de 2017-2018 et de 2026, avant d'examiner plusieurs scénarios pour 2030-2035. L'histoire générale de l'informatique et de la sécurité est retracée au {{ch:histoire-informatique-securite}}. Les portraits successifs d'un établissement de santé mentale comme Mangot-Vulcin sont fictifs et composites.
 
-### Le début des années 2000 : un état des lieux typique
+### 2002 : retrouver un dossier, prouver sa transmission
+
+**Scénario fictif.** Après la loi du 4 mars 2002, une personne demande directement les éléments de son dossier. Le bureau des entrées retrouve le séjour ; le secrétariat doit encore localiser le courrier signé et vérifier si un compte rendu reçu après la sortie est classé avec lui. L'établissement possède un index informatique de patients mais le délai de réponse dépend du circuit des pochettes, de la disponibilité des archives et de la trace des prêts. La première décision utile est d'attribuer à quelqu'un le rapprochement entre l'index et les pièces remises. Vingt ans plus tard, cette responsabilité subsiste lorsque les documents sont dispersés entre plusieurs logiciels.
 
 #### Une informatique de gestion qui gagne le soin
 
@@ -25,7 +27,7 @@ La sécurité est l'affaire de quelques techniciens consciencieux, rarement d'un
 
 Le droit, lui, progresse. La loi Informatique et Libertés de 1978, révisée en 2004 pour transposer la directive européenne de 1995, encadre les traitements de données de santé. La loi du 4 mars 2002 relative aux droits des malades ouvre l'accès direct au dossier médical, réaffirme le secret et pose le principe d'un hébergement encadré des données de santé, dont l'agrément est organisé par un décret de janvier 2006. Le décret du 15 mai 2007 relatif à la confidentialité des informations médicales impose l'usage de la carte de professionnel de santé ou d'un dispositif équivalent agréé, exigence longtemps appliquée de façon inégale. Les atteintes aux systèmes de traitement automatisé de données sont réprimées depuis la loi Godfrain de 1988. Le {{ch:cadre-juridique}} détaille ces textes. Le trait marquant de la période est l'écart entre un droit déjà exigeant et des pratiques artisanales : les obligations existent, les moyens et la culture pour les tenir beaucoup moins.
 
-### La fin des années 2010 : le verre à moitié plein, à moitié vide
+### 2017-2018 : des progrès qui ne se voient pas partout
 
 #### Le verre à moitié plein
 

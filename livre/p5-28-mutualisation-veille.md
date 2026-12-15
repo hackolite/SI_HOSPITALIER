@@ -131,48 +131,45 @@ Les délais de décision et de correction dépendent de la situation. Les valeur
 | Vulnérabilité critique non exploitée | Prochaine fenêtre mensuelle |
 | Autres vulnérabilités | Cycle normal de maintenance |
 
-L'étape de filtrage se prête à l'automatisation. Le script suivant, limité à la bibliothèque standard, lit un export local d'un flux RSS d'avis de sécurité, comme ceux que publie le CERT-FR, et ne retient que les avis qui citent un produit de l'inventaire.
+La première question du comité du lundi est souvent : « Qu'avons-nous reçu cette semaine ? » Poser aussi celle-ci : « Quelles décisions manquent encore sur les avis précédents ? » Le registre fictif ci-dessous distingue réception, affectation et décision. Un avis distribué à un groupe mais sans responsable désigné constitue une anomalie, même si sa date de revue n'est pas encore passée.
 
 ```python
-import re
-import xml.etree.ElementTree as ET
-from pathlib import Path
-
-INVENTAIRE: dict[str, list[str]] = {
-    "openssh": ["bastion d'administration", "serveurs Linux"],
-    "tomcat": ["portail de rendez-vous", "moteur d'interfaces"],
-    "postgresql": ["entrepôt de données"],
-    "vpn": ["passerelle d'accès distant des équipes mobiles"],
-}
-Avis = tuple[str, str, list[str]]
+from dataclasses import dataclass
+from datetime import date
 
 
-def actifs_concernes(texte: str, inventaire: dict[str, list[str]]) -> list[str]:
-    """Liste les actifs dont un mot-clé apparaît comme mot entier dans le texte."""
-    trouves: set[str] = set()
-    for mot, actifs in inventaire.items():
-        if re.search(rf"\b{re.escape(mot)}\b", texte, flags=re.IGNORECASE):
-            trouves.update(actifs)
-    return sorted(trouves)
+@dataclass(frozen=True)
+class Avis:
+    reference: str
+    responsable: str | None
+    echeance: date
+    decision: str | None = None
 
 
-def avis_pertinents(flux: Path, inventaire: dict[str, list[str]]) -> list[Avis]:
-    """Croise les éléments d'un flux RSS 2.0 avec l'inventaire des produits."""
-    retenus: list[Avis] = []
-    for item in ET.parse(flux).getroot().iter("item"):
-        titre = item.findtext("title", default="")
-        texte = f"{titre} {item.findtext('description', default='')}"
-        if actifs := actifs_concernes(texte, inventaire):
-            retenus.append((titre, item.findtext("link", default=""), actifs))
-    return retenus
+def relances(avis: list[Avis], jour: date) -> list[str]:
+    actions = []
+    for ligne in sorted(avis, key=lambda a: a.echeance):
+        if ligne.decision:
+            continue
+        if not ligne.responsable:
+            actions.append(f"{ligne.reference} : désigner un responsable")
+        elif ligne.echeance < jour:
+            retard = (jour - ligne.echeance).days
+            actions.append(
+                f"{ligne.reference} : {ligne.responsable}, retard {retard} j"
+            )
+    return actions
 
 
-if __name__ == "__main__":
-    for titre, lien, actifs in avis_pertinents(Path("avis-cert.xml"), INVENTAIRE):
-        print(f"{titre}\n  actifs : {', '.join(actifs)}\n  {lien}")
+registre = [
+    Avis("A12", "DSI", date(2026, 10, 1), "Contrat mis à jour"),
+    Avis("A13", "Biomédical", date(2026, 10, 2)),
+    Avis("A14", None, date(2026, 10, 9)),
+]
+print(*relances(registre, date(2026, 10, 5)), sep="\n")
 ```
 
-La correspondance par mots entiers évite les faux positifs grossiers, mais un filtrage par mots-clés reste approximatif : il ne connaît pas les versions et rate les produits désignés autrement. Il sert à trier, pas à conclure ; la qualification reste humaine. Le module `xml.etree` n'est pas conçu pour des documents XML hostiles : il convient pour un flux institutionnel téléchargé depuis une source de confiance, et la documentation de Python recommande une bibliothèque durcie pour les autres cas.
+Le 5 octobre, le comité doit donc demander au biomédical de statuer sur A13, en retard de trois jours, et attribuer A14 sans attendre le 9. A12 ne figure pas dans les relances. Cela prouve qu'une décision est inscrite, pas que l'avenant a été appliqué : pour le vérifier, le responsable du contrat doit encore rapprocher l'engagement et la prestation réalisée.
 
 > **NOTE** — Une veille de cinquante alertes par jour que personne ne lit est pire que pas de veille, car elle donne l'illusion d'être informé. Cinq sources traitées jusqu'à la décision valent mieux que trente sources archivées.
 
