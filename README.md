@@ -1,4 +1,14 @@
-# Pilotage SI, Data et IA en Santé Mentale : Guide terrain pour le Centre Hospitalier Maurice Despinoy (Mangot Vulcin)
+# Système d'information hospitalier — cas du Centre Hospitalier Maurice Despinoy
+
+## Ouvrage principal
+
+Le manuscrit pédagogique de travail est dans **[OUVRAGE.md](OUVRAGE.md)**. Il traite de gouvernance, parcours, architecture, applications, interopérabilité, identité, données, sécurité, continuité, projets, exploitation et IA, avec un cas fil rouge fictif ancré dans le contexte de Mangot-Vulcin.
+
+Le **[complément généraliste](COMPLEMENT_GENERALISTE.md)** approfondit l'organisation et les grands processus du SI hospitalier, notamment les admissions, le dossier et le médicament, les plateaux techniques, le financement, les infrastructures et les échanges. Il comprend des cas fictifs, des exercices corrigés et des outils de travail.
+
+Le manuscrit ne décrit pas le SI réel du CHMD : aucun audit ni inventaire interne n'a été fourni. Les scénarios sont pédagogiques et doivent être validés localement. Le sigle CHMV y est employé comme repère éditorial, pas comme dénomination juridique confirmée.
+
+## Guide terrain synthétique
 
 **Public** : chef de projet applicatif, Data ou IA, responsables métiers et partenaires du SI.
 
