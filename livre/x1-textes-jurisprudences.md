@@ -2,7 +2,7 @@
 
 Cette annexe rassemble, par domaine, les textes et décisions que les directions, DSI, RSSI, DPO et médecins DIM d'un établissement de santé mobilisent le plus souvent. Chaque tableau indique le texte, son objet et sa portée pratique, c'est-à-dire ce que l'établissement doit faire, décider ou pouvoir prouver. L'analyse détaillée figure au {{ch:cadre-juridique}} ; les normes et référentiels non juridiques sont traités au {{ch:corpus-normatif}}. Les références ont été arrêtées en décembre 2026 : lorsqu'un texte était en cours de transposition, de révision ou d'application progressive à cette date, la mention « à vérifier » le signale.
 
-> **NOTE** — Cette annexe est un outil de repérage, pas un avis juridique. Avant toute décision, consultez la version consolidée du texte sur Légifrance ou EUR-Lex (adresses en annexe {{ch:references}}) et faites valider l'interprétation par le service juridique, le DPO ou le conseil de l'établissement.
+> **NOTE** — Cette annexe est un outil de repérage, pas un avis juridique. Avant toute décision, consultez la version consolidée du texte sur Légifrance ou EUR-Lex (adresses dans l'{{ch:references}}) et faites valider l'interprétation par le service juridique, le DPO ou le conseil de l'établissement.
 
 ### Lire ces tableaux avec méthode
 
@@ -128,7 +128,9 @@ La règle des 20 ans connaît deux ajustements : pour un patient mineur, la cons
 | Code pénal, art. 226-13 | Violation du secret professionnel | Responsabilité individuelle des agents |
 | Code pénal, art. 226-16 et suivants | Infractions liées aux traitements de données | Défaut de sécurité, détournement de finalité |
 
-Les articles 323-1 et suivants répriment notamment l'accès ou le maintien frauduleux dans un système, l'entrave à son fonctionnement et l'introduction, la modification ou la suppression frauduleuse de données ; les peines sont aggravées lorsque le système appartient à l'État ou en cas de bande organisée, selon des modalités à vérifier dans la version en vigueur. La Cour de cassation a jugé en 2015, dans une affaire dite « Bluetouff », que se maintenir dans un système après avoir constaté qu'il était protégé, et y télécharger des données, pouvait être sanctionné même si l'accès initial résultait d'une faille. Depuis 2023, le Code des assurances subordonne l'indemnisation d'une perte liée à une cyberattaque au dépôt d'une plainte dans un délai bref, de l'ordre de 72 heures : la plainte fait donc partie des fiches réflexes ({{ch:cellule-de-crise}}).
+Les articles 323-1 et suivants répriment notamment l'accès ou le maintien frauduleux dans un système, l'entrave à son fonctionnement et l'introduction, la modification ou la suppression frauduleuse de données. La Cour de cassation a jugé en 2015, dans une affaire dite « Bluetouff », que se maintenir dans un système après avoir constaté qu'il était protégé, et y télécharger des données, pouvait être sanctionné même si l'accès initial résultait d'une faille.
+
+Pour les contrats et atteintes entrant dans le champ de l'article L12-10-1 du Code des assurances, le versement de l'indemnité est subordonné au dépôt d'une plainte au plus tard 72 heures après la connaissance de l'atteinte par la victime. Vérifier le champ du contrat, conserver le récépissé et déclarer séparément le sinistre à l'assureur. Ce délai ne se confond ni avec celui de la CNIL, ni avec le signalement sanitaire ({{ch:cellule-de-crise}}).
 
 ### Droit du travail et fonction publique hospitalière
 

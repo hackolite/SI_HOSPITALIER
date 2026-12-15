@@ -145,7 +145,7 @@ Un indicateur d'activité mesure ce que l'on fait ; un indicateur de résultat m
 | Identité | Contrôles réalisés | Taux de doublons créés |
 | Flux | Messages émis | Rejets non traités à 48 h |
 
-Les indicateurs de résultat ont leurs pièges. Les petits effectifs d'un établissement de santé mentale rendent les variations trompeuses : deux incidents au lieu d'un ne font pas une dégradation. Certains indicateurs punissent la transparence : une hausse des signalements traduit souvent une meilleure vigilance, non une menace accrue. Chaque fiche indicateur doit donc préciser son interprétation attendue et ses limites. L'annexe {{ch:tableau-de-bord-securite}} propose un tableau de bord complet, avec définitions, sources et destinataires.
+Les indicateurs de résultat ont leurs pièges. Les petits effectifs d'un établissement de santé mentale rendent les variations trompeuses : deux incidents au lieu d'un ne font pas une dégradation. Certains indicateurs punissent la transparence : une hausse des signalements traduit souvent une meilleure vigilance, non une menace accrue. Chaque fiche indicateur doit donc préciser son interprétation attendue et ses limites. L'{{ch:tableau-de-bord-securite}} propose un tableau de bord complet, avec définitions, sources et destinataires.
 
 ### Le rythme de l'amélioration
 

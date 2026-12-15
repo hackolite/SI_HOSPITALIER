@@ -66,26 +66,27 @@ La main courante est le journal chronologique de la crise. Elle consigne chaque 
 
 ```text
 02:47  Astreinte DSI   INFO  Alerte EDR : chiffrement sur 3 serveurs de fichiers
-02:55  Astreinte DSI   ACT   Isolement réseau des 3 serveurs (sans extinction)
-03:10  Adm. de garde   DEC   Niveau ALERTE ; appel DSI, RSSI, cadre de nuit
+02:50  Adm. de garde   DEC   Alerte DSI, RSSI, cadre de nuit ; incident grave
+02:55  Direction       ACT   Signalement initial ARS / CERT Santé
+03:10  Astreinte DSI   ACT   Confinement ciblé validé avec les soins et le biomédical
 03:40  RSSI            INFO  Comptes admin créés à 01:12 : compromission probable
-03:45  Dir. de crise   DEC   Niveau CRISE ; coupure liens GHT et accès distants
+03:45  Dir. de crise   DEC   Niveau CRISE ; repli concerté avec les sites du GHT
 03:50  Dir. de crise   DEC   Modes dégradés : urgences, pharmacie, laboratoire
-04:20  DSI             INFO  Copie hors ligne de J-1 intacte (vérifiée)
-05:00  RSSI            ACT   Signalement ARS / CERT Santé ; prestataire sollicité
+04:20  DSI             INFO  Copie hors ligne de J-1 disponible ; contrôles en cours
+05:00  RSSI            ACT   Signalement complété ; compte rendu au GHT
 08:00  Dir. de crise   DEC   Point presse reporté ; message interne n° 2 diffusé
 ```
 
 ### Fiches réflexes
 
-Chaque fiche tient sur une page une fois imprimée. Elle indique le déclencheur, les premières actions, les erreurs à éviter, les signalements et le critère de sortie. Les priorités de restauration s'appuient sur la cartographie applicative ({{ch:cartographie-applicative}}).
+Pour constituer le classeur de garde, reporter chaque fiche sur une page, avec les contacts locaux, le responsable de sa mise à jour et la date du dernier exercice. Elle indique le déclencheur, les premières actions, les erreurs à éviter, les signalements et le critère de sortie. Les priorités de restauration s'appuient sur la cartographie applicative ({{ch:cartographie-applicative}}).
 
 | Scénario | Premier décideur | Signalements à examiner |
 |---|---|---|
 | Rançongiciel | Administrateur de garde | ARS et CERT Santé, CNIL, plainte, assureur |
 | Panne réseau majeure | DSI d'astreinte | Opérateur, ARS si soins touchés |
 | Fuite de données | Directeur, DPO | Documenter le risque ; selon le cas, notifier la CNIL et informer les personnes |
-| Indisponibilité du DPI | DSI et direction des soins | Éditeur, ARS si durable |
+| Indisponibilité du DPI | DSI et direction des soins | Éditeur, signalement sanitaire sans délai si incident grave |
 | Alerte cyclonique | Directeur | Préfecture, ARS selon consignes |
 
 #### Rançongiciel

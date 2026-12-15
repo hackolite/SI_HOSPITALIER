@@ -121,9 +121,20 @@ La conformité à la protection des données coûte surtout du temps de délégu
 
 Les services en ligne déplacent les coûts plutôt qu'ils ne les suppriment : fédération des identités, journalisation des accès, contrôle des usages, revue contractuelle et plan de réversibilité. Une offre qualifiée SecNumCloud comporte généralement un surcoût par rapport à une offre standard, à mettre en regard du risque d'extraterritorialité. Les frais de sortie des données et les abonnements inutilisés appellent une discipline de pilotage financier qui manque encore dans la plupart des établissements.
 
+#### Deux options à chiffrer sans les compter deux fois
+
+**Scénario fictif.** Le CHA reçoit deux offres complémentaires. La première vise la prévention des fuites de données (DLP), la seconde la détection d'intrusions sur le réseau (IDS). L'une est déjà comprise en partie dans la suite bureautique ; l'autre peut relever du marché de surveillance. La direction demande donc une variante à périmètre constant et une ligne séparée pour le traitement des alertes. Le tableau suivant suppose que les deux options sont absentes du socle et mises en service dès la première année, avec un ETP chargé à 70 k€ par an.
+
+| Option | Mise en service | Charges annuelles hors personnel | Temps annuel | Total sur cinq ans |
+|---|---|---|---|---|
+| DLP : classement des documents, accompagnement, gestion des exceptions | 18 k€ | 12 k€ | 0,2 ETP | 148 k€ |
+| IDS : installation, maintenance et revue des alertes | 25 k€ | 15 k€ | 0,1 ETP | 135 k€ |
+
+Le calcul de la première ligne est 18 + 5 × (12 + 0,2 × 70) = 148 k€. Si le contrat existant couvre déjà les 12 k€ de licences annuelles, la dépense supplémentaire tombe à 88 k€, mais le temps de traitement des exceptions reste à financer. Si la surveillance managée inclut déjà le travail de revue de la seconde ligne, retrancher 35 k€ sur cinq ans, à condition de vérifier que les missions sont identiques. Les deux options sont exclues du total de base qui suit. Pour les inclure, on ajoute le coût **incrémental** justifié, pas le prix catalogue. Une exception urgente liée à la transmission d'un dossier médical exige aussi un interlocuteur joignable : la comparaison financière doit porter sur le même niveau de service.
+
 ### Consolider sur cinq ans
 
-Les fourchettes ne disent rien de la chronique des dépenses, qui intéresse pourtant la direction financière au premier chef. Le programme suivant reprend les valeurs centrales, ajoute une année de lancement et une durée de déploiement, puis consolide année par année. L'investissement est réparti uniformément sur le déploiement, le fonctionnement court dès la dernière année de déploiement et les ETP sont comptés dès le lancement.
+Les fourchettes ne disent rien de la chronique des dépenses, qui intéresse pourtant la direction financière au premier chef. Le programme suivant retient un scénario dans ces fourchettes et décompose le premier poste en deux lignes, gouvernance et sensibilisation. Il ajoute une année de lancement et une durée de déploiement, puis consolide année par année. L'investissement est réparti uniformément sur le déploiement, le fonctionnement court dès la dernière année de déploiement et les ETP sont comptés dès le lancement.
 
 ```python
 COUT_ETP = 70  # k€ chargés par ETP et par an, hypothèse à recaler

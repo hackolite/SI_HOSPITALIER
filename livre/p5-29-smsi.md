@@ -151,7 +151,7 @@ Le principe directeur est de contrôler une fois et de prouver plusieurs fois. U
 
 La norme exige de déterminer ce qui doit être surveillé et mesuré, par quelles méthodes, à quelle fréquence, par qui, et qui analyse les résultats. ISO/IEC 27004 distingue utilement les indicateurs de mise en œuvre (le dispositif existe-t-il, est-il déployé ?) et les indicateurs d'efficacité (produit-il l'effet attendu ?). Un taux de postes équipés d'EDR mesure la mise en œuvre ; un délai médian entre une alerte critique et sa qualification mesure l'efficacité. Un tableau de bord mûr combine les deux et réserve à la direction une poignée d'indicateurs d'efficacité, assortis de cibles et de tendances.
 
-Chaque indicateur fait l'objet d'une fiche qui en fixe la définition, la formule, la source, la fréquence, la cible et les destinataires. L'exemple suivant décrit un indicateur de restauration ; l'annexe {{ch:tableau-de-bord-securite}} en propose un jeu complet.
+Chaque indicateur fait l'objet d'une fiche qui en fixe la définition, la formule, la source, la fréquence, la cible et les destinataires. L'exemple suivant décrit un indicateur de restauration ; l'{{ch:tableau-de-bord-securite}} en propose un jeu complet.
 
 ```yaml
 indicateur: IND-07

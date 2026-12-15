@@ -202,7 +202,7 @@ Le plan de traitement traduit les décisions en actions : pour chaque risque à 
 
 #### Compétences, sensibilisation et mesure
 
-La norme demande de déterminer les compétences nécessaires, de s'assurer qu'elles sont acquises et d'en conserver la preuve. Pour un service d'hébergement, cela signifie une matrice des compétences des administrateurs, les attestations de formation, et une sensibilisation tracée de toutes les personnes du périmètre, y compris les intérimaires et les prestataires présents sur site. Les indicateurs, une dizaine pour un premier cycle, sont choisis pour mesurer l'efficacité des mesures clés (taux de restauration réussie, délai de correction des vulnérabilités critiques, part des comptes à privilèges revus) et reportés dans le tableau de bord décrit au {{ch:tableau-de-bord-securite}}.
+La norme demande de déterminer les compétences nécessaires, de s'assurer qu'elles sont acquises et d'en conserver la preuve. Pour un service d'hébergement, cela signifie une matrice des compétences des administrateurs, les attestations de formation, et une sensibilisation tracée de toutes les personnes du périmètre, y compris les intérimaires et les prestataires présents sur site. Les indicateurs, une dizaine pour un premier cycle, sont choisis pour mesurer l'efficacité des mesures clés (taux de restauration réussie, délai de correction des vulnérabilités critiques, part des comptes à privilèges revus) et reportés dans le tableau de bord décrit à l'{{ch:tableau-de-bord-securite}}.
 
 #### Audit interne et revue de direction
 

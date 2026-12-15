@@ -55,7 +55,7 @@ Le Centre Hospitalier Maurice Despinoy (CHMD), établissement public de santé m
 
 Pour les situations qui supposent des activités de médecine, chirurgie et obstétrique (urgences, bloc opératoire, stérilisation, laboratoire, imagerie), le livre utilise un établissement entièrement fictif, le Centre hospitalier des Alizés (CHA), de 650 lits, membre d'un « GHT fictif des Alizés » qui regroupe le CHA, un établissement de santé mentale et deux hôpitaux de proximité. Toute ressemblance avec un établissement ou un groupement existant serait fortuite. Les cyberattaques réelles évoquées ne le sont qu'à partir d'informations publiques, sans détail technique ni chiffre non établi.
 
-Les textes juridiques, référentiels, calendriers et programmes de financement évoluent vite ; ceux qui sont cités l'ont été en l'état de décembre 2026 et doivent être vérifiés dans leur version en vigueur avant toute décision. Les montants sont des ordres de grandeur indicatifs, à recaler sur devis. Ce livre ne remplace ni un avis juridique, ni une analyse clinique, ni un audit de sécurité.
+Décembre 2026 est la date de l'édition, pas une garantie d'actualité du droit. Les textes, référentiels, calendriers et programmes de financement cités n'ont pas tous pu être vérifiés en ligne. Avant toute décision, consultez leur version en vigueur et confirmez leur applicabilité à l'établissement. Les montants sont des ordres de grandeur indicatifs, à recaler sur devis. Ce livre ne remplace ni un avis juridique, ni une analyse clinique, ni un audit de sécurité.
 
 ### Conventions utilisées dans ce livre
 

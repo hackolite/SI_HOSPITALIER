@@ -39,7 +39,9 @@ Le registre (article 30) décrit pour chaque traitement finalités, personnes, d
 
 #### Violations de données personnelles
 
-Une violation est une atteinte à la sécurité entraînant destruction, perte, altération, divulgation ou accès non autorisé ; un rançongiciel qui chiffre le DPI sans exfiltration en est une, car la disponibilité est couverte. Le responsable notifie la CNIL dans les 72 heures après en avoir pris connaissance, sauf absence de risque, hypothèse rare en santé (article 33) ; la notification peut être complétée par étapes. Si le risque est élevé, les personnes sont informées dans les meilleurs délais (article 34), sauf chiffrement robuste des données, neutralisation ultérieure du risque ou effort disproportionné, auquel cas une communication publique s'y substitue. Toutes les violations, notifiées ou non, figurent dans un registre interne.
+Une violation est une atteinte à la sécurité entraînant destruction, perte, altération, divulgation ou accès non autorisé à des données personnelles. Un rançongiciel qui rend le DPI indisponible en est un exemple, même sans exfiltration. Toutes les violations, notifiées ou non, sont documentées avec leurs effets et les mesures prises. Sauf si un risque pour les droits et libertés des personnes est improbable, le responsable du traitement notifie l'autorité compétente, en France la CNIL, dans les meilleurs délais et, si possible, dans les 72 heures suivant la prise de connaissance (article 33). Il motive tout dépassement et peut compléter la notification par étapes.
+
+En cas de risque élevé, le responsable informe aussi les personnes concernées dans les meilleurs délais (article 34). Trois exceptions sont à distinguer : des protections déjà en place rendent les données incompréhensibles aux personnes non autorisées ; des mesures ultérieures écartent la probabilité de matérialisation du risque élevé ; ou la communication individuelle demanderait des efforts disproportionnés. Dans ce dernier cas, une communication publique ou équivalente s'y substitue. Le chiffrement d'un support perdu peut protéger la confidentialité ; il ne résout pas le problème d'un dossier devenu indisponible pendant les soins.
 
 > **ATTENTION** — Le délai de 72 heures court dès que l'établissement a une certitude raisonnable qu'une violation a eu lieu, pas à la fin de l'enquête. Une astreinte de week-end qui « attend lundi pour prévenir le DPO » a consommé les deux tiers du délai.
 
@@ -122,10 +124,10 @@ Un même incident déclenche plusieurs obligations aux destinataires et délais 
 | Situation | Destinataire | Délai | Fondement |
 |---|---|---|---|
 | Incident grave de sécurité du SI | ARS, CERT Santé | Sans délai | CSP L1111-8-2 ; décret 2016-1214 |
-| Violation de données | CNIL | 72 h | RGPD, art. 33 |
+| Violation de données, sauf risque improbable | CNIL | Sans tarder, si possible sous 72 h | RGPD, art. 33 |
 | Violation à risque élevé | Personnes concernées | Meilleurs délais | RGPD, art. 34 |
 | Incident sur un SI essentiel (OSE) | ANSSI | Sans délai | Loi 2018-133 ; décret 2018-384 |
-| Incident important (NIS 2) | ANSSI | 24 h, 72 h, 1 mois | Directive 2022/2555, art. 23 |
+| Incident important (NIS 2, si applicable) | Autorité ou CSIRT désigné | 24 h, 72 h, puis un mois à compter de la notification | Directive 2022/2555, art. 23 |
 | Intrusion, extorsion | Police, gendarmerie, parquet | Plainte rapide | Code pénal |
 
 En outre-mer, un incident découvert un samedi soir en Martinique peut survenir en pleine nuit à Paris. L'exemple suppose que les trois obligations ont été qualifiées et que leurs points de départ coïncident. Ce n'est pas systématique : si l'établissement apprend plus tard l'existence d'une violation de données, il trace cette heure séparément. Le signalement sanitaire est immédiat, sans délai forfaitaire de préparation. Les échéances chiffrées sont des limites, jamais des temps d'attente. Le rapport final prévu par la directive NIS 2 se raisonne en mois calendaire à partir de la notification effective, avec un rapport d'avancement si l'incident se poursuit : on ne le déduit pas de la date de découverte.

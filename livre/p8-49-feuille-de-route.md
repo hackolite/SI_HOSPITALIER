@@ -13,6 +13,7 @@ Six principes guident la feuille de route. Découvrir avant de supposer : rien n
 | Jours 1-30 | Écouter, cadrer | Carte des acteurs, risques urgents | Direction |
 | Jours 31-60 | Cartographier, qualifier | Fiches applications et flux, registre | Comité SI |
 | Jours 61-90 | Tester | Comptes rendus d'exercice, plan d'actions | Directoire |
+| Jours 91-100 | Arbitrer | Décisions signées, moyens, dates de vérification | Direction |
 | Mois 4-12 | Consolider, livrer | Socle de sécurité, premiers projets | Comité SI |
 | Années 2-3 | Structurer, durer | Schéma directeur, SMSI proportionné | Instances, GHT |
 
@@ -58,13 +59,25 @@ La posture de sécurité est évaluée avec une grille publique plutôt qu'avec 
 
 Le troisième mois éprouve ce que les deux premiers ont décrit. Un exercice sur table simule une indisponibilité du dossier patient pendant quarante-huit heures ; la restauration d'une application critique est réalisée dans un environnement isolé et chronométrée ; un parcours est testé avec ses exceptions. Les écarts sont documentés et les résultats présentés aux instances. Un cas d'usage numérique ou d'intelligence artificielle n'est qualifié que si le problème est avéré, le périmètre autorisé et les contrôles disponibles.
 
-**Scénario fictif — Mangot-Vulcin.** L'équipe restaure la base du dossier patient et son serveur applicatif sur une infrastructure isolée. La base est restaurée en cinq heures, mais l'application refuse de démarrer : le serveur de licences et un certificat se trouvent sur une machine exclue du périmètre de sauvegarde, et la procédure de l'éditeur date d'une version antérieure. Le support de l'éditeur, installé en métropole, ferme à 18 h heure de Paris, soit 13 h en Martinique en hiver : chaque échange perd une demi-journée. La première connexion validée intervient trente et une heures après le début de l'exercice, pour un objectif de reprise annoncé de huit heures. Le constat est sévère, mais il a été fait pendant un exercice et non pendant une crise. Le plan de correction élargit le périmètre de sauvegarde, réécrit la procédure avec l'éditeur et renégocie une plage de support adaptée au fuseau horaire ; un nouveau test est programmé trois mois plus tard (voir {{ch:sauvegarde-restauration}}).
+**Scénario fictif — Mangot-Vulcin.** L'équipe restaure la base du dossier patient en cinq heures sur une infrastructure isolée. À la septième heure, la connexion depuis l'unité d'hospitalisation fonctionne. Le cadre du CMP signale pourtant que plusieurs rendez-vous déplacés depuis la veille ont repris leur ancienne date. Pendant l'exercice, deux secrétariats ont tenu des listes de repli distinctes et personne n'a reçu mission de les rapprocher avec l'agenda restauré. La reprise n'est validée qu'à la trente et unième heure, pour une cible de huit heures. Le compte rendu distingue les sept heures de rétablissement technique des vingt-quatre heures consacrées à rendre le service de nouveau utilisable sans ambiguïté. Le plan de correction prévoit une fiche de changement numérotée, un responsable du rapprochement par secteur et une validation commune par les deux secrétariats. Un nouvel exercice est programmé trois mois plus tard (voir {{ch:sauvegarde-restauration}}).
 
 #### Un premier exercice de crise cyber
 
 Un exercice sur table de trois heures simule un rançongiciel découvert un vendredi à 22 h. Il ne teste pas la technique mais la décision : qui est prévenu, par quel moyen si la messagerie est chiffrée, qui décide de couper les accès Internet, comment les unités travaillent sans dossier, qui signale l'incident à l'ARS et au CERT Santé, qui parle aux équipes et à la presse. La main courante de l'exercice devient la première version des fiches réflexes. Le {{ch:incidents-crise}} détaille le déroulement d'une crise réelle.
 
 **Livrables.** Comptes rendus d'exercice ; plan de correction avec responsables et dates ; décision argumentée de lancer, différer ou arrêter les initiatives en cours.
+
+### Jours 91 à 100 : obtenir une décision et une date de retour
+
+Au matin du centième jour, la direction doit pouvoir ouvrir le registre et distinguer une mesure décidée d'une proposition. L'équipe ramène les constats du trimestre à quelques choix explicites. Chaque choix indique le coût de l'attente, le temps des professionnels à réserver, la personne habilitée à décider, la mesure provisoire et la date à laquelle une preuve sera présentée.
+
+| Constat fictif | Arbitrage à J100 | Preuve attendue |
+|---|---|---|
+| Deux agendas de repli divergents | Réserver deux demi-journées communes aux secrétariats ; différer l'extension à un autre CMP | À J120, rapprocher vingt changements fictifs sans perte ni doublon |
+| Remplaçants absents de la liste d'appel | Confier la mise à jour au cadre de garde et désigner un suppléant | À J110, joindre les deux équipes lors d'un exercice hors horaire de bureau |
+| Objectif de huit heures non tenu | Maintenir le dispositif papier et financer un second exercice complet | À J180, chronométrer de la panne simulée à la validation des deux agendas |
+
+Un test de rapprochement réussi à J120 ne clôt pas le risque de reprise : il ne mesure qu'une étape. La direction demande que le second exercice inclue au moins un rendez-vous annulé, un changement de lieu et une information arrivée après le début du rapprochement. Si les secrétariats terminent dans les huit heures mais que deux équipes ont reçu des listes différentes, la reprise reste refusée. Le procès-verbal consigne ce motif plutôt qu'un simple voyant rouge.
 
 ### Mois 4 à 12 : consolider, livrer, apprendre
 
@@ -136,13 +149,13 @@ Chaque indicateur clé dispose d'une fiche courte. L'exemple suivant montre qu'u
 ```yaml
 indicateur: restauration_application_critique
 question: "Savons-nous restaurer le dossier patient dans le délai convenu ?"
-definition: durée entre le déclenchement et la première connexion validée
+definition: durée entre la panne simulée et la validation commune des agendas
 cible: "8 heures au plus (objectif de reprise convenu avec les métiers)"
 frequence: trimestrielle
-source: procès-verbal de test signé par la DSI et le référent métier
+source: procès-verbal de test signé par la DSI et les deux secrétariats
 responsable: responsable de la production
 derniere_valeur: "31 heures (test du troisième mois, échec partiel)"
-prochaine_mesure: "sixième mois, après élargissement du périmètre"
+prochaine_mesure: "J180, après révision de la procédure de rapprochement"
 ```
 
 Les niveaux de maturité se lisent par preuves et non par une note : exploratoire quand un responsable et une procédure sont identifiés, structuré quand des contrôles et des revues sont planifiés, piloté quand les résultats sont mesurés, les exercices réalisés et l'amélioration démontrée. Le {{ch:maturite-amelioration}} détaille cette lecture.

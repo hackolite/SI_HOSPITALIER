@@ -108,7 +108,7 @@ Les congrès professionnels, les journées régionales organisées par les ARS e
 
 #### Les exercices comme formation
 
-L'exercice est la forme de formation la plus efficace pour la crise. Il se décline en exercice sur table de deux à trois heures, en simulation mobilisant la cellule de crise, en exercice technique de restauration. Organisé entre établissements d'un GHT ou à l'échelle régionale, il teste aussi les circuits d'alerte et la coordination entre structures. Le programme CaRE a encouragé leur généralisation, et l'ANSSI a publié un guide consacré à l'organisation d'exercices de crise cyber. La conduite de la crise est détaillée au {{ch:incidents-crise}} et des trames d'exercices sont proposées au {{ch:trames-exercices}}.
+L'exercice est la forme de formation la plus efficace pour la crise. Il se décline en exercice sur table de deux à trois heures, en simulation mobilisant la cellule de crise, en exercice technique de restauration. Organisé entre établissements d'un GHT ou à l'échelle régionale, il teste aussi les circuits d'alerte et la coordination entre structures. Le programme CaRE a encouragé leur généralisation, et l'ANSSI a publié un guide consacré à l'organisation d'exercices de crise cyber. La conduite de la crise est détaillée au {{ch:incidents-crise}} et des trames d'exercices sont proposées à l'{{ch:trames-exercices}}.
 
 ### Organiser une veille utile
 

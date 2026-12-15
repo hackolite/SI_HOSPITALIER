@@ -56,7 +56,7 @@ Dès que le titulaire traite des données personnelles pour le compte de l'étab
 
 La clause d'audit précise le préavis, le périmètre, la fréquence, la prise en charge des coûts et la possibilité de recourir à un prestataire qualifié. Elle prévoit aussi l'autorisation de tests techniques sur la solution, faute de quoi un test d'intrusion du titulaire est juridiquement délicat. À défaut d'audit sur site, demandez les certificats et rapports d'audit existants, mais lisez leur périmètre : une certification ISO 27001 peut ne couvrir que le siège social et non le centre de services qui administrera vos serveurs.
 
-> **ATTENTION** — Fixez un délai de notification des incidents de sécurité nettement inférieur à vos propres obligations : l'établissement doit notifier une violation de données à la CNIL dans les 72 heures et signaler sans délai les incidents graves aux autorités sanitaires. Un titulaire autorisé à vous prévenir « dans les meilleurs délais » vous mettra hors délai.
+> **ATTENTION** — Prévoyez un premier appel d'astreinte sans attendre le rapport technique. Les incidents graves du SI doivent être signalés sans délai aux autorités sanitaires. Pour les violations de données personnelles, les 72 heures de l'article 33 du RGPD concernent la notification à l'autorité lorsqu'elle est requise, non la transmission de l'alerte du prestataire à l'hôpital. Faites jouer le scénario un dimanche et demandez à chacun de noter l'heure du premier contact effectif.
 
 | Exigence | Pièce du dossier | Preuve attendue |
 |---|---|---|

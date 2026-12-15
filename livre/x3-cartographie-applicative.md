@@ -216,6 +216,8 @@ risques_ouverts: ["R-12 : dépendance SSO", "R-27 : réplication non testée"]
 - **Ignorer les données hors applications** — tableurs critiques, bases locales et partages réseau portent parfois des informations vitales sans propriétaire.
 - **Diffuser largement** — publier la cartographie sur l'intranet revient à offrir à un attaquant la carte des points faibles.
 
+#### Liste de contrôle avant validation
+
 - [ ] Chaque application a un propriétaire métier qui a validé ses besoins DICP et sa classe de reprise.
 - [ ] Les dépendances vers le socle sont renseignées et leur cohérence de RTO est vérifiée.
 - [ ] Chaque flux critique a un responsable de supervision et un délai de détection des rejets.

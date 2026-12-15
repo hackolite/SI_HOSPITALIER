@@ -301,7 +301,7 @@ Avant la signature, puis à chaque renouvellement, la grille se complète d'une 
 - [ ] Localisation des données, des sauvegardes et des lieux d'administration précisée au contrat.
 - [ ] Transferts possibles hors EEE et risques extraterritoriaux analysés dans l'AIPD.
 - [ ] Clauses de l'article 28 du RGPD et clauses minimales du CSP présentes.
-- [ ] Notification des incidents compatible avec les obligations de l'établissement (72 h CNIL, signalement à l'ARS).
+- [ ] Circuit d'alerte du prestataire testé, y compris la nuit, pour permettre le signalement sans délai des incidents graves et les notifications de violations lorsqu'elles sont requises.
 - [ ] Droit d'audit, y compris par un prestataire mandaté.
 - [ ] Plan de réversibilité, formats, prix et durée d'assistance fixés.
 - [ ] Journaux exportables vers le SIEM, liaisons redondantes et mode dégradé testés.
