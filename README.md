@@ -8,7 +8,9 @@ Le **[manuscrit](OUVRAGE.md)** suit un parcours fictif en santé mentale, de l'h
 
 *Concevoir, piloter et sécuriser le système d'information hospitalier* approfondit la sécurité des soins, des données et des services numériques. Le manuscrit de travail est assemblé dans [`livre/`](livre/) : il comprend les **51 chapitres**, huit parties, une conclusion, des annexes et un lexique. Il reste à relire et à valider avant publication. [Télécharger le PDF de travail](SIH_manuscrit_travail.pdf).
 
-Le PDF est produit à partir des sources Markdown avec `python3 build_pdf.py` ; Pandoc et Google Chrome ou Chromium doivent être installés.
+Le **sommaire cliquable** indique les pages des huit parties, des chapitres et des annexes. En tête de chaque chapitre, le lien « Sommaire » revient à la page correspondante. Les renvois courts dans le texte et les numéros des parties sont également cliquables.
+
+Pour recréer le PDF à partir de `livre/`, exécuter `python3 build_pdf.py` avec Pandoc 3, Chrome ou Chromium 131 ou plus récent, `pdfinfo` (Poppler), les polices DejaVu et Liberation Mono. Une première composition relève les pages des différentes sections ; la seconde inscrit ces numéros dans le sommaire et vérifie que la pagination reste stable.
 
 | Partie | Chapitres |
 |---|---|

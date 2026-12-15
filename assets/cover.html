@@ -1,73 +1,59 @@
 <section class="cover">
-  <svg class="cover-art" viewBox="0 0 1000 1414" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Réseau de données abstrait">
+  <header>
+    <b><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+      <path fill="currentColor" d="M12 1h8v11h11v8H20v11h-8V20H1v-8h11z"/>
+    </svg>Numérique en santé</b>
+    <span>2<sup>e</sup> édition</span>
+  </header>
+  <h1>Concevoir, piloter<br>et sécuriser<br>
+    <span>le système<br>d’information<br>hospitalier</span>
+  </h1>
+  <svg class="signal" viewBox="0 0 1000 460" fill="none" aria-hidden="true">
     <defs>
-      <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#071629"/>
-        <stop offset="0.56" stop-color="#102c4a"/>
-        <stop offset="1" stop-color="#111b3d"/>
+      <linearGradient id="flow">
+        <stop stop-color="#427bb7"/>
+        <stop offset=".48" stop-color="#35ebde"/>
+        <stop offset="1" stop-color="#7da8ff"/>
       </linearGradient>
-      <radialGradient id="glow">
-        <stop offset="0" stop-color="#37d2e8" stop-opacity=".42"/>
-        <stop offset="1" stop-color="#37d2e8" stop-opacity="0"/>
-      </radialGradient>
-      <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-        <path d="M48 0H0V48" fill="none" stroke="#8bdcf4" stroke-opacity=".08" stroke-width="1"/>
+      <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+        <circle cx="12" cy="12" r="1.5" fill="#a0cfff" opacity=".32"/>
       </pattern>
-      <linearGradient id="line" x1="0" y1="1" x2="1" y2="0">
-        <stop offset="0" stop-color="#34c8e5" stop-opacity=".08"/>
-        <stop offset=".5" stop-color="#64d8f3" stop-opacity=".68"/>
-        <stop offset="1" stop-color="#a78bfa" stop-opacity=".25"/>
-      </linearGradient>
+      <g id="stream" stroke="url(#flow)" stroke-width="1.5">
+        <path d="M-40 170C220 70 244 455 515 231S796 29 1040 129"/>
+        <path d="M-40 187C220 60 244 443 515 231S796 50 1040 121"/>
+        <path d="M-40 204C220 50 244 431 515 231S796 71 1040 113"/>
+        <path d="M-40 221C220 40 244 419 515 231S796 92 1040 105"/>
+        <path d="M-40 238C220 30 244 407 515 231S796 113 1040 97"/>
+        <path d="M-40 255C220 20 244 395 515 231S796 134 1040 89"/>
+        <path d="M-40 272C220 10 244 383 515 231S796 155 1040 81"/>
+        <path d="M-40 289C220 0 244 371 515 231S796 176 1040 73"/>
+      </g>
+      <g id="node">
+        <circle r="12" fill="#082c48" stroke="#54e6e2" stroke-width="2"/>
+        <circle r="5" fill="#d9ffff"/>
+      </g>
     </defs>
-    <rect width="1000" height="1414" fill="url(#background)"/>
-    <rect width="1000" height="1414" fill="url(#grid)"/>
-    <circle cx="760" cy="930" r="430" fill="url(#glow)"/>
-    <path d="M510 1414C575 1192 574 1061 677 928S891 748 1000 604V1414Z" fill="#121d44" opacity=".58"/>
-    <g fill="none" stroke="url(#line)" stroke-width="2">
-      <path d="M82 1037L204 915L302 977L392 818L506 882L604 707L731 768L828 594L953 657"/>
-      <path d="M116 1177L204 915L417 1117L506 882L652 1011L731 768L891 902L953 657"/>
-      <path d="M302 977L417 1117L604 707L652 1011L828 594L891 902L981 804"/>
-      <path d="M70 1274L204 915L392 818L506 882L731 768L953 657L991 525"/>
-      <path d="M302 977L506 882L828 594L953 657"/>
-      <path d="M116 1177L302 977L604 707L891 902"/>
-      <path d="M204 915L506 882L652 1011L953 657"/>
-      <path d="M392 818L417 1117L731 768L981 804"/>
-      <path d="M82 1037L302 977L604 707L828 594L991 525"/>
-      <path d="M70 1274L417 1117L652 1011L891 902L981 804"/>
-    </g>
-    <g fill="#071629" stroke="#72e1f4" stroke-width="4">
-      <circle cx="82" cy="1037" r="9"/><circle cx="116" cy="1177" r="7"/>
-      <circle cx="204" cy="915" r="13"/><circle cx="302" cy="977" r="8"/>
-      <circle cx="392" cy="818" r="10"/><circle cx="417" cy="1117" r="8"/>
-      <circle cx="506" cy="882" r="14"/><circle cx="604" cy="707" r="11"/>
-      <circle cx="652" cy="1011" r="8"/><circle cx="731" cy="768" r="12"/>
-      <circle cx="828" cy="594" r="15"/><circle cx="891" cy="902" r="9"/>
-      <circle cx="953" cy="657" r="13"/><circle cx="981" cy="804" r="7"/>
-      <circle cx="991" cy="525" r="8"/><circle cx="70" cy="1274" r="7"/>
-    </g>
-    <g fill="#b9a2ff">
-      <circle cx="204" cy="915" r="4"/><circle cx="506" cy="882" r="5"/>
-      <circle cx="731" cy="768" r="4"/><circle cx="828" cy="594" r="5"/>
-      <circle cx="953" cy="657" r="4"/>
-    </g>
-    <g fill="none" stroke="#83e4f6" stroke-opacity=".32">
-      <circle cx="506" cy="882" r="42"/><circle cx="506" cy="882" r="73"/>
-      <circle cx="828" cy="594" r="52"/><circle cx="828" cy="594" r="88"/>
-    </g>
-    <g fill="none" stroke="#bca7ff" stroke-opacity=".36" stroke-width="2">
-      <path d="M690 1150h12v-44h12v44h12v-68h12v68h12v-32h12v32h12v-92h12v92h12v-52h12v52h12"/>
-      <path d="M80 1320h48m18 0h26m20 0h70m18 0h46m18 0h30m18 0h80m18 0h48"/>
+    <rect width="1000" height="460" fill="url(#dots)"/>
+    <use href="#stream" opacity=".85"/>
+    <use href="#stream" transform="rotate(180 515 231)" opacity=".58"/>
+    <use href="#stream" transform="translate(0 32)" opacity=".3"/>
+    <path stroke="#77baff" stroke-width="1.5" opacity=".64"
+          d="M-5 365 114 239 235 315 338 157 515 231 672 91 820 228 1040 54
+             M-5 85 114 239 76 387 235 315 412 390 515 231 703 351 820 228 1010 340
+             M114 239 338 157 412 390 703 351 672 91 912 145 820 228 897 371 703 351"/>
+    <path stroke="#b8fff4" stroke-width="5" stroke-linejoin="round"
+          d="M0 239H213Q232 239 247 216T281 239H357L381 274 428 61 472 358
+             515 231H573Q599 231 624 191T682 188Q712 228 747 228H1000"/>
+    <use href="#node" x="114" y="239"/><use href="#node" x="235" y="315"/>
+    <use href="#node" x="338" y="157"/><use href="#node" x="412" y="390"/>
+    <use href="#node" x="515" y="231"/><use href="#node" x="672" y="91"/>
+    <use href="#node" x="703" y="351"/><use href="#node" x="820" y="228"/>
+    <use href="#node" x="912" y="145"/>
+    <g stroke="#78ffea" opacity=".6">
+      <circle cx="515" cy="231" r="26"/><circle cx="515" cy="231" r="39"/>
+      <circle cx="820" cy="228" r="24"/><circle cx="114" cy="239" r="24"/>
     </g>
   </svg>
-  <div class="cover-copy">
-    <div class="cover-kicker">Manuscrit de travail · Édition étendue</div>
-    <h1 class="cover-title">Concevoir,<br>piloter et sécuriser<br>le SI hospitalier</h1>
-    <div class="cover-subtitle">Systèmes d'information hospitaliers : des parcours de soins aux réseaux, aux données et à la résilience.</div>
-    <div class="cover-rule"></div>
-    <div class="cover-theme">RÉSEAU · DONNÉES · SÉCURITÉ DES SOINS</div>
-  </div>
-  <div class="cover-footer">
-    <span>51 chapitres · 8 parties · annexes</span>
-    <span>Décembre 2026</span>
-  </div>
+  <p class="subtitle">Parcours de soins, gouvernance des données<br>et résilience numérique à l’hôpital</p>
+  <footer><span>Manuscrit de travail</span><span>Décembre 2026</span></footer>
 </section>
