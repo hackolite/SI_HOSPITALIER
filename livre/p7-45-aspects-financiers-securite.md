@@ -27,7 +27,7 @@ Un chiffrage de sécurité n'est utile que s'il suit une grille unique, appliqu�
 
 La méthode range chaque dépense dans l'une de trois colonnes, puis la projette sur cinq ans, qui forment la quatrième dimension. L'investissement regroupe matériels, licences perpétuelles, prestations de mise en œuvre immobilisables et travaux ; il pèse sur le compte de résultat par les dotations aux amortissements. Le fonctionnement regroupe abonnements, maintenance, services managés, audits, certifications et assurance. Les ressources humaines comptent les équivalents temps plein (ETP) internes, valorisés à leur coût chargé, en distinguant créations de poste et redéploiements : seules les premières alourdissent la masse salariale, mais les secondes ont un coût d'opportunité, puisque le technicien affecté aux identités ne fait plus autre chose.
 
-Le coût complet s'écrit $C_5 = I + \sum_{a=1}^{5} (F_a + c \times E_a)$, où $I$ est l'investissement, $F_a$ le fonctionnement de l'année $a$, $E_a$ les ETP mobilisés et $c$ leur coût chargé annuel. La formule est triviale ; la discipline consiste à remplir chaque terme pour chaque projet.
+Le coût complet sur cinq ans s'écrit C₅ = I + somme, pour les années a = 1 à 5, de (Fₐ + c × Eₐ), où I est l'investissement, Fₐ le fonctionnement de l'année a, Eₐ les ETP mobilisés et c leur coût chargé annuel. La formule est triviale ; la discipline consiste à remplir chaque terme pour chaque projet.
 
 #### Horizon, fourchettes et surcoût imputable
 
