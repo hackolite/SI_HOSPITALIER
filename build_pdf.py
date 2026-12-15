@@ -1,190 +1,238 @@
 #!/usr/bin/env python3
-"""Assemble the extended SIH manuscript and render a print-ready PDF."""
+"""Compose the SIH book and resolve its printed contents in two passes."""
 
 from __future__ import annotations
 
 import argparse
+import json
+import os
 import re
 import shutil
 import subprocess
 import tempfile
+from dataclasses import dataclass
+from html import escape
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parent
-BOOK_DIR = ROOT / "livre"
-ASSETS_DIR = ROOT / "assets"
-TITLE = "Concevoir, piloter et sécuriser le système d'information hospitalier"
-CHAPTER_FILE = re.compile(r"p\d+-(\d+)-([a-z0-9-]+)\.md$")
-SECTION_FILE = re.compile(r"x\d+-([a-z0-9-]+)\.md$")
-PART_FILE = re.compile(r"p(\d+)-00-partie\.md$")
-CHAPTER_REF = re.compile(r"\{\{ch:([^}]+)\}\}")
-HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*$", re.MULTILINE)
+ASSETS = ROOT / "assets"
+TITLE = "Concevoir, piloter et sécuriser le système d’information hospitalier"
+REFERENCE = re.compile(r"\{\{ch:([^}]+)\}\}")
 
 
-def source_files() -> list[Path]:
-    files = sorted(BOOK_DIR.glob("*.md"))
-    if not files:
-        raise SystemExit(f"No Markdown files found in {BOOK_DIR}")
+def typography(text: str) -> str:
+    """Keep French punctuation and units attached without changing code."""
+    chunks = re.split(r"(```.*?```|`[^`\n]*`)", text, flags=re.DOTALL)
+    for i in range(0, len(chunks), 2):
+        prose = chunks[i].replace("« ", "«\u00a0")
+        prose = re.sub(r" (?=[:?!;%»])", "\u00a0", prose)
+        chunks[i] = re.sub(r"(?<=\d) (?=\d{3}\b|[kM]?€)", "\u00a0", prose)
+    return "".join(chunks)
 
-    chapters = {
-        int(match.group(1))
-        for path in files
-        if (match := CHAPTER_FILE.fullmatch(path.name))
-        and int(match.group(1)) > 0
+
+@dataclass(frozen=True)
+class Section:
+    slug: str
+    kind: str
+    label: str
+    title: str
+    body: str
+    contents_page: int
+
+    @property
+    def anchor(self) -> str:
+        return f"ref-{self.slug}"
+
+
+def read_book() -> list[Section]:
+    sections = []
+    chapters = []
+    contents_page = 1
+    for path in sorted((ROOT / "livre").glob("*.md")):
+        heading, body = path.read_text(encoding="utf-8").split("\n", 1)
+        title = typography(heading.lstrip("# ").replace("'", "’"))
+        if part := re.fullmatch(r"p(\d+)-00-partie", path.stem):
+            number = int(part[1])
+            contents_page = (number - 1) // 3 + 1
+            kind, slug = "part", f"partie-{number}"
+            label, title = title.split(" — ", 1)
+        elif chapter := re.fullmatch(r"p\d+-(\d+)-([\w-]+)", path.stem):
+            number = int(chapter[1])
+            chapters.append(number)
+            kind, slug, label = "chapter", chapter[2], f"Chapitre {number:02d}"
+        elif appendix := re.fullmatch(r"x([1-8])-([\w-]+)", path.stem):
+            letter = "ABCDEFGH"[int(appendix[1]) - 1]
+            kind, slug, label = "appendix", appendix[2], f"Annexe {letter}"
+        else:
+            kind, slug = "special", path.stem.split("-", 1)[1]
+            label = "Ouverture" if path.stem.startswith("f") else "Repères"
+        sections.append(Section(slug, kind, label, title, body, contents_page))
+
+    if chapters != list(range(1, 52)):
+        raise SystemExit("Numérotation des chapitres incorrecte : " + str(chapters))
+    if len({s.slug for s in sections}) != len(sections):
+        raise SystemExit("Identifiant de section en double.")
+    return sections
+
+
+def manuscript(sections: list[Section]) -> str:
+    targets = {s.slug: s for s in sections}
+    parts = [s for s in sections if s.kind == "part"]
+
+    def link(match: re.Match[str]) -> str:
+        target = targets.get(match[1])
+        if target is None:
+            raise SystemExit(f"Renvoi inconnu : {match[0]}")
+        label = target.label if target.kind != "special" else target.title
+        return f"[{label[:1].lower() + label[1:]}](#{target.anchor})"
+
+    documents = []
+    for section in sections:
+        level = "#" if section.kind == "part" else "##"
+        back = f"[{section.label}](#sommaire-{section.contents_page}){{.label}}"
+        body = REFERENCE.sub(link, typography(section.body))
+        body = re.sub(
+            r"^> \*\*(NOTE|ATTENTION|ASTUCE)\*\* — ",
+            lambda m: f"> [{m[1]}]{{.{m[1].lower()}}} ",
+            body,
+            flags=re.MULTILINE,
+        )
+        if section.kind == "part":
+            steps = " ".join(
+                f"[{p.label.split()[-1]}](#{p.anchor})"
+                + ("{.current}" if p == section else "")
+                for p in parts
+            )
+            body += f"\n\n::: progress\n\n{steps}\n\n:::\n"
+        documents.append(
+            f"::: {{#{section.anchor} .unit .{section.kind}}}\n\n"
+            f"{level} {back} {section.title}\n\n{body}\n\n:::"
+        )
+
+    result = subprocess.run(
+        [
+            "pandoc",
+            "--from=markdown+autolink_bare_uris",
+            "--to=html5",
+            "--wrap=none",
+            "--fail-if-warnings",
+        ],
+        input="\n\n".join(documents),
+        text=True,
+        capture_output=True,
+    )
+    if result.returncode:
+        raise SystemExit(result.stderr)
+    return result.stdout
+
+
+def contents(sections: list[Section], pages: dict[str, int]) -> str:
+    rows = []
+    for sheet in (1, 2, 3):
+        rows.append(
+            f'<nav id="sommaire-{sheet}"><h1>Sommaire'
+            f"<small>0{sheet} / 03</small></h1>"
+        )
+        for section in sections:
+            if section.contents_page != sheet:
+                continue
+            number = section.label.split()[-1] if section.kind != "special" else ""
+            if section.label == "Annexe A":
+                rows.append('<div class="group">Annexes</div>')
+            rows.append(
+                f'<a class="{section.kind}" href="#{section.anchor}">'
+                f"<b>{number}</b><span>{escape(section.title)}</span>"
+                f"<strong>{pages.get(section.anchor, '')}</strong></a>"
+            )
+        rows.append("</nav>")
+    return "".join(rows)
+
+
+def running_heads(sections: list[Section]) -> str:
+    rules = []
+    part = ""
+    for section in sections:
+        if section.kind == "part":
+            part = section.label
+            continue
+        label = section.label
+        if section.kind == "chapter":
+            label = f"{part}   /   {label}"
+        title = json.dumps(section.title, ensure_ascii=False)
+        rules.append(
+            f"#{section.anchor} {{ page: {section.anchor}; }}"
+            f"@page {section.anchor} {{"
+            f' @top-left {{ content: "{label}"; }}'
+            f" @top-right {{ content: {title}; }} }}"
+        )
+    return "\n".join(rules)
+
+
+def destinations(pdf: Path, sections: list[Section]) -> dict[str, int]:
+    result = subprocess.check_output(["pdfinfo", "-dests", pdf], text=True)
+    pages = {
+        name: int(page)
+        for page, name in re.findall(r'^\s*(\d+) .*?"(ref-[^"]+)"', result, re.M)
     }
-    expected = set(range(1, 52))
-    if chapters != expected:
-        missing = sorted(expected - chapters)
-        extra = sorted(chapters - expected)
-        raise SystemExit(f"Chapter coverage mismatch; missing={missing}, extra={extra}")
-    return files
-
-
-def prepare_documents(files: list[Path], temp_dir: Path) -> list[Path]:
-    targets: dict[str, tuple[str, str]] = {}
-    headings: dict[Path, tuple[str, bool, str]] = {}
-
-    for path in files:
-        content = path.read_text(encoding="utf-8")
-        match = HEADING.search(content)
-        if not match:
-            raise SystemExit(f"No Markdown heading found in {path.name}")
-
-        chapter = CHAPTER_FILE.fullmatch(path.name)
-        section = SECTION_FILE.fullmatch(path.name)
-        part = PART_FILE.fullmatch(path.name)
-        lexicon = path.name == "y0-lexique.md"
-        if chapter and int(chapter.group(1)) > 0:
-            number = int(chapter.group(1))
-            slug = chapter.group(2)
-            title = f"Chapitre {number:02d} — {match.group(2)}"
-            anchor = f"ref-{slug}"
-            headings[path] = (slug, True, anchor)
-            targets[slug] = (title, anchor)
-        elif section:
-            slug = section.group(1)
-            title = match.group(2)
-            anchor = f"ref-{slug}"
-            headings[path] = (slug, False, anchor)
-            targets[slug] = (title, anchor)
-        elif lexicon:
-            slug = "lexique"
-            title = match.group(2)
-            anchor = f"ref-{slug}"
-            headings[path] = (slug, False, anchor)
-            targets[slug] = (title, anchor)
-        elif part:
-            slug = f"partie-{part.group(1)}"
-            headings[path] = (slug, False, slug)
-
-    prepared: list[Path] = []
-    for path in files:
-        content = path.read_text(encoding="utf-8")
-
-        def link_reference(match: re.Match[str]) -> str:
-            slug = match.group(1)
-            if slug not in targets:
-                raise ValueError(f"{path.name}: unresolved chapter reference {slug!r}")
-            title, anchor = targets[slug]
-            return f"[{title}](#{anchor})"
-
-        try:
-            content = CHAPTER_REF.sub(link_reference, content)
-        except ValueError as error:
-            raise SystemExit(str(error)) from error
-
-        if path in headings:
-            slug, is_chapter, anchor = headings[path]
-            match = HEADING.search(content)
-            assert match is not None
-            if is_chapter:
-                chapter_match = CHAPTER_FILE.fullmatch(path.name)
-                assert chapter_match is not None
-                heading_title = (
-                    f"Chapitre {int(chapter_match.group(1)):02d} — {match.group(2)}"
-                )
-            else:
-                heading_title = match.group(2)
-            replacement = f"{match.group(1)} {heading_title} {{#{anchor}}}"
-            content = content[: match.start()] + replacement + content[match.end() :]
-
-        output = temp_dir / path.name
-        output.write_text(content, encoding="utf-8")
-        prepared.append(output)
-
-    return prepared
+    missing = {s.anchor for s in sections} - pages.keys()
+    if missing:
+        raise SystemExit(f"Destinations absentes du PDF : {sorted(missing)}")
+    return pages
 
 
 def build_pdf(output: Path) -> None:
-    pandoc = shutil.which("pandoc")
     chrome = shutil.which("google-chrome") or shutil.which("chromium")
-    if not pandoc:
-        raise SystemExit(
-            "Pandoc is required. Install it with your system package manager."
-        )
-    if not chrome:
-        raise SystemExit("Google Chrome or Chromium is required to render the PDF.")
+    if not chrome or not shutil.which("pandoc") or not shutil.which("pdfinfo"):
+        raise SystemExit("Installer Pandoc, Chrome ou Chromium et pdfinfo (Poppler).")
 
-    files = source_files()
+    sections = read_book()
+    book = manuscript(sections)
+    css = (ASSETS / "book.css").read_text(encoding="utf-8")
+    cover = (ASSETS / "cover.html").read_text(encoding="utf-8")
+    header = (
+        '<!doctype html><html lang="fr"><meta charset="utf-8">'
+        f"<title>{TITLE}</title><style>{css}\n{running_heads(sections)}</style>"
+        f"<body>{cover}"
+    )
+
     output = output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
-
-    with tempfile.TemporaryDirectory(prefix="sih-pdf-") as temp_name:
-        temp_dir = Path(temp_name)
-        documents = prepare_documents(files, temp_dir)
-        html_path = temp_dir / "manuscript.html"
-
+    with tempfile.TemporaryDirectory(dir=output.parent) as directory:
+        temp = Path(directory)
+        html = temp / "livre.html"
+        pdf = temp / "livre.pdf"
         command = [
-            pandoc,
-            "--from=markdown+header_attributes",
-            "--to=html5",
-            "--standalone",
-            "--toc",
-            "--toc-depth=2",
-            f"--metadata=title={TITLE}",
-            "--metadata=toc-title=Sommaire",
-            "--metadata=lang=fr-FR",
-            f"--css={ASSETS_DIR / 'book.css'}",
-            f"--include-before-body={ASSETS_DIR / 'cover.html'}",
-            "--output",
-            str(html_path),
-            *map(str, documents),
-        ]
-        subprocess.run(command, check=True)
-
-        profile = temp_dir / "chrome-profile"
-        chrome_command = [
             chrome,
             "--headless",
-            "--disable-gpu",
             "--disable-dev-shm-usage",
-            "--no-sandbox",
-            "--allow-file-access-from-files",
             "--no-pdf-header-footer",
-            f"--user-data-dir={profile}",
-            f"--print-to-pdf={output}",
-            html_path.as_uri(),
+            "--generate-pdf-document-outline",
+            f"--user-data-dir={temp / 'profile'}",
+            f"--print-to-pdf={pdf}",
+            html.as_uri(),
         ]
-        subprocess.run(chrome_command, check=True)
+        if hasattr(os, "geteuid") and os.geteuid() == 0:
+            command.insert(1, "--no-sandbox")
 
-    if not output.is_file() or output.stat().st_size < 100_000:
-        raise SystemExit(f"PDF output is missing or unexpectedly small: {output}")
-    print(f"Created {output} ({output.stat().st_size:,} bytes)")
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "-o",
-        "--output",
-        type=Path,
-        default=ROOT / "SIH_manuscrit_travail.pdf",
-        help="PDF output path (default: SIH_manuscrit_travail.pdf)",
-    )
-    args = parser.parse_args()
-    build_pdf(args.output)
+        pages: dict[str, int] = {}
+        for _ in range(2):
+            html.write_text(
+                header + contents(sections, pages) + book + "</body></html>",
+                encoding="utf-8",
+            )
+            pdf.unlink(missing_ok=True)
+            subprocess.run(command, check=True)
+            actual = destinations(pdf, sections)
+            if pages and actual != pages:
+                raise SystemExit("Pagination instable : vérifier le sommaire.")
+            pages = actual
+        pdf.replace(output)
+    print(f"PDF : {output} ({output.stat().st_size:,} octets)")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "-o", "--output", type=Path, default=ROOT / "SIH_manuscrit_travail.pdf"
+    )
+    build_pdf(parser.parse_args().output)
