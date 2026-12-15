@@ -1,12 +1,40 @@
 # Système d'information hospitalier — cas du Centre Hospitalier Maurice Despinoy
 
-## Ouvrage principal
+## Le livre et son complément
 
-Le manuscrit pédagogique de travail est dans **[OUVRAGE.md](OUVRAGE.md)**. Il traite de gouvernance, parcours, architecture, applications, interopérabilité, identité, données, sécurité, continuité, projets, exploitation et IA, avec un cas fil rouge fictif ancré dans le contexte de Mangot-Vulcin.
+Le **[manuscrit](OUVRAGE.md)** suit un parcours fictif en santé mentale, de l'hospitalisation au relais ambulatoire. Le **[complément généraliste](COMPLEMENT_GENERALISTE.md)** aborde les processus communs aux établissements de santé, des admissions à la facturation, avec des exercices corrigés.
 
-Le **[complément généraliste](COMPLEMENT_GENERALISTE.md)** approfondit l'organisation et les grands processus du SI hospitalier, notamment les admissions, le dossier et le médicament, les plateaux techniques, le financement, les infrastructures et les échanges. Il comprend des cas fictifs, des exercices corrigés et des outils de travail.
+### Deuxième édition en préparation
 
-Le manuscrit ne décrit pas le SI réel du CHMD : aucun audit ni inventaire interne n'a été fourni. Les scénarios sont pédagogiques et doivent être validés localement. Le sigle CHMV y est employé comme repère éditorial, pas comme dénomination juridique confirmée.
+*Concevoir, piloter et sécuriser le système d'information hospitalier* réunira les deux textes et approfondira la sécurité des soins, des données et des services numériques. Le plan ci-dessous présente les **51 chapitres prévus**. Il ne constitue pas un décompte des chapitres terminés. Le PDF de lecture sera publié après assemblage du manuscrit.
+
+| Partie | Chapitres |
+|---|---|
+| I — Comprendre le système d'information hospitalier | 1–6 : fondamentaux du SIH, histoire de l'informatique et de la sécurité, acteurs, parcours, cartographie des processus, architecture technique et modèle OSI |
+| II — Gouverner, financer et conduire le SIH | 7–12 : gouvernance et MOA/MOE, modèles de maturité, financement et coût complet, trajectoire, projets et adoption, achats et exploitation |
+| III — Applications, données et interopérabilité | 13–20 : identité, dossier et médicament, plateaux techniques, facturation et fonctions support, interopérabilité, infrastructures et dispositifs médicaux, données et pilotage, IA |
+| IV — Fondamentaux de la sécurité du SI de santé | 21–25 : DICP et risque, cadre juridique, corpus normatif, cryptographie, mots de passe et authentification |
+| V — Stratégie, organisation et management de la sécurité | 26–31 : stratégie, RSSI et instances, mutualisation et veille, SMSI, certification ISO 27001, appréciation des risques |
+| VI — Les grands projets de sécurité | 32–44 : PCA-PRA, IAM, sauvegarde, bloc d'accès, parc, traces, antivirus et détection, réseau, chiffrement, HDS et cloud, archivage, audits et conformité, gestion de crise |
+| VII — Économie, domaines connexes et territoire | 45–47 : aspects financiers, achats, projets, externalisation et droit, GHT |
+| VIII — Le cas Mangot-Vulcin dans la durée | 48–51 : cas fil rouge, feuille de route, maturité, la sécurité à travers le temps |
+| Annexes | Textes et jurisprudences, cellule de crise, cartographie applicative, tableau de bord sécurité, métriques de risque, affiche de bonnes pratiques, trames et exercices corrigés, références, sigles et lexique |
+
+Le livre ne décrit pas le SI réel du CHMD : aucun audit ni inventaire interne n'a été fourni. Les scénarios sont pédagogiques et doivent être validés localement. Le sigle CHMV y est employé comme repère éditorial, pas comme dénomination juridique confirmée.
+
+### Parcours de lecture consacré à la sécurité
+
+| Question de terrain | Chapitres prévus | Support de décision |
+|---|---|---|
+| Comment l'ouverture des systèmes a-t-elle modifié les risques pour les soins ? | 2, 6, 51 | Frise historique et carte des dépendances |
+| Comment traduire les besoins métier, le droit et les normes en exigences vérifiables ? | 1, 5–8, 21–25 | Grille de criticité et textes de référence |
+| Qui peut accepter un risque et avec quels moyens ? | 26–28, 31 | Mandat du RSSI, instances et registre des décisions |
+| Que faut-il démontrer pour faire vivre un SMSI et préparer une certification ISO 27001 ? | 29–31, 43 | Déclaration d'applicabilité, programme d'audit et revue de direction |
+| Comment protéger les services et reprendre les soins après une interruption ? | 32–44 | Scénarios de continuité, tests de restauration et fiches de crise |
+| Quel budget prévoir pour chaque projet, y compris après sa mise en service ? | 9, 45 | Coût complet sur cinq ans et hypothèses de calcul |
+| Quelles garanties demander lors d'un achat, d'un projet ou d'une externalisation ? | 11–12, 41, 46 | Critères de recette, engagements du prestataire et réversibilité |
+| Que mutualiser dans un GHT et que conserver sur chaque site ? | 28, 32, 35, 38, 47 | Répartition des responsabilités et solutions de repli locales |
+| Quels choix réexaminer à l'horizon 2030 ? | 49–51 | Feuille de route, indicateurs et scénarios prospectifs |
 
 ## Guide terrain synthétique
 
