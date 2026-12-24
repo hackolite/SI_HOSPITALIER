@@ -1,6 +1,6 @@
 ## Données, indicateurs et pilotage
 
-Un hôpital produit chaque jour des volumes considérables de données sans avoir jamais décidé de les produire, et il est tentant de croire qu'il suffit de les verser dans un entrepôt pour piloter. Ce chapitre défend la démarche inverse : partir d'une question de décision, définir l'indicateur qui y répond, remonter la chaîne de production jusqu'à la saisie, mesurer la qualité et protéger les personnes que les données décrivent. Il couvre les fiches d'indicateur et de donnée, la chaîne de production, la qualité, le rôle du DIM, les entrepôts de données de santé, la confidentialité des analyses — avec un calcul qui masque les petits effectifs —, les tableaux de bord et le pilotage du portefeuille. Un indicateur mal défini déplace les efforts vers ce qui se compte ; une statistique mal protégée peut révéler une hospitalisation aussi sûrement qu'un dossier ouvert.
+Un hôpital produit chaque jour des volumes considérables de données sans avoir jamais décidé de les produire, et il est tentant de croire qu'il suffit de les verser dans un entrepôt pour piloter. Ce chapitre défend la démarche inverse : partir d'une question de décision, définir l'indicateur qui y répond, remonter la chaîne de production jusqu'à la saisie, mesurer la qualité et protéger les personnes que les données décrivent. Il couvre les fiches d'indicateur et de donnée, la chaîne de production, la qualité, le rôle du DIM, les entrepôts de données de santé, la recherche clinique et la réutilisation secondaire des données, la confidentialité des analyses — avec un calcul qui masque les petits effectifs —, l'informatique décisionnelle et le pilotage médico-économique, les tableaux de bord et le pilotage du portefeuille. Un indicateur mal défini déplace les efforts vers ce qui se compte ; une statistique mal protégée peut révéler une hospitalisation aussi sûrement qu'un dossier ouvert.
 
 ### Une même donnée, deux usages
 
@@ -117,13 +117,67 @@ Un entrepôt de données de santé (EDS) rassemble sur une longue période des d
 
 #### Le cadre juridique en bref
 
-Un EDS traite des catégories particulières de données (article 9 du RGPD) et s'appuie sur une exception du texte, typiquement l'intérêt public dans le domaine de la santé ou la recherche. La CNIL a publié en 2021 un référentiel pour les entrepôts fondés sur l'intérêt public : un établissement qui s'y conforme est dispensé d'autorisation, faute de quoi l'autorisation de la CNIL est requise (version en vigueur à vérifier). Constituer l'entrepôt et mener une étude sont deux traitements distincts : l'étude relève de ses propres formalités, par exemple la conformité à une méthodologie de référence comme la MR-004 pour les recherches n'impliquant pas la personne humaine, ou une autorisation après avis du comité éthique et scientifique compétent. Information des patients, droit d'opposition et transparence sur les projets — souvent un portail public des études — font partie des conditions. L'espace européen des données de santé (règlement (UE) 2025/327) organise en outre l'utilisation secondaire à l'échelle de l'Union, avec une application étalée sur plusieurs années.
+Pour constituer un EDS, le responsable du traitement documente à la fois une base légale (article 6 du RGPD) et une exception à l'interdiction de traiter des données de santé (article 9). La CNIL a publié en 2021 un référentiel pour certains entrepôts fondés sur une mission d'intérêt public. Si toutes ses conditions sont remplies, le responsable adresse à la CNIL une déclaration de conformité ; sinon, il examine la procédure d'autorisation applicable. Constituer l'entrepôt et mener une étude sont deux traitements distincts : l'accès technique à l'EDS ne vaut pas autorisation de réutiliser les données. L'information des patients, l'exercice de leurs droits et la transparence sur les projets se préparent dès la conception.
 
 #### Gouvernance, architecture et coûts
 
-La gouvernance d'un entrepôt se juge à sa capacité de dire non. Un comité scientifique et éthique examine chaque projet : intérêt, finalité, données strictement nécessaires, méthode. Le directeur, responsable de traitement, signe ; le DPO conseille et contrôle ; le RSSI fixe les exigences de sécurité ; le DIM éclaire les données ; les représentants des usagers gagnent à être associés. Les accès sont nominatifs, limités au projet et dans le temps, journalisés, et seuls des résultats agrégés vérifiés sortent de l'espace sécurisé de travail.
+La gouvernance d'un entrepôt se juge à sa capacité de dire non. Un comité scientifique et éthique examine chaque projet : intérêt, finalité, données strictement nécessaires, méthode. Lorsque l'établissement détermine seul les finalités et les moyens de l'entrepôt, il est responsable du traitement ; le directeur le représente. Le DPO conseille et contrôle la conformité sans décider des finalités ; le RSSI définit les mesures de sécurité avec les équipes ; le DIM éclaire le sens des données. Les représentants des usagers gagnent à être associés. Les accès sont nominatifs, limités au projet et dans le temps, journalisés. Dans le modèle décrit ici, seuls des résultats agrégés vérifiés sortent de l'espace sécurisé de travail.
 
 L'architecture type sépare une zone de collecte, identifiante, d'une zone d'analyse alimentée après pseudonymisation, la table de correspondance étant gardée par une équipe distincte. Un modèle commun comme OMOP, porté par la communauté ouverte OHDSI, facilite le partage des méthodes. Si un tiers héberge l'entrepôt, le régime HDS s'applique (voir {{ch:hebergement-hds-cloud}}). Le coût, surtout humain — ingénieurs de données, référents, juriste, temps du DIM —, atteint plusieurs centaines de milliers d'euros par an pour un entrepôt d'établissement (ordre de grandeur, à recaler sur devis). Pour un établissement moyen ou de santé mentale, rejoindre un entrepôt de GHT, régional ou universitaire est souvent plus réaliste.
+
+### Recherche clinique et réutilisation secondaire des données
+
+On parle d'usage primaire lorsqu'une donnée sert la prise en charge de la personne qu'elle concerne, d'usage secondaire lorsqu'elle est réutilisée à d'autres fins : recherche, évaluation, pilotage, entraînement d'un algorithme. En recherche, l'hôpital peut conduire une étude auprès de patients ou détenir des dossiers qu'une équipe veut réutiliser. Deux questions se posent avant toute extraction : quel régime s'applique à la recherche et quelles formalités s'appliquent au traitement des données ? La délégation à la recherche clinique et à l'innovation (DRCI) aide à qualifier le projet ; le DPO conseille le responsable du traitement.
+
+#### Les recherches impliquant la personne humaine
+
+Le promoteur, industriel ou établissement, prend l'initiative de la recherche et en répond ; l'investigateur la dirige sur le lieu où elle se déroule. Ils identifient d'abord les régimes européens particuliers : règlement (UE) n° 536/2014 pour les essais cliniques de médicaments à usage humain, règlement (UE) 2017/745 pour les investigations cliniques de dispositifs médicaux entrant dans son champ. Le circuit d'évaluation éthique et scientifique, les autorisations et les notifications dépendent du texte et du protocole. On ne classe pas automatiquement ces projets en catégorie 1 du régime national.
+
+Dans le champ du régime national issu de la loi n° 2012-300 du 5 mars 2012, dite loi Jardé, les recherches impliquant la personne humaine (RIPH) se répartissent en trois catégories. Les recherches interventionnelles comportant une intervention non justifiée par la prise en charge habituelle relèvent de la catégorie 1 ; celles à risques et contraintes minimes figurant sur une liste fixée par arrêté, de la catégorie 2 ; les recherches non interventionnelles satisfaisant aux conditions légales, de la catégorie 3. En principe, après information de la personne, on recueille respectivement son consentement écrit, son consentement exprès ou sa non-opposition. Il faut l'avis favorable d'un comité de protection des personnes (CPP) et, pour la catégorie 1, l'autorisation de l'Agence nationale de sécurité du médicament et des produits de santé (ANSM).
+
+#### Les recherches sur données existantes et les méthodologies de référence
+
+Une étude reposant exclusivement sur la réutilisation de dossiers existants, sans intervention auprès des personnes, relève en général des recherches n'impliquant pas la personne humaine. Le responsable du traitement examine les formalités prévues par la loi Informatique et Libertés : conformité à une méthodologie de référence (MR) homologuée par la CNIL ou, à défaut et hors exception, autorisation de la CNIL après avis du comité éthique et scientifique pour les recherches, les études et les évaluations dans le domaine de la santé (CESREES). Pour une RIPH, l'avis favorable du CPP ne dispense pas des formalités relatives aux données. Le consentement à participer à une recherche n'est pas nécessairement la base légale du traitement au sens du RGPD.
+
+À titre de repères, la MR-001 vise notamment des recherches avec recueil du consentement, la MR-003 certaines recherches reposant sur l'information et la non-opposition, la MR-004 certaines réutilisations de données. Le type de recherche ne suffit pas à choisir : il faut comparer le protocole à toutes les conditions de la méthodologie en vigueur — données, durées, information, sécurité, destinataires. Le responsable déclare sa conformité à la méthodologie retenue auprès de la CNIL et documente chaque étude dans son registre. Pour la MR-004, il inscrit aussi le projet dans le répertoire public avant son démarrage.
+
+#### SNDS, Plateforme des données de santé et espace européen
+
+Le système national des données de santé (SNDS), créé par la loi du 26 janvier 2016 et élargi en 2019, réunit notamment les remboursements de l'Assurance maladie, le PMSI et les causes médicales de décès : il éclaire le devenir des patients après leur sortie. Pour l'apparier à une cohorte ou à un entrepôt hospitalier, l'équipe vérifie la voie d'accès applicable au projet, le référentiel de sécurité et le circuit autorisé des identifiants. Un accès à l'entrepôt ne donne pas le droit de procéder à un tel rapprochement. La Plateforme des données de santé (*Health Data Hub*) sert de guichet pour les demandes d'accès sur projet et tient le répertoire public des projets.
+
+Le règlement (UE) 2025/327 sur l'espace européen des données de santé change d'échelle. Chaque État membre désigne des organismes responsables de l'accès aux données de santé, qui délivrent des autorisations pour des finalités énumérées et ouvrent les données dans des environnements de traitement sécurisés ; les détenteurs de données, dont les hôpitaux, décrivent leurs jeux de données et les fournissent à la demande, et les personnes peuvent s'opposer à l'usage secondaire. En vigueur depuis mars 2025, le texte s'applique par étapes, l'essentiel de l'usage secondaire étant attendu vers la fin de la décennie (calendrier et désignation française à vérifier). Documenter dès maintenant ses jeux de données, leur qualité et leurs conditions d'accès prépare l'échéance.
+
+#### Informer et rendre l'opposition effective
+
+L'information générale dès l'admission — livret d'accueil, affichage, site internet — prépare l'information propre à chaque étude. Un portail de transparence ne remplace pas, à lui seul, l'information individuelle requise : toute dérogation doit être justifiée et documentée. Pour rendre le droit d'opposition effectif, le système d'information (SI) enregistre l'opposition et son périmètre dans des champs structurés, les propage à l'entrepôt et les vérifie à chaque extraction. Une opposition consignée dans un courrier scanné n'arrête aucune requête.
+
+#### L'organisation de la recherche et ses outils
+
+Dans les centres hospitaliers universitaires (CHU) et certains centres hospitaliers, la DRCI promeut les recherches institutionnelles, conduit les démarches réglementaires et contractuelles et suit budgets et vigilance ; ailleurs, l'établissement s'appuie sur le CHU de sa région ou sur un groupement interrégional de recherche clinique et d'innovation (GIRCI). Les investigateurs sont épaulés par des attachés de recherche clinique (ARC), qui organisent et contrôlent le recueil, et par des techniciens d'études cliniques (TEC), qui saisissent les données et coordonnent les visites. Leurs outils forment un système d'information à part entière : cahiers d'observation électroniques (eCRF, pour *electronic case report form*), souvent fournis par le promoteur, logiciels de gestion des essais, outils de randomisation.
+
+Trois contacts avec le DPI demandent de l'attention. L'ARC du promoteur, extérieur à l'établissement, vérifie l'eCRF contre le dossier source : il lui faut un compte nominatif limité aux patients inclus et à la durée de l'étude, journalisé, jamais un compte générique (voir {{ch:iam}}). La double saisie du DPI vers l'eCRF coûte du temps et des erreurs : le préremplissage, fondé sur les standards d'interopérabilité (voir {{ch:interoperabilite}}) et sur ceux du consortium CDISC (*Clinical Data Interchange Standards Consortium*), la réduit si chaque correspondance est validée et tracée. Enfin, l'inclusion dans un essai doit être visible dans le dossier : un traitement expérimental ou une levée d'insu en urgence concernent toute l'équipe.
+
+#### La qualité des données réutilisées
+
+Une donnée produite pour soigner ou facturer ne devient pas une donnée de recherche par simple extraction. Le codage PMSI suit les règles de financement : un diagnostic sans effet sur la valorisation est moins souvent codé, et les consignes changent d'une année à l'autre. Les données manquantes ne le sont pas au hasard : un patient grave a plus de mesures qu'un patient stable. Un changement de logiciel crée des ruptures de série invisibles dans la base. Un profil des données — complétude par variable, période et unité, valeurs aberrantes, doublons — et la relecture d'un échantillon de dossiers avec un clinicien et le DIM évitent de publier un artefact. Quant à la sécurité, environnement cloisonné, pseudonymisation, accès limités et sorties contrôlées s'appliquent comme le décrit la section suivante ; les partenaires extérieurs travaillent dans cet environnement ou reçoivent des résultats agrégés, jamais des fichiers.
+
+#### Qualifier un projet : synthèse et cas
+
+| Projet | Cadre à examiner | Point de contrôle avant de commencer |
+|---|---|---|
+| Essai clinique de médicament | Règlement (UE) n° 536/2014 | Autorisation de l'essai selon la procédure européenne |
+| Investigation clinique de dispositif | Règlement (UE) 2017/745 et droit national | Vérifier le marquage, la destination, le protocole et la procédure applicable |
+| RIPH de catégorie 1 | Régime national | Avis favorable du CPP et autorisation de l'ANSM |
+| RIPH de catégorie 2 ou 3 | Régime national | Avis favorable du CPP ; consentement ou non-opposition selon la catégorie |
+| Étude rétrospective sur dossiers | Réutilisation de données | Examiner le champ de la MR-004 et les autres voies possibles |
+| Étude sur un EDS | Gouvernance de l'EDS et régime de l'étude | Distinguer accord d'accès à l'EDS et formalités propres au projet |
+| Appariement avec le SNDS | Règles d'accès au SNDS | Vérifier le périmètre des données et la procédure d'appariement autorisée |
+
+Les lignes peuvent se cumuler. Dans chaque cas, le responsable du traitement documente séparément les formalités relatives aux données. L'exception pour une étude interne est étroite : elle suppose notamment que les données recueillies pour le suivi des patients soient utilisées par les professionnels assurant ce suivi, pour leur usage exclusif. Le simple fait que les chercheurs travaillent dans le même hôpital ne suffit pas.
+
+**Scénario fictif.** Une équipe d'orthopédie du Centre hospitalier des Alizés (CHA) veut étudier le délai entre l'arrivée aux urgences et l'intervention chez les plus de 75 ans opérés d'une fracture du fémur au cours des cinq dernières années. L'interne demande à la DSI un tableur avec noms, dates de naissance et comptes rendus opératoires. Avec l'aide de la DRCI, l'équipe précise la population et les variables nécessaires : une tranche d'âge et un délai calculé suffisent, sans nom ni compte rendu en texte libre. Le projet repose exclusivement sur des données existantes de l'entrepôt du GHT.
+
+Le comité de l'entrepôt examine le protocole. Le CHA, responsable du traitement dans cet exemple, documente la conformité de l'étude à la MR-004 avec l'appui du DPO, organise l'information des personnes et inscrit le projet au répertoire public. L'extraction écarte les patients opposés ; la table pseudonymisée reste dans l'espace d'analyse. L'heure d'entrée au bloc manque pour près d'un séjour sur cinq avant la migration du logiciel de bloc. Plutôt que de la confondre avec l'heure d'induction anesthésique, l'équipe restreint l'analyse principale à la période où l'horodatage est fiable et documente cette limite.
 
 ### Protéger la confidentialité des analyses
 
@@ -231,6 +285,70 @@ L'accès aux données d'analyse s'attribue au besoin d'en connaître et se revoi
 
 > **ATTENTION** — « Sans nom » ne signifie pas « anonyme ». Une extraction qui conserve date de naissance, commune et dates de séjour permet souvent de retrouver une personne en quelques minutes : traitez-la comme une donnée de santé identifiante.
 
+### Informatique décisionnelle et pilotage médico-économique
+
+L'informatique décisionnelle — la *business intelligence* des anglophones — désigne les outils et l'organisation qui transforment les données de production en information de gestion. Les principes de la chaîne de production décrits plus haut s'y appliquent ; cette section en présente l'architecture, les usages médico-économiques et la gouvernance.
+
+#### Une architecture en couches
+
+Les sources sont les applications de production : GAM, DPI, recueil PMSI, gestion économique et financière (GEF), paie et gestion des temps et des activités (GTA), gestion des lits. Des traitements d'extraction, de transformation et de chargement (ETL, pour *extract, transform, load*) les versent chaque nuit dans un entrepôt décisionnel, puis dans des magasins de données (*data marts*) thématiques.
+
+```text
+Sources : GAM, DPI, PMSI, GEF, paie et GTA, gestion des lits
+  -> extraction, transformation, chargement (ETL ou ELT), journalisés
+  -> zone de préparation : copies brutes historisées, contrôles de volume
+  -> entrepôt décisionnel : données intégrées, référentiels communs
+  -> magasins de données : activité, finances, ressources humaines, qualité
+  -> restitution : tableaux de bord, rapports, analyses libres
+```
+
+Dans la variante ELT (*extract, load, transform*), on charge d'abord les données brutes puis on les transforme dans la plateforme cible : l'historique reste disponible et une règle corrigée se rejoue sur le passé, à condition que les transformations soient des scripts versionnés. Chaque chargement se journalise — volumes, rejets, durée — et un échec doit se voir : un tableau de bord qui affiche sans prévenir les chiffres de l'avant-veille trompe davantage qu'une page vide. Le décisionnel est en général classé différable dans le plan de continuité (voir {{ch:pca-pra}}), ce qui suppose que le pilotage au jour le jour, comme la gestion des lits, ne dépende pas de lui.
+
+L'entrepôt décisionnel de gestion et l'entrepôt de données de santé partagent des techniques, pas des finalités.
+
+| Critère | Entrepôt décisionnel de gestion | Entrepôt de données de santé |
+|---|---|---|
+| Finalité | Gestion, pilotage, dialogue de gestion | Recherche, études, évaluation |
+| Données | Séjours, actes, finances, effectifs | Données cliniques détaillées, textes, résultats |
+| Granularité habituelle | Séjour, unité, mois | Patient, événement, document |
+| Utilisateurs | Direction, pôles, contrôle de gestion, DIM | Équipes de projets autorisés |
+| Cadre | Traitement de gestion inscrit au registre | Référentiel CNIL ou autorisation, formalités par étude |
+| Instance clé | Comité des indicateurs | Comité scientifique et éthique |
+
+Les deux peuvent partager une plateforme et des flux d'alimentation, jamais les droits d'accès : le contrôleur de gestion n'a pas à lire de comptes rendus, et une étude conduite depuis l'entrepôt de gestion contournerait le comité de l'EDS.
+
+#### Référentiel de structure et dictionnaire de données
+
+Tout chiffre décisionnel s'appuie sur le référentiel de structure : entités juridiques et géographiques identifiées dans le fichier national des établissements sanitaires et sociaux (FINESS), pôles, services, unités fonctionnelles (UF), unités médicales du PMSI, centres de responsabilité, sections d'analyse comptables, lits et places, chacun avec ses dates d'effet. Qu'une UF change de pôle en juillet ou qu'un service se scinde, et un référentiel sans historique recalcule toute l'année sur la nouvelle organisation : les comparaisons deviennent fausses. Ce référentiel a un propriétaire, souvent la direction des finances avec le DIM, une procédure de modification et un calendrier ; GAM, GEF et paie en consomment les mêmes codes. Le dictionnaire de données décrit chaque table et chaque champ de l'entrepôt, sa source et ses règles de transformation, en s'appuyant sur les fiches de donnée présentées plus haut.
+
+#### Le pilotage médico-économique
+
+La comptabilité analytique hospitalière répartit les charges de la comptabilité générale sur des sections d'analyse — cliniques, médico-techniques, logistiques et générales —, puis déverse les sections de soutien vers les sections cliniques au moyen d'unités d'œuvre : journée, repas, kilo de linge, acte pondéré. L'établissement en transmet chaque année une synthèse à l'ATIH au titre du retraitement comptable (modalités à vérifier ; pour le cadre budgétaire, voir {{ch:financement-cout-complet}}). Le compte de résultat analytique (CREA) par pôle rapproche des charges directes et indirectes les recettes attribuables : valorisation des séjours et des actes, dotations. C'est un support de dialogue, non un verdict : une activité structurellement déficitaire peut relever d'une mission de service public.
+
+Lorsque l'établissement est organisé en pôles, le contrat de pôle fixe objectifs, moyens, indicateurs et délégations de gestion, et le tableau de bord de pôle en suit l'exécution chaque mois (cadre réglementaire à vérifier). À l'échelle nationale, l'étude nationale de coûts (ENC), conduite par l'ATIH auprès d'un échantillon d'établissements volontaires, mesure des coûts par séjour qui éclairent la construction des tarifs ; y participer suppose de rattacher au séjour médicaments, dispositifs et actes, bon test de maturité du SI. Des outils publics, comme la plateforme ScanSanté de l'ATIH ou Hospi Diag de l'Agence nationale d'appui à la performance des établissements de santé et médico-sociaux (ANAP), restituent des indicateurs d'activité, de qualité, de ressources humaines et de finances comparables entre établissements (périmètres et dénominations à vérifier) ; fondés sur des données consolidées d'une ou deux années antérieures, ils éclairent la stratégie plus que le pilotage du mois.
+
+| Indicateur | Définition | Source | Piège d'interprétation |
+|---|---|---|---|
+| Durée moyenne de séjour (DMS) | Journées rapportées aux séjours d'un périmètre donné | PMSI, GAM | Séjours de zéro jour, séances et mutations inclus ou non |
+| Indice de performance de la DMS (IP-DMS) | Journées réalisées rapportées aux journées attendues si chaque séjour avait la DMS nationale de son groupe homogène de malades (GHM) | PMSI, référentiels nationaux | Un indice élevé peut refléter un aval saturé, non une équipe lente |
+| Taux d'occupation | Journées réalisées rapportées aux journées-lits disponibles | Gestion des lits, GAM | Lits installés ou ouverts, heure de comptage, lits supplémentaires |
+| Case-mix | Répartition des séjours par GHM et niveau de sévérité | PMSI | Codage et versions de classification changent le profil sans changer l'activité |
+| Valorisation | Recettes estimées des séjours et actes aux tarifs en vigueur | PMSI, facturation | Mois non clos, séjours non codés, tarifs révisés en cours d'année |
+| Délai de facturation | Délai entre la sortie et l'émission de la facture | GAM, facturation | Une moyenne qui masque les dossiers bloqués |
+| Résultat analytique de pôle | Recettes attribuables moins charges du pôle | CREA | Clés de répartition des charges indirectes |
+
+La production de ces données — codage, groupage, facturation, valorisation — est décrite dans {{ch:activite-facturation-supports}}.
+
+#### Gouverner le décisionnel
+
+Un catalogue d'indicateurs recense chaque chiffre publié avec sa fiche, son propriétaire métier, son statut — en projet, certifié, retiré — et ses usages. « Une seule version de la vérité » ne signifie pas un indicateur unique pour tout, mais une règle : un nom, une définition ; deux calculs différents ne portent jamais le même nom. Certifier un chiffre, c'est l'avoir recalculé et fait relire par son propriétaire et par le DIM ; seul un chiffre certifié va au directoire, à la commission médicale d'établissement (CME) ou à la tutelle.
+
+L'analyse en libre-service rend l'exploration accessible aux pôles et soulage la DSI ; elle s'appuie sur des magasins certifiés et sur une couche sémantique où les règles métier sont codées une seule fois, et ses résultats restent « exploratoires » tant qu'ils ne sont pas certifiés. L'export vers un tableur est le point faible récurrent : le chiffre perd sa source et sa date, se recalcule à la main, circule par messagerie et, s'il contient des séjours, devient une fuite potentielle (voir la section « Protéger la confidentialité des analyses »). Un export répété chaque mois mérite de devenir un rapport.
+
+> **ASTUCE** — Faites figurer sur chaque restitution un cartouche : source, date d'extraction, version de la fiche, statut certifié ou exploratoire. Un chiffre sans cartouche ne se présente pas en instance.
+
+**Scénario fictif.** Au directoire du CHA, la directrice des finances présente une durée moyenne de séjour de 5,6 jours pour le pôle de médecine, en baisse ; le président de la CME cite 7,1 jours et un IP-DMS de 1,08, tirés d'une note du DIM, qui suggèrent des séjours trop longs. La séance s'enlise. L'analyse révèle deux définitions : le contrôle de gestion calcule depuis la GAM, inclut les séjours de zéro jour et rattache chaque séjour à l'unité de sortie ; le DIM part du PMSI, hors séances et séjours de zéro jour. Un groupe réunissant finances, DIM et DSI tranche : « DMS » désigne désormais le calcul PMSI, certifié ; celui de la GAM, utile au suivi quotidien, devient la « durée moyenne de présence », avec sa propre fiche. Le catalogue démarre avec quinze indicateurs, chacun doté d'un propriétaire. Trois mois plus tard, le débat porte enfin sur le fond : l'indice tient surtout aux patients qui attendent une place en soins médicaux et de réadaptation, et la réponse passe par un partenariat avec l'aval du GHT plutôt que par un reproche aux équipes.
+
 ### Tableaux de bord et pilotage de portefeuille
 
 #### Trois niveaux de tableau de bord
@@ -270,15 +388,24 @@ Le groupe réécrit la fiche : date de demande saisie dès le premier contact, d
 - **La correction dans l'entrepôt** — Rectifier en aval, créer deux vérités et priver les équipes de retour.
 - **« Sans nom, donc anonyme »** — Diffuser extractions pseudonymisées et petits effectifs comme s'ils étaient sans risque.
 - **L'indicateur devenu cible** — Attacher des enjeux forts à un chiffre unique, qui s'améliore sans que la réalité change.
+- **Deux chiffres sous un même nom** — Présenter en instance des indicateurs homonymes calculés différemment, faute de catalogue et de certification.
+- **L'export pour une étude** — Extraire du DPI un fichier nominatif pour une recherche, sans qualification par la DRCI ni formalité, et sans écarter les patients opposés.
 
 Avant de publier un indicateur :
 
 - [ ] La question, le décideur et le seuil d'action sont écrits.
 - [ ] La fiche est versionnée, validée par les équipes mesurées et accessible depuis le tableau de bord.
+- [ ] L'indicateur figure au catalogue avec un propriétaire et un statut, certifié ou exploratoire.
 - [ ] La source d'autorité, la date d'extraction et le degré de consolidation sont affichés.
 - [ ] Le calcul a été vérifié à la main sur un échantillon de dossiers.
 - [ ] Finalité, base légale, destinataires et règles de diffusion ont été validés avec le DPO.
 - [ ] Les limites connues accompagnent le chiffre, et une date de revue est fixée.
+
+Avant de réutiliser des données de soins pour une étude :
+
+- [ ] Le régime de la recherche et les formalités relatives aux données sont documentés séparément, avec l'appui de la DRCI et les conseils du DPO.
+- [ ] L'étude est inscrite au registre et rendue publique lorsque c'est requis ; les oppositions sont exclues automatiquement.
+- [ ] Les données restent dans un environnement d'analyse sécurisé, d'où ne sortent que des résultats agrégés et contrôlés.
 
 ### En résumé
 
@@ -288,5 +415,7 @@ Avant de publier un indicateur :
 - Chaque donnée se décrit dans une fiche ; sa qualité se contrôle par dimensions et se corrige à la source.
 - Le DIM apporte l'expertise du PMSI et du RIM-P ; ses données restent couvertes par le secret médical.
 - Un entrepôt de données de santé repose sur le cadre de la CNIL, une gouvernance capable de refuser et des sorties agrégées contrôlées.
+- Une recherche autorisée n'ouvre pas tous les accès : le responsable du traitement vérifie les formalités propres aux données et rend l'opposition des patients effective dans le SI.
 - Pseudonymiser n'est pas anonymiser ; les petits effectifs se protègent par seuil, masquage secondaire et regroupement.
+- Le décisionnel repose sur des chargements journalisés, un référentiel de structure historisé et un catalogue d'indicateurs certifiés : un nom, une définition.
 - Un tableau de bord sert un destinataire et un rythme, montre distributions et limites, et ses indicateurs se retirent lorsqu'ils ne servent plus.

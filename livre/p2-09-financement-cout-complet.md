@@ -1,6 +1,6 @@
 ## Financer le SIH et raisonner en coût complet
 
-Un projet numérique hospitalier est presque toujours présenté avec son prix d'achat, rarement avec son coût. Le devis de l'éditeur, la subvention obtenue et la ligne d'investissement votée ne disent rien des cinq années de maintenance, du temps des équipes internes, des formations à renouveler, des liens réseau à redonder ni du coût de sortie le jour où il faudra changer de solution. Ce chapitre donne au lecteur les repères nécessaires pour raisonner en coût complet dans le cadre budgétaire d'un établissement public de santé (EPS). Il présente la structure de ce budget en restant général, situe la part du SI dans les dépenses hospitalières, détaille les postes du coût complet, décrit les financements nationaux et territoriaux et leurs logiques d'attribution, examine la mutualisation au sein d'un groupement hospitalier de territoire (GHT), propose une manière de rendre compte de la valeur non financière et termine par un calcul fictif sur cinq ans, outillé d'un petit programme Python. Les coûts propres aux projets de sécurité sont approfondis au {{ch:aspects-financiers-securite}}.
+Un projet numérique hospitalier est presque toujours présenté avec son prix d'achat, rarement avec son coût. Le devis de l'éditeur, la subvention obtenue et la ligne d'investissement votée ne disent rien des cinq années de maintenance, du temps des équipes internes, des formations à renouveler, des liens réseau à redonder ni du coût de sortie le jour où il faudra changer de solution. Ce chapitre donne au lecteur les repères nécessaires pour raisonner en coût complet dans le cadre budgétaire d'un établissement public de santé (EPS). Il présente la structure de ce budget en restant général, situe la part du SI dans les dépenses hospitalières, détaille les postes du coût complet, décrit les financements nationaux et territoriaux et leurs logiques d'attribution, examine la mutualisation au sein d'un groupement hospitalier de territoire (GHT), propose une manière de rendre compte de la valeur non financière et termine par deux calculs fictifs outillés de petits programmes Python : un coût complet sur cinq ans, puis un retour sur investissement. Les coûts propres aux projets de sécurité sont approfondis au {{ch:aspects-financiers-securite}}.
 
 ### Le cadre budgétaire d'un établissement public de santé
 
@@ -244,6 +244,75 @@ Sur cinq ans, l'option sur site est moins coûteuse d'environ 66 k€ en valeur 
 
 > **ASTUCE** — Présentez toujours le coût complet en trois scénarios (bas, central, haut) et faites varier d'un facteur raisonnable les deux hypothèses les plus incertaines, souvent le temps interne et la redevance après la période initiale. Une décision qui s'inverse dans le scénario haut mérite d'être réexaminée avant signature.
 
+### Du coût complet au retour sur investissement
+
+Le coût complet chiffre les dépenses d'un projet ; le retour sur investissement (ROI, pour *return on investment*) compare le gain net obtenu à ces dépenses. Appliqué à un dossier patient ou à un plan de continuité, il peut inciter à promettre des économies de personnel que personne n'a décidées. Il est surtout utile lorsque les gains se traduisent par des flux financiers réels — dépenses évitées, recettes sécurisées — et non seulement par du temps libéré ou un risque réduit. On calcule alors trois grandeurs sur le même horizon : le ROI simple, rapport entre le gain net cumulé et les coûts cumulés ; la valeur actuelle nette (VAN), somme des flux nets actualisés ; le délai de retour, temps nécessaire pour que les économies nettes d'exploitation couvrent l'investissement initial.
+
+**Scénario fictif.** Le CHA adresse chaque année par la poste quelque 60 000 lettres de liaison et comptes rendus aux médecins de ville. La dépense évitable par envoi — affranchissement, impression, mise sous pli facturée à l'unité — est estimée à 1,20 €, soit au maximum 72 k€ par an, hypothèse à recaler sur les factures réelles. Le projet consiste à transmettre ces documents par la messagerie sécurisée de santé (MSSanté, voir {{ch:interoperabilite}}) : 90 k€ de mise en œuvre (interface avec le DPI, paramétrage, formation des secrétariats) et 25 k€ par an d'exploitation. L'adoption se mesure ici par la part des envois postaux effectivement supprimés : un document envoyé à la fois par voie électronique et par courrier ne fait rien économiser. Le programme compare trois hypothèses sur cinq ans, en euros constants, à 4 %, année 1 non actualisée. Pour le délai de retour simple, on suppose l'investissement engagé au départ et les économies nettes réparties régulièrement dans l'année.
+
+```python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Projet:
+    investissement: float
+    exploitation: float  # coût annuel
+    gain_maximal: float  # dépenses évitables par an
+    annees: int = 5
+
+
+def indicateurs(
+    projet: Projet, adoption: float, taux: float = 0.04
+) -> tuple[float, float, float | None]:
+    """VAN en euros, ROI simple et délai de retour sur l'horizon étudié."""
+    if not 0 <= adoption <= 1:
+        raise ValueError("Le taux d'adoption doit être compris entre 0 et 1.")
+    gains = projet.gain_maximal * adoption
+    economie = gains - projet.exploitation
+    couts = projet.investissement + projet.exploitation * projet.annees
+    roi = (gains * projet.annees - couts) / couts
+    flux_actualises = (economie / (1 + taux) ** n for n in range(projet.annees))
+    van = sum(flux_actualises) - projet.investissement
+    retour = None
+    if economie > 0 and economie * projet.annees >= projet.investissement:
+        retour = projet.investissement / economie
+    return van, roi, retour
+
+
+COURRIERS = Projet(
+    investissement=90_000, exploitation=25_000, gain_maximal=60_000 * 1.20
+)
+
+if __name__ == "__main__":
+    print(f"{'Adoption':<10}{'VAN à 4 %':>12}{'ROI':>8}{'Retour':>12}")
+    for adoption in (1.0, 0.8, 0.6):
+        van, roi, retour = indicateurs(COURRIERS, adoption)
+        if retour is None:
+            delai = "non atteint"
+        else:
+            delai = f"{retour:.1f} an".replace(".", ",") + ("s" if retour >= 2 else "")
+        taux = f"{100 * adoption:.0f} %"
+        montant = f"{van:,.0f} €".replace(",", " ")
+        rendement = f"{100 * roi:.1f} %".replace(".", ",")
+        print(f"{taux:<10}{montant:>12}{rendement:>8}{delai:>12}")
+```
+
+L'exécution produit le résultat suivant.
+
+```text
+Adoption     VAN à 4 %     ROI      Retour
+100 %        127 605 €  67,4 %      1,9 an
+80 %          60 935 €  34,0 %     2,8 ans
+60 %          -5 736 €   0,5 %     4,9 ans
+```
+
+À 60 % d'adoption, les économies brutes atteignent 216 k€ en cinq ans pour 215 k€ de dépenses. Le ROI simple est à peine positif et la VAN négative : les économies tardives ne compensent pas, en valeur actualisée, la dépense initiale. À 80 %, la VAN dépasse 60 k€. La décision porte donc aussi sur la conduite du changement : recenser les adresses sécurisées des correspondants, relancer les cabinets et organiser l'arrêt du double envoi. L'indicateur à suivre est la part des courriers postaux évités, non le nombre de messages émis.
+
+Trois règles complètent celles posées plus haut sur la valeur non financière. La première : ne compter que des flux réels. Un temps libéré, une perte attendue réduite ou une sanction évitée se présentent à côté du calcul, jamais dedans. La deuxième : faire varier les hypothèses dont dépend le signe du résultat — ici l'adoption, ailleurs le volume, la date de mise en service ou le prix après la période initiale — et montrer le scénario défavorable. La troisième : distinguer le financement du rendement. Une aide nationale ou régionale réduit la dépense de l'établissement, mais ne rend pas utile un projet qui ne l'est pas ; le dossier présente la VAN avec et sans aide, pour que la décision ne repose pas sur la seule opportunité d'un guichet.
+
+> **NOTE** — Pour un projet hospitalier, un ROI positif n'est ni nécessaire ni suffisant. Un plan de continuité, une gestion des identités ou une sauvegarde isolée n'en ont pas et restent prioritaires ; une dématérialisation mal adoptée peut en afficher un sur le papier sans jamais le réaliser. Le ROI éclaire une catégorie de décisions, il ne hiérarchise pas le portefeuille, qui relève de la grille décrite au {{ch:gouvernance-moa-moe}}.
+
 ### Erreurs fréquentes
 
 - **Le devis pris pour le coût** — comparer des offres sur le seul prix d'acquisition favorise systématiquement les solutions dont le récurrent est élevé et les coûts de sortie cachés.
@@ -252,6 +321,7 @@ Sur cinq ans, l'option sur site est moins coûteuse d'environ 66 k€ en valeur 
 - **Les économies de personnel promises** — un dossier qui justifie un projet par des suppressions de postes que personne n'a décidées perd toute crédibilité dès la première revue des bénéfices.
 - **Le hors taxes** — oublier que l'établissement supporte en général la TVA fausse les comparaisons et les enveloppes.
 - **La sortie jamais provisionnée** — la réversibilité est découverte au renouvellement du marché, quand l'établissement n'a plus de levier de négociation.
+- **Le retour sur investissement calculé à pleine adoption** — un dossier de dématérialisation qui suppose que tous les utilisateurs et correspondants basculent dès le premier jour surestime les gains ; le signe du résultat dépend souvent du taux d'adoption, qu'il faut faire varier.
 - **Le ratio comparé sans périmètre** — rapprocher la part du SI de deux établissements qui n'y incluent pas les mêmes dépenses conduit à des conclusions infondées.
 
 Avant tout passage en comité, le dossier financier d'un projet peut être vérifié à l'aide de la liste suivante.
@@ -263,6 +333,7 @@ Avant tout passage en comité, le dossier financier d'un projet peut être véri
 - [ ] Récurrent créé par les financements extérieurs inscrit au plan pluriannuel
 - [ ] Clé de répartition validée si le projet est mutualisé
 - [ ] Valeur non financière décrite avec des indicateurs mesurés avant le projet
+- [ ] ROI et VAN limités aux gains financiers réels, présentés pour plusieurs taux d'adoption, avec et sans aide extérieure
 - [ ] Hypothèses datées, sourcées et signées par leur auteur
 
 ### En résumé
@@ -274,3 +345,4 @@ Avant tout passage en comité, le dossier financier d'un projet peut être véri
 - La mutualisation au sein du GHT apporte des gains d'échelle et des compétences partagées, à condition d'adopter une clé de répartition simple, stable et acceptée.
 - La valeur d'un projet de SIH est surtout non financière : elle se mesure par des indicateurs avant et après, sans confondre temps libéré et économie, ni risque évité et certitude.
 - Un calcul de coût complet actualisé, outillé et versionné, éclaire la décision sans la trancher lorsque les écarts restent inférieurs à l'incertitude des estimations.
+- Le retour sur investissement ne s'applique qu'aux projets dont les gains sont des flux financiers réels ; il se calcule avec les conventions du coût complet et se présente selon plusieurs hypothèses d'adoption, dont dépend souvent son signe.

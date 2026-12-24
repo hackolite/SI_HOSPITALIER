@@ -6,11 +6,17 @@ Le système d'information hospitalier cumule trois vocabulaires : celui de l'hô
 
 | Sigle | Signification |
 |---|---|
+| ACE | Actes et consultations externes |
 | ACL | Access Control List, liste de contrôle d'accès |
+| ACP | Anatomie et cytologie pathologiques |
 | AD | Active Directory, annuaire et service d'authentification de Microsoft |
+| ADEME | Agence de l'environnement et de la maîtrise de l'énergie, dite Agence de la transition écologique |
+| ADICAP | Association pour le développement de l'informatique en cytologie et en anatomie pathologique, et thésaurus de codage qu'elle publie |
 | ADT | Admission, Discharge, Transfer : messages HL7 des mouvements de patients |
 | AES | Advanced Encryption Standard, algorithme de chiffrement symétrique |
 | AIPD | Analyse d'impact relative à la protection des données |
+| AMC | Assurance maladie complémentaire |
+| AMO | Assurance maladie obligatoire |
 | AMOA | Assistance à maîtrise d'ouvrage |
 | ANAP | Agence nationale d'appui à la performance des établissements de santé et médico-sociaux |
 | ANS | Agence du numérique en santé, anciennement ASIP Santé |
@@ -18,12 +24,17 @@ Le système d'information hospitalier cumule trois vocabulaires : celui de l'hô
 | ANSSI | Agence nationale de la sécurité des systèmes d'information |
 | API | Application Programming Interface, interface de programmation |
 | APT | Advanced Persistent Threat, menace persistante avancée |
+| ARC | Attaché de recherche clinique |
+| Arcep | Autorité de régulation des communications électroniques, des postes et de la distribution de la presse |
 | ARS | Agence régionale de santé |
 | ASIP Santé | Agence des systèmes d'information partagés de santé, devenue l'ANS en 2019 |
 | ATC | Classification anatomique, thérapeutique et chimique des médicaments |
 | ATIH | Agence technique de l'information sur l'hospitalisation |
 | ATNA | Audit Trail and Node Authentication, profil IHE de traçabilité et d'authentification des nœuds |
+| B2 | Norme de télétransmission des factures à l'Assurance maladie |
+| BI | Business Intelligence, informatique décisionnelle |
 | BIA | Business Impact Analysis, bilan d'impact sur l'activité |
+| BLE | Bluetooth Low Energy, Bluetooth basse consommation |
 | BPMN | Business Process Model and Notation, notation de modélisation des processus |
 | BYOD | Bring Your Own Device, usage professionnel d'équipements personnels |
 | CAB | Change Advisory Board, comité consultatif des changements |
@@ -31,20 +42,25 @@ Le système d'information hospitalier cumule trois vocabulaires : celui de l'hô
 | CATTP | Centre d'accueil thérapeutique à temps partiel |
 | CCAM | Classification commune des actes médicaux |
 | CDA | Clinical Document Architecture, format HL7 de documents cliniques |
+| CDISC | Clinical Data Interchange Standards Consortium, normes d'échange des données de la recherche clinique |
 | CDU | Commission des usagers |
 | CERT | Computer Emergency Response Team, centre de réponse aux incidents |
 | CERT-FR | Centre gouvernemental de veille, d'alerte et de réponse aux attaques informatiques, au sein de l'ANSSI |
 | CERT Santé | Centre de veille et de réponse aux incidents du secteur santé, opéré par l'ANS |
+| CESREES | Comité éthique et scientifique pour les recherches, les études et les évaluations dans le domaine de la santé |
 | CGLPL | Contrôleur général des lieux de privation de liberté |
 | CH | Centre hospitalier |
 | CHA | Centre hospitalier des Alizés, établissement fictif servant d'exemple MCO |
 | CHMD | Centre hospitalier Maurice Despinoy, établissement public de santé mentale en Martinique |
 | CHMV | Repère éditorial désignant le site de Mangot-Vulcin |
+| CHSCT | Comité d'hygiène, de sécurité et des conditions de travail |
 | CHU | Centre hospitalier universitaire |
 | CIM-10 | Classification internationale des maladies, dixième révision |
+| CIM-11 | Classification internationale des maladies, onzième révision |
 | CI-SIS | Cadre d'interopérabilité des systèmes d'information de santé |
 | CJUE | Cour de justice de l'Union européenne |
 | CLUSIF | Club de la sécurité de l'information français |
+| CMD | Catégorie majeure de diagnostic du PMSI |
 | CMDB | Configuration Management Database, base de gestion des configurations |
 | CME | Commission médicale d'établissement |
 | CMMI | Capability Maturity Model Integration, modèle de maturité des processus |
@@ -54,16 +70,34 @@ Le système d'information hospitalier cumule trois vocabulaires : celui de l'hô
 | COBIT | Control Objectives for Information and Related Technologies |
 | CPAM | Caisse primaire d'assurance maladie |
 | CPOM | Contrat pluriannuel d'objectifs et de moyens |
+| CPP | Comité de protection des personnes |
 | CPS | Carte de professionnel de santé |
+| CPTS | Communauté professionnelle territoriale de santé |
 | CPx | Famille des cartes de l'IGC Santé (CPS, carte de personnel d'établissement, etc.) |
 | CRA | Cyber Resilience Act, règlement européen sur la cyber-résilience des produits |
+| CREA | Compte de résultat analytique |
 | CREX | Comité de retour d'expérience |
+| CSARR | Catalogue spécifique des actes de rééducation et de réadaptation |
+| CSE | Comité social d'établissement dans la fonction publique hospitalière |
+| CSIRMT | Commission des soins infirmiers, de rééducation et médico-techniques |
 | CSIRT | Computer Security Incident Response Team, équipe de réponse aux incidents |
 | CSP | Code de la santé publique |
+| CT | Consistent Time, profil IHE de synchronisation des horloges |
+| CTE | Comité technique d'établissement |
 | CTI | Cyber Threat Intelligence, renseignement sur la menace |
+| CVC | Chauffage, ventilation et climatisation |
 | CVE | Common Vulnerabilities and Exposures, identifiant public de vulnérabilité |
 | CVSS | Common Vulnerability Scoring System, notation de la sévérité des vulnérabilités |
+| DAC | Dispositif d'appui à la coordination |
+| DAR | Données, actions, résultats : structure des transmissions ciblées |
+| DAS | Diagnostic associé significatif |
+| DATI | Dispositif d'alarme pour travailleur isolé |
+| DCC | Dossier communicant de cancérologie |
 | DDoS | Distributed Denial of Service, déni de service distribué |
+| DEC | Device Enterprise Communication, profil IHE de communication des dispositifs médicaux |
+| DECT | Digital Enhanced Cordless Telecommunications, téléphonie numérique sans fil |
+| DEEE | Déchets d'équipements électriques et électroniques |
+| DGFiP | Direction générale des finances publiques |
 | DGOS | Direction générale de l'offre de soins |
 | DGS | Direction générale de la santé |
 | DICOM | Digital Imaging and Communications in Medicine, norme d'imagerie médicale |
@@ -72,14 +106,21 @@ Le système d'information hospitalier cumule trois vocabulaires : celui de l'hô
 | DLP | Data Loss Prevention, prévention des fuites de données |
 | DM | Dispositif médical |
 | DMP | Dossier médical partagé |
+| DMS | Durée moyenne de séjour |
 | DMZ | Demilitarized Zone, zone réseau tampon exposée à l'extérieur |
 | DNS | Domain Name System, service de résolution de noms ; aussi Délégation au numérique en santé |
+| DP | Diagnostic principal |
 | DPI | Dossier patient informatisé |
 | DPO | Data Protection Officer, délégué à la protection des données |
+| DR | Diagnostic relié |
+| DRCI | Délégation à la recherche clinique et à l'innovation |
+| DREES | Direction de la recherche, des études, de l'évaluation et des statistiques |
+| DRH | Direction des ressources humaines |
 | DSI | Direction (ou directeur) des systèmes d'information |
 | EAI | Enterprise Application Integration, moteur d'intégration applicative |
 | EBIOS RM | Expression des besoins et identification des objectifs de sécurité, Risk Manager |
 | e-CPS | Carte de professionnel de santé dématérialisée, sur application mobile |
+| eCRF | Electronic Case Report Form, cahier d'observation électronique |
 | EDR | Endpoint Detection and Response, détection et réponse sur les terminaux |
 | EDS | Entrepôt de données de santé |
 | EEE | Espace économique européen |
@@ -87,32 +128,45 @@ Le système d'information hospitalier cumule trois vocabulaires : celui de l'hô
 | EHESP | École des hautes études en santé publique |
 | EHPAD | Établissement d'hébergement pour personnes âgées dépendantes |
 | eIDAS | Règlement européen sur l'identification électronique et les services de confiance |
+| EIF | European Interoperability Framework, cadre européen d'interopérabilité |
 | EIGS | Événement indésirable grave associé à des soins |
+| ELT | Extract, Load, Transform : chargement des données avant leur transformation |
 | EMRAM | Electronic Medical Record Adoption Model, modèle de maturité de la HIMSS |
+| ENC | Étude nationale de coûts |
 | ENISA | Agence de l'Union européenne pour la cybersécurité |
 | EPRD | État des prévisions de recettes et de dépenses |
 | EPS | Établissement public de santé |
 | EPSM | Établissement public de santé mentale |
+| ERP | Enterprise Resource Planning, progiciel de gestion intégré (PGI) |
 | ESB | Enterprise Service Bus, bus de services |
 | ESN | Entreprise de services du numérique |
+| ESPIC | Établissement de santé privé d'intérêt collectif |
 | ESSMS | Établissements et services sociaux et médico-sociaux |
+| ETAPES | Expérimentations de télémédecine pour l'amélioration des parcours en santé |
 | ETL | Extract, Transform, Load : extraction, transformation et chargement de données |
 | ETP | Équivalent temps plein |
 | FAIR | Factor Analysis of Information Risk, méthode quantitative d'analyse de risque |
 | FHIR | Fast Healthcare Interoperability Resources, standard HL7 fondé sur des ressources web |
+| FIDES | Facturation individuelle des établissements de santé |
 | FIDO2 | Ensemble de normes d'authentification forte sans mot de passe, à clé publique |
 | FINESS | Fichier national des établissements sanitaires et sociaux |
 | FIPS | Federal Information Processing Standards, normes fédérales américaines |
+| FIR | Fonds d'intervention régional |
 | GAM | Gestion administrative du malade |
+| GAP | Gestion administrative du patient, aussi appelée GAM |
 | GCM | Galois/Counter Mode, mode de chiffrement authentifié |
 | GCS | Groupement de coopération sanitaire |
 | GED | Gestion électronique des documents |
+| GEF | Gestion économique et financière |
 | GHM | Groupe homogène de malades |
 | GHS | Groupe homogène de séjours |
-| GHT | Groupement hospitalier de territoire |
+| GHT | Groupement hospitalier de territoire ; en tarification de l'HAD, groupe homogène de tarifs |
+| GIRCI | Groupement interrégional de recherche clinique et d'innovation |
 | GMAO | Gestion de maintenance assistée par ordinateur |
 | GPO | Group Policy Object, stratégie de groupe de l'annuaire |
 | GRADeS | Groupement régional d'appui au développement de la e-santé |
+| GRH | Gestion des ressources humaines |
+| GTA | Gestion des temps et des activités |
 | GTB | Gestion technique du bâtiment |
 | HAD | Hospitalisation à domicile |
 | HAS | Haute Autorité de santé |
@@ -123,6 +177,7 @@ Le système d'information hospitalier cumule trois vocabulaires : celui de l'hô
 | HL7 | Health Level Seven, organisation et famille de standards d'échange en santé |
 | HMAC | Hash-based Message Authentication Code, code d'authentification de message |
 | HOP'EN | Programme Hôpital numérique ouvert sur son environnement |
+| HPRIM | Format d'échange français historique des résultats de biologie |
 | HPST | Loi Hôpital, patients, santé et territoires de 2009 |
 | HSM | Hardware Security Module, boîtier de sécurité matériel |
 | HTTPS | HTTP sécurisé par TLS |
@@ -132,12 +187,16 @@ Le système d'information hospitalier cumule trois vocabulaires : celui de l'hô
 | IdP | Identity Provider, fournisseur d'identité |
 | IDS | Intrusion Detection System, système de détection d'intrusion |
 | IEC | Commission électrotechnique internationale |
+| IFAQ | Incitation financière à l'amélioration de la qualité |
 | IGC | Infrastructure de gestion de clés |
 | IHE | Integrating the Healthcare Enterprise, initiative de profils d'intégration |
+| INCa | Institut national du cancer |
 | INS | Identité nationale de santé |
+| INSi | Téléservice de récupération et de vérification de l'identité nationale de santé |
 | IOC | Indicator of Compromise, indicateur de compromission |
 | IoMT | Internet of Medical Things, objets médicaux connectés |
 | IP | Internet Protocol |
+| IP-DMS | Indice de performance de la durée moyenne de séjour |
 | IPP | Identifiant permanent du patient |
 | IPS | Intrusion Prevention System, système de prévention d'intrusion |
 | IPsec | Suite de protocoles de sécurisation des communications IP |
@@ -145,35 +204,55 @@ Le système d'information hospitalier cumule trois vocabulaires : celui de l'hô
 | ISO | Organisation internationale de normalisation |
 | ITIL | Information Technology Infrastructure Library, référentiel de gestion des services |
 | ITSM | IT Service Management, gestion des services informatiques |
+| JSON | JavaScript Object Notation, format d'échange de données |
 | KPI | Key Performance Indicator, indicateur clé de performance |
 | LAN | Local Area Network, réseau local |
+| LAP | Logiciel d'aide à la prescription |
 | LAPS | Local Administrator Password Solution, gestion des mots de passe d'administrateur local |
 | LDAP | Lightweight Directory Access Protocol, protocole d'accès à un annuaire |
 | LLM | Large Language Model, grand modèle de langage |
 | LOINC | Logical Observation Identifiers Names and Codes, codage des examens de biologie |
 | LPM | Loi de programmation militaire |
+| LTW | Laboratory Testing Workflow, profil IHE de flux du laboratoire |
+| M21 | Instruction budgétaire et comptable des établissements publics de santé |
 | MCO | Médecine, chirurgie, obstétrique |
+| MDCG | Medical Device Coordination Group, groupe de coordination européen en matière de dispositifs médicaux |
 | MDM | Mobile Device Management, gestion des terminaux mobiles |
 | MDR | Managed Detection and Response ; aussi Medical Device Regulation, règlement (UE) 2017/745 |
+| MDS2 | Manufacturer Disclosure Statement for Medical Device Security, déclaration de sécurité du fabricant d'un dispositif médical |
 | MEHARI | Méthode harmonisée d'analyse de risques |
+| MERRI | Missions d'enseignement, de recherche, de référence et d'innovation |
 | MFA | Multi-Factor Authentication, authentification multifacteur |
+| MHD | Mobile access to Health Documents, profil IHE fondé sur FHIR |
+| MIGAC | Missions d'intérêt général et d'aide à la contractualisation |
+| MLLP | Minimal Lower Layer Protocol, protocole de transport des messages HL7 v2 |
 | MOA | Maîtrise d'ouvrage |
 | MOE | Maîtrise d'œuvre |
 | MPI | Master Patient Index, index patient principal ou serveur d'identités |
+| MR | Méthodologie de référence de la CNIL pour les traitements de recherche, par exemple MR-001, MR-003 ou MR-004 |
 | MSSanté | Espace de confiance des messageries sécurisées de santé |
+| MTBF | Mean Time Between Failures, durée moyenne de fonctionnement entre deux pannes |
 | MTTD | Mean Time To Detect, délai moyen de détection |
-| MTTR | Mean Time To Respond (ou To Recover), délai moyen de réponse ou de rétablissement |
+| MTTR | Mean Time To Repair, durée moyenne de réparation ; selon le contexte, Mean Time To Respond ou To Recover, délai moyen de réponse ou de rétablissement |
 | NAC | Network Access Control, contrôle d'accès au réseau |
 | NAS | Network Attached Storage, stockage en réseau |
 | NDA | Numéro de dossier administratif, identifiant du séjour |
 | NDR | Network Detection and Response, détection et réponse sur le réseau |
+| NGAP | Nomenclature générale des actes professionnels |
 | NGFW | Next-Generation Firewall, pare-feu de nouvelle génération |
 | NIR | Numéro d'inscription au répertoire, dit numéro de sécurité sociale |
 | NIS | Network and Information Security, directives européennes NIS et NIS 2 |
 | NIST | National Institute of Standards and Technology |
+| NOEMIE | Norme ouverte d'échanges entre la maladie et les intervenants extérieurs, utilisée pour les retours de paiement et les rejets |
+| NOS | Nomenclatures des objets de santé, jeux de valeurs du CI-SIS |
 | NTP | Network Time Protocol, synchronisation des horloges |
+| OAuth | Protocole de délégation d'autorisation entre applications |
+| OHDSI | Observational Health Data Sciences and Informatics, communauté de recherche sur les données observationnelles de santé |
 | OIDC | OpenID Connect, protocole de fédération d'identité |
 | OIV | Opérateur d'importance vitale |
+| OMOP | Observational Medical Outcomes Partnership, à l'origine du modèle commun de données de santé OMOP |
+| OMS | Organisation mondiale de la santé |
+| ONIAM | Office national d'indemnisation des accidents médicaux, des affections iatrogènes et des infections nosocomiales |
 | ORSAN | Organisation de la réponse du système de santé en situations sanitaires exceptionnelles |
 | OSE | Opérateur de services essentiels |
 | OSI | Open Systems Interconnection, modèle en sept couches |
@@ -182,17 +261,22 @@ Le système d'information hospitalier cumule trois vocabulaires : celui de l'hô
 | OWASP | Open Worldwide Application Security Project |
 | PaaS | Platform as a Service, plateforme à la demande |
 | PACS | Picture Archiving and Communication System, archivage et diffusion des images |
-| PAM | Privileged Access Management, gestion des accès à privilèges |
+| PAM | Privileged Access Management, gestion des accès à privilèges ; aussi Patient Administration Management, profil IHE de gestion administrative des patients |
 | PASSI | Prestataire d'audit de la sécurité des systèmes d'information |
 | PCA | Plan de continuité d'activité |
 | PDCA | Plan, Do, Check, Act : roue de l'amélioration continue |
+| PDQm | Patient Demographics Query for Mobile, profil IHE de recherche de patients fondé sur FHIR |
+| PES | Protocole d'échange standard avec le comptable public |
 | PGFP | Plan global de financement pluriannuel |
+| PGI | Progiciel de gestion intégré, en anglais ERP |
 | PGSSI-S | Politique générale de sécurité des systèmes d'information de santé |
 | PH | Praticien hospitalier |
 | PIA | Privacy Impact Assessment ; nom du logiciel de la CNIL pour conduire une AIPD |
+| PIXm | Patient Identifier Cross-reference for Mobile, profil IHE de rapprochement d'identifiants fondé sur FHIR |
 | PIX/PDQ | Profils IHE de rapprochement d'identifiants et de recherche démographique |
 | PKI | Public Key Infrastructure, infrastructure à clé publique |
 | PMSI | Programme de médicalisation des systèmes d'information |
+| PoE | Power over Ethernet, alimentation électrique par câble réseau |
 | PQC | Post-Quantum Cryptography, cryptographie post-quantique |
 | PRA | Plan de reprise d'activité |
 | PRS | Projet régional de santé |
@@ -201,23 +285,34 @@ Le système d'information hospitalier cumule trois vocabulaires : celui de l'hô
 | PSSIE | Politique de sécurité des systèmes d'information de l'État |
 | PSSI MCAS | Politique de sécurité des SI des ministères chargés des affaires sociales |
 | PTSM | Projet territorial de santé mentale |
+| PUE | Power Usage Effectiveness, rapport entre l'énergie totale d'un centre de données et celle de ses équipements informatiques |
 | PUI | Pharmacie à usage intérieur |
+| RAA | Résumé d'activité ambulatoire en psychiatrie |
 | RaaS | Ransomware as a Service, rançongiciel en tant que service |
 | RACI | Responsible, Accountable, Consulted, Informed : matrice des responsabilités |
 | RBAC | Role-Based Access Control, contrôle d'accès fondé sur les rôles |
+| RCP | Réunion de concertation pluridisciplinaire |
+| RDM | Règlement (UE) 2017/745 relatif aux dispositifs médicaux, en anglais MDR |
 | RDP | Remote Desktop Protocol, protocole de bureau à distance |
+| REEN | Loi visant à réduire l'empreinte environnementale du numérique en France |
+| REST | Representational State Transfer, style d'architecture des API web |
 | RGAA | Référentiel général d'amélioration de l'accessibilité |
+| RGESN | Référentiel général d'écoconception de services numériques |
 | RGI | Référentiel général d'interopérabilité |
 | RGPD | Règlement général sur la protection des données |
 | RGS | Référentiel général de sécurité |
+| RHS | Résumé hebdomadaire standardisé en soins médicaux et de réadaptation |
 | RIM-P | Recueil d'informations médicalisé en psychiatrie |
+| RIPH | Recherche impliquant la personne humaine |
 | RIS | Radiology Information System, système d'information de radiologie |
 | RNIV | Référentiel national d'identitovigilance |
+| ROC | Remboursement des organismes complémentaires, dispositif d'échanges dématérialisés avec les complémentaires santé |
+| ROI | Return on Investment, retour sur investissement |
 | ROR | Répertoire opérationnel des ressources |
 | RPO | Recovery Point Objective, perte de données maximale admissible |
 | RPPS | Répertoire partagé des professionnels intervenant dans le système de santé |
 | RPS | Résumé par séquence, unité de recueil du RIM-P |
-| RSA | Algorithme de Rivest, Shamir et Adleman ; aussi résumé de sortie anonymisé du PMSI |
+| RSA | Algorithme de Rivest, Shamir et Adleman ; aussi résumé de sortie anonyme du PMSI |
 | RSS | Résumé de sortie standardisé |
 | RSSI | Responsable de la sécurité des systèmes d'information |
 | RTO | Recovery Time Objective, durée maximale de reprise visée |
@@ -237,8 +332,10 @@ Le système d'information hospitalier cumule trois vocabulaires : celui de l'hô
 | SIH | Système d'information hospitalier |
 | SIRH | Système d'information des ressources humaines |
 | SLA | Service Level Agreement, convention de niveau de service |
+| SMART on FHIR | Cadre d'autorisation des applications accédant aux API FHIR |
 | SMR | Soins médicaux et de réadaptation |
 | SMSI | Système de management de la sécurité de l'information |
+| SMT | Serveur multi-terminologies de l'ANS |
 | SMUR | Structure mobile d'urgence et de réanimation |
 | SNDS | Système national des données de santé |
 | SNOMED CT | Terminologie médicale de référence internationale |
@@ -247,22 +344,34 @@ Le système d'information hospitalier cumule trois vocabulaires : celui de l'hô
 | SREN | Loi visant à sécuriser et à réguler l'espace numérique (2024) |
 | SSI | Sécurité des systèmes d'information |
 | SSO | Single Sign-On, authentification unique |
+| SUN-ES | Ségur usage numérique en établissements de santé, financement à l'usage |
+| SUS | System Usability Scale, échelle d'utilisabilité perçue |
+| SWF.b | Scheduled Workflow, profil IHE de flux de travail en imagerie |
 | T2A | Tarification à l'activité |
 | TCO | Total Cost of Ownership, coût complet de possession |
 | TCP | Transmission Control Protocol |
+| TEC | Technicien d'études cliniques |
+| TIM | Technicien de l'information médicale |
 | TLS | Transport Layer Security, protocole de sécurisation des échanges |
 | TMA | Tierce maintenance applicative |
+| ToIP | Telephony over IP, téléphonie sur réseau IP |
 | TOTP | Time-based One-Time Password, code à usage unique fondé sur l'heure |
 | TTP | Tactics, Techniques and Procedures : modes opératoires d'un attaquant |
+| UCUM | Unified Code for Units of Measure, codage des unités de mesure |
 | UDP | User Datagram Protocol |
 | UF | Unité fonctionnelle |
 | UGAP | Union des groupements d'achats publics |
+| UM | Unité médicale, maille de recueil du PMSI |
+| VAN | Valeur actuelle nette |
 | VLAN | Virtual Local Area Network, réseau local virtuel |
-| VPN | Virtual Private Network, réseau privé virtuel |
+| VPN | Virtual Private Network, réseau privé virtuel ; aussi valeur prédictive négative |
+| VPP | Valeur prédictive positive |
 | WAF | Web Application Firewall, pare-feu applicatif web |
 | WORM | Write Once, Read Many : support non réinscriptible |
+| WSI | Whole Slide Imaging, numérisation de lames entières |
 | XDR | Extended Detection and Response, détection et réponse étendues |
 | XDS | Cross-Enterprise Document Sharing, profil IHE de partage de documents |
+| XDS-I.b | Cross-Enterprise Document Sharing for Imaging, profil IHE de partage d'images |
 | XML | Extensible Markup Language |
 | ZTA | Zero Trust Architecture, architecture « zéro confiance » |
 

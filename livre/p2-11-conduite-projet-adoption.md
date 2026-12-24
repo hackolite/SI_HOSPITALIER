@@ -1,6 +1,6 @@
 ## Conduire un projet SIH et réussir l'adoption
 
-Un projet de système d'information hospitalier n'est pas terminé quand le logiciel est installé, ni quand le contrat est soldé : il l'est quand le service fonctionne durablement dans les unités, la nuit comme le jour, et qu'il améliore ce qu'il devait améliorer. Entre la signature et ce résultat s'étend un chemin semé de risques propres à l'hôpital : professionnels peu disponibles, activité qui ne s'arrête jamais, erreurs d'identité aux conséquences cliniques, données sensibles, dépendance à des éditeurs éloignés. Ce chapitre décrit ce chemin : cadrage, phases et portes de décision, choix entre cycle en V et méthodes agiles, gestion des exigences, recette (y compris de sécurité et d'identitovigilance), migration, bascule et retour arrière, conduite du changement, formation, accompagnement de proximité et mesure de l'usage. Il s'appuie sur la répartition des rôles posée au {{ch:gouvernance-moa-moe}} et débouche sur l'exploitation traitée au {{ch:achats-exploitation}}.
+Un projet de système d'information hospitalier n'est pas terminé quand le logiciel est installé, ni quand le contrat est soldé : il l'est quand le service fonctionne durablement dans les unités, la nuit comme le jour, et qu'il améliore ce qu'il devait améliorer. Entre la signature et ce résultat s'étend un chemin semé de risques propres à l'hôpital : professionnels peu disponibles, activité qui ne s'arrête jamais, erreurs d'identité aux conséquences cliniques, données sensibles, dépendance à des éditeurs éloignés. Ce chapitre décrit ce chemin : cadrage, phases et portes de décision, choix entre cycle en V et méthodes agiles, gestion des exigences, recette (y compris de sécurité et d'identitovigilance), migration, bascule et retour arrière, conduite du changement, formation, accompagnement de proximité, réseau des référents métiers, ergonomie et prévention de la fatigue numérique, et mesure de l'usage. Il s'appuie sur la répartition des rôles posée au {{ch:gouvernance-moa-moe}} et débouche sur l'exploitation traitée au {{ch:achats-exploitation}}.
 
 ### Cadrer avant de construire
 
@@ -176,6 +176,50 @@ L'accompagnement de proximité des premières semaines, parfois appelé *hyperca
 
 > **ASTUCE** — Planifiez les sessions de formation des équipes de nuit sur leurs horaires, rémunérées comme du temps de travail, et non en journée « quand elles peuvent ». C'est presque toujours sur la nuit que se concentrent les contournements des premières semaines.
 
+### Le réseau des référents, ambassadeurs du SI
+
+La section consacrée à la conduite du changement a présenté les référents comme le levier le plus efficace de l'adoption. Leur rôle mérite d'être précisé, car un réseau mal conçu s'épuise en quelques mois. Un référent métier — on dit aussi super-utilisateur ou ambassadeur du SI — est un professionnel de l'unité, infirmier, secrétaire médicale, médecin ou préparateur en pharmacie, qui maîtrise l'outil un peu mieux que ses collègues et fait le lien entre l'équipe et le projet. Il n'est ni un informaticien de proximité ni un formateur à plein temps : sa légitimité vient de ce qu'il fait le même travail que ceux qu'il aide.
+
+| Phase | Rôle du référent | Ce que le projet lui doit |
+|---|---|---|
+| Conception | Décrire le travail réel, participer aux ateliers et aux maquettes | Temps dégagé, retour sur la prise en compte de ses remarques |
+| Recette | Dérouler les scénarios de son métier, y compris de nuit et en mode dégradé | Environnement de test, jeux de données fictifs réalistes |
+| Formation | Coanimer les sessions, adapter les exemples à l'unité | Formation anticipée et approfondie, supports modifiables |
+| Bascule | Premier niveau d'aide dans l'unité, remontée des irritants | Présence de l'équipe projet, canal prioritaire vers le support |
+| Vie courante | Accueillir les nouveaux arrivants, relayer les évolutions, porter les demandes de l'unité | Réunion périodique du réseau, information sur les versions |
+
+Le profil compte davantage que l'appétence technique : un référent écouté de ses pairs, présent sur les horaires de l'unité et capable de dire quand l'outil est en cause plutôt que l'utilisateur. Chaque unité en compte au moins un pour le jour et un pour la nuit et le week-end ; un référent unique part en congé au moment de la bascule. Son temps se négocie avec l'encadrement et figure au budget du projet : à titre indicatif, une à deux demi-journées par semaine pendant la conception et la recette, une présence renforcée pendant les semaines de bascule, puis quelques heures par mois. La reconnaissance n'est pas un détail : formation qualifiante, mention dans l'entretien professionnel, participation aux comités où se décident les évolutions. Le réseau survit au projet. Animé par la DSI ou par la cellule de maîtrise d'ouvrage, il se réunit régulièrement, partage ses astuces et dispose d'une voie directe pour signaler un irritant.
+
+> **ATTENTION** — Un référent qui devient le support informatique officieux de son unité — mots de passe, imprimantes, comptes bloqués — s'épuise et finit par abandonner le rôle. Son périmètre est l'usage métier ; les pannes relèvent du centre de services, qui doit être joignable de jour comme de nuit.
+
+### Ergonomie et fatigue numérique
+
+La documentation pèse lourd dans la journée des soignants, et un dossier informatisé mal conçu l'alourdit encore. Aux États-Unis, Sinsky et ses collègues ont observé, dans quatre spécialités de médecine ambulatoire, près de deux heures de travail sur dossier et de tâches administratives pour chaque heure passée face au patient (2016). Dans une enquête nationale publiée en 2020, Melnick et ses collègues ont relevé une association entre une faible utilisabilité perçue du dossier, mesurée par l'échelle SUS (*System Usability Scale*), et l'épuisement professionnel. Cette association ne prouve pas que le DPI cause à lui seul le *burn-out*, et ces chiffres ne se transposent pas tels quels aux hôpitaux français (voir {{ch:references}}). Ils invitent à repérer les sources de fatigue numérique : saisies redondantes, écrans surchargés, alertes trop nombreuses, reconnexions répétées, documentation achevée après la fin du service. L'enjeu touche aussi la sécurité des soins : un professionnel saturé peut manquer une alerte importante.
+
+#### Concevoir pour le travail réel
+
+L'ergonomie des logiciels dispose de références solides. La norme ISO 9241-11 définit l'utilisabilité par l'efficacité, l'efficience et la satisfaction obtenues par des utilisateurs donnés, pour des tâches données, dans un contexte d'utilisation donné ; la norme ISO 9241-210 décrit la démarche de conception centrée sur l'humain ; pour les logiciels qui sont des dispositifs médicaux, la norme IEC 62366-1 encadre l'ingénierie de l'aptitude à l'utilisation. Leur message commun est simple : on ne juge pas l'ergonomie sur une démonstration, mais en observant de vrais utilisateurs accomplir leurs tâches les plus fréquentes, dans leurs conditions réelles, et en mesurant le temps, les erreurs et les hésitations. Quelques utilisateurs par profil suffisent à révéler les défauts majeurs, à condition de les tester de nuit, en situation d'interruption et sur le matériel de l'unité.
+
+| Symptôme | Cause fréquente | Levier |
+|---|---|---|
+| Double saisie | Interface manquante, formulaire créé pour le pilotage | Saisie unique à la source, reprise automatique des données |
+| Trop de clics pour une tâche fréquente | Paramétrage générique, non adapté au service | Favoris, protocoles et modèles par service |
+| Alertes ignorées | Alertes nombreuses, peu spécifiques, non hiérarchisées | Réduire et hiérarchiser, suivre le taux de passage outre |
+| Reconnexions répétées | Verrouillage court sans authentification rapide | Badge, changement rapide d'utilisateur (voir {{ch:iam}}) |
+| Documentation après le service | Pas de matériel au lit du patient, temps de réponse lents | Postes mobiles, dictée, performance mesurée côté utilisateur |
+| Copier-coller massif | Notes longues obligatoires | Synthèse structurée, mise en évidence des nouveautés |
+| Boîte de résultats saturée | Chaque résultat adressé à tous | Règles de destinataire et d'accusé de lecture |
+
+#### Mesurer la charge plutôt que la supposer
+
+La fatigue numérique se mesure. Les journaux applicatifs donnent le temps passé dans le dossier par patient et par profil, la part de la documentation réalisée hors des heures de service et le taux de passage outre des alertes ; un chronométrage de cinq tâches de référence, répété à chaque montée de version, révèle les régressions ; le score SUS par profil, recueilli deux fois par an, suit la perception des utilisateurs. Ces mesures s'interprètent collectivement, jamais pour évaluer un individu, et leur finalité est annoncée aux équipes et aux instances (voir {{ch:traces-journalisation}}). Elles complètent la dimension « charge » du tableau de mesure présenté plus loin.
+
+#### Gouverner l'ergonomie
+
+Un registre des irritants, tenu avec les référents, donne à chaque défaut un propriétaire, une priorité et une version cible ; chaque lot d'évolutions réserve une part de sa capacité à leur correction. Les marchés exigent des preuves d'ergonomie — tests utilisateurs réalisés par l'éditeur, possibilités de paramétrage par service — et la démonstration scénarisée chronomètre les tâches fréquentes (voir {{ch:achats-exploitation}}). La médecine du travail et les instances représentatives du personnel, consultées selon les règles en vigueur lorsque l'introduction d'une technologie modifie les conditions de travail, sont associées au suivi. Les services destinés aux patients relèvent en outre des obligations d'accessibilité numérique des services publics, dont le référentiel général d'amélioration de l'accessibilité (RGAA) précise les critères, version en vigueur à vérifier.
+
+**Scénario fictif.** Après une montée de version du DPI, la direction des soins du CHA constate une hausse des heures supplémentaires consacrées à la documentation en médecine. La mesure sur les journaux, annoncée aux équipes, et l'observation de deux postes de soins montrent que la traçabilité d'un pansement demande désormais quatorze clics répartis sur trois écrans, contre cinq auparavant, et qu'une alerte d'allergie s'affiche à chaque administration, même lorsque l'allergie ne concerne pas le produit. Le comité de portefeuille inscrit deux corrections au lot suivant : un favori « soins de plaie » paramétré avec les référents, et une règle d'alerte limitée aux produits concernés, validée par la pharmacie. Trois mois plus tard, le temps de documentation par patient a retrouvé son niveau antérieur et le taux de passage outre des alertes d'allergie, proche de la totalité, a nettement baissé.
+
 ### Mesurer l'usage et les résultats
 
 La réussite ne se mesure pas au nombre de connexions. Il faut suivre le résultat métier promis dans la note de cadrage, comparé à la situation de référence, et les dimensions qui disent si le service est réellement adopté. Les journaux applicatifs fournissent beaucoup d'indicateurs à faible coût, à condition de respecter les règles d'usage des traces et d'informer les agents des finalités de ce suivi.
@@ -203,6 +247,7 @@ Le score d'utilisabilité peut s'appuyer sur un questionnaire standardisé et pu
 - **Migrer des volumes sans vérifier l'attribution** — se contenter de totaux identiques sans contrôler le rattachement de chaque document.
 - **Un retour arrière théorique** — prévoir un retour qui n'a jamais été répété ou qui perd les actes saisis dans le nouveau système.
 - **Former trop tôt et une seule fois** — oublier les nouveaux arrivants, les internes, les intérimaires et les équipes de nuit.
+- **Ignorer la charge de documentation** — juger un outil sur sa conformité fonctionnelle sans mesurer le temps et les clics qu'il impose ; la fatigue numérique se paie en contournements, en erreurs et en départs.
 - **Sanctionner les contournements** — traiter comme une indiscipline ce qui signale un défaut de conception ou de matériel.
 - **Clore le projet à la mise en service** — démobiliser l'équipe avant l'évaluation et laisser l'exploitation hériter des réserves.
 
@@ -213,6 +258,7 @@ Le score d'utilisabilité peut s'appuyer sur un questionnaire standardisé et pu
 - [ ] Deux répétitions de migration ont respecté les seuils d'acceptation, rapprochement compris.
 - [ ] Le plan de retour arrière fixe le point de non-retour et la réconciliation des actes saisis.
 - [ ] Toutes les équipes, y compris de nuit, sont formées ; les référents sont identifiés par unité.
+- [ ] Les tâches les plus fréquentes ont été chronométrées en recette par des utilisateurs réels, de jour comme de nuit.
 - [ ] L'accompagnement de proximité est planifié, avec numéro dédié et point quotidien.
 - [ ] Les modes dégradés sont connus des unités et le matériel de secours est en place.
 - [ ] Les indicateurs d'usage et de résultat sont prêts, avec leur situation de référence.
@@ -227,4 +273,5 @@ Le score d'utilisabilité peut s'appuyer sur un questionnaire standardisé et pu
 - La recette couvre explicitement l'identitovigilance et la sécurité, et débouche sur une homologation formelle.
 - Une migration se contrôle en volumes et en attribution ; la bascule s'appuie sur un retour arrière répété et un calendrier évitant les périodes à risque.
 - L'adoption repose sur les référents, la formation par rôle et l'accompagnement de proximité ; les contournements sont des informations à exploiter.
+- Les référents, dotés de temps et reconnus, portent l'usage métier sans devenir le support informatique de leur unité ; l'ergonomie se conçoit, se mesure et se gouverne, car la fatigue numérique est un risque pour les équipes comme pour les patients.
 - L'usage se mesure par des indicateurs de résultat, de qualité, de charge et de contournement, comparés à la référence.

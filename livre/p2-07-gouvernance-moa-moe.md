@@ -1,6 +1,6 @@
 ## Gouvernance du SIH, maîtrise d'ouvrage et maîtrise d'œuvre
 
-Un système d'information hospitalier se dégrade rarement faute de technologie ; il se dégrade faute de décisions. Une interface que personne ne surveille, un module acheté mais jamais déployé, un risque connu que personne n'a formellement accepté, un projet lancé parce qu'un éditeur proposait une remise de fin d'exercice : chacun de ces symptômes trahit une question de gouvernance restée sans réponse. Ce chapitre décrit les instances qui décident et leur rythme, clarifie les notions de maîtrise d'ouvrage et de maîtrise d'œuvre et la manière dont elles se brouillent à l'hôpital, situe la sécurité du SI dans ce couple, montre en quoi le schéma directeur engage l'établissement, propose une méthode de priorisation fondée sur la valeur, le risque et la capacité, puis une matrice de responsabilités détaillée. Un scénario fictif et une revue des erreurs les plus fréquentes complètent l'ensemble. Le financement est approfondi au {{ch:financement-cout-complet}} et l'évaluation de la maturité au {{ch:modeles-maturite}}.
+Un système d'information hospitalier se dégrade rarement faute de technologie ; il se dégrade faute de décisions. Une interface que personne ne surveille, un module acheté mais jamais déployé, un risque connu que personne n'a formellement accepté, un projet lancé parce qu'un éditeur proposait une remise de fin d'exercice : chacun de ces symptômes trahit une question de gouvernance restée sans réponse. Ce chapitre décrit les instances qui décident et leur rythme, clarifie les notions de maîtrise d'ouvrage et de maîtrise d'œuvre et la manière dont elles se brouillent à l'hôpital, présente l'organisation de la DSI et la place du DSI, du RSSI, du médecin DIM et du DPO dans l'organigramme, situe la sécurité du SI dans ce couple, montre en quoi le schéma directeur engage l'établissement, propose une méthode de priorisation fondée sur la valeur, le risque et la capacité, puis une matrice de responsabilités détaillée. Un scénario fictif et une revue des erreurs les plus fréquentes complètent l'ensemble. Le financement est approfondi au {{ch:financement-cout-complet}} et l'évaluation de la maturité au {{ch:modeles-maturite}}.
 
 ### Gouverner : décider, arbitrer, rendre compte
 
@@ -75,6 +75,51 @@ Il existe enfin une MOE interne souvent invisible : requêtes de restitution, in
 | SI convergent de GHT | Instances du GHT | DSI de territoire | Usages locaux oubliés |
 | Dispositif médical connecté | Service clinique | Biomédical, DSI, fabricant | Correctifs, réseau |
 | Service numérique national | Établissement utilisateur | Opérateur national, éditeur | Intégration locale |
+
+### Organiser la DSI et positionner les fonctions clés
+
+La gouvernance ne se confond pas avec la DSI, mais elle dépend de la manière dont celle-ci est organisée et placée dans l'établissement. Une DSI rattachée à la seule direction financière sera jugée sur ses dépenses ; une DSI absente du comité de direction découvrira les projets médicaux au moment de les déployer. De même, un RSSI subordonné à ceux qu'il contrôle, un DIM placé sous l'autorité des services qui exploitent ses chiffres ou un DPO qui cumule des fonctions de décision affaiblissent les contre-pouvoirs que la gouvernance suppose. Le positionnement de ces fonctions est une décision de gouvernance à part entière.
+
+#### Le rattachement du directeur des systèmes d'information
+
+Selon la taille de l'établissement, la fonction de DSI est tenue par un membre de l'équipe de direction, un ingénieur hospitalier ou un cadre contractuel ; dans un petit établissement, par un responsable informatique qui cumule pilotage et exploitation. Le statut compte moins que deux conditions : un rattachement direct au directeur général, ou à un directeur adjoint qui en a reçu la délégation explicite, et une place au comité de direction, où se préparent les décisions qui engagent le numérique sans le dire — réorganisation d'un pôle, ouverture d'une activité, regroupement de sites. Le rattachement aux finances ou aux services techniques reste fréquent par tradition ; il réduit le SI à une ligne de dépenses ou à une infrastructure, et prive la direction d'un regard sur la faisabilité et les risques de ses propres projets.
+
+Le DSI n'est pas pour autant membre de droit du directoire ni des instances médicales. Il y est invité lorsqu'un point le concerne, présente le schéma directeur et son bilan annuel, et rend compte des incidents majeurs. Son interlocuteur médical naturel est le président de la CME ou, de plus en plus souvent, un médecin référent du numérique désigné par la CME, parfois associé à un soignant référent désigné par la direction des soins. Ces fonctions, que les établissements anglo-saxons nomment *chief medical information officer* et *chief nursing information officer*, portent la maîtrise d'ouvrage clinique transversale : elles arbitrent entre spécialités, animent la sous-commission du numérique de la CME et défendent l'ergonomie des outils auprès de la DSI et des éditeurs.
+
+#### L'organisation interne de la DSI
+
+Une DSI hospitalière exerce six métiers, que les grandes structures confient à des équipes distinctes et que les petites réunissent sur quelques personnes. L'organigramme importe moins que l'existence, pour chaque métier, d'un responsable nommé et d'un suppléant.
+
+| Métier | Missions principales | Risque s'il n'est tenu par personne |
+|---|---|---|
+| Projets et applications | Maîtrise d'œuvre, paramétrage, relation avec les éditeurs, maintien en condition opérationnelle | Paramétrage abandonné aux éditeurs, dépendance totale |
+| Architecture, intégration et données | Cohérence d'ensemble, référentiels, moteur d'intégration, flux, entrepôts | Interfaces point à point non documentées, données incohérentes |
+| Infrastructures et exploitation | Réseau, serveurs, stockage, sauvegarde, supervision, astreinte | Pannes découvertes par les utilisateurs, restaurations jamais testées |
+| Support et proximité | Centre de services, techniciens de site, postes, mobilité, impression | Demandes sans réponse, contournements dans les unités |
+| Sécurité opérationnelle | Correctifs, durcissement, comptes à privilèges, détection, application de la politique | Mesures décidées mais jamais appliquées |
+| Pilotage et ressources | Portefeuille, budget, contrats, achats, indicateurs, compétences | Coûts récurrents ignorés, échéances contractuelles subies |
+
+La sécurité opérationnelle relève de la DSI, qui met en œuvre les mesures ; le pilotage de la sécurité relève du RSSI, qui fixe le cadre et contrôle. Confondre les deux revient à demander au RSSI d'administrer les pare-feu qu'il doit auditer. À titre d'ordre de grandeur, le CHA fictif de ce livre fonctionne avec une trentaine d'équivalents temps plein à la DSI ({{ch:aspects-financiers-securite}}) ; un établissement de santé mentale de taille moyenne en compte souvent moins de dix, ce qui rend la mutualisation de certains métiers — architecture, sécurité, astreinte — plus réaliste que leur duplication.
+
+#### La DSI de territoire
+
+Depuis la loi de modernisation de notre système de santé de 2016, l'établissement support d'un GHT assure, pour le compte des établissements parties, la stratégie, l'optimisation et la gestion commune d'un système d'information hospitalier convergent (article L6132-3 du Code de la santé publique, version en vigueur à vérifier). La plupart des groupements ont donc constitué une DSI de territoire, dirigée depuis l'établissement support, qui pilote le schéma directeur commun, les marchés et les infrastructures partagées. Les équipes de proximité restent pourtant indispensables : un groupement qui centralise le support sans garder de technicien sur chaque site découvre, à la première panne de nuit, que la connaissance du réseau local, des automates et des habitudes des services est partie avec le poste supprimé. L'organisation la plus robuste distingue ce qui est mutualisé — stratégie, architecture, achats, infrastructures communes, sécurité — de ce qui reste local — proximité, connaissance des usages, premier niveau de crise —, et l'écrit dans la convention constitutive (voir {{ch:ght}}).
+
+**Scénario fictif — GHT des Alizés.** À la création de la DSI de territoire, les deux techniciens de l'établissement de santé mentale du groupement sont rattachés à l'établissement support, et toutes les demandes transitent par le centre de services commun installé au CHA. En six mois, le délai de résolution des demandes du site double, et trois incidents de nuit restent sans réponse faute de connaissance du câblage local. La revue annuelle de la convention conduit à trois décisions : un technicien reste affecté au site et participe à l'astreinte commune ; un comité de portefeuille local, mensuel, priorise les demandes de l'établissement dans l'enveloppe commune ; le délai de résolution par site entre dans le tableau de bord de la DSI de territoire. La mutualisation est conservée ; ses angles morts sont devenus visibles.
+
+#### Positionner le RSSI, le DIM et le DPO
+
+Trois fonctions exercent, chacune dans son domaine, un rôle de conseil et de contrôle qui suppose une indépendance réelle vis-à-vis de ceux qu'elles conseillent. Le RSSI anime la politique de sécurité et contrôle son application ; son rattachement à la direction générale ou à la direction de la qualité et des risques, avec un lien fonctionnel fort vers la DSI, est discuté au {{ch:rssi-organisation}}. Le médecin responsable du DIM est désigné par le directeur après avis de la CME ; il traite des données nominatives couvertes par le secret médical et n'en communique à la direction que des résultats agrégés ou dépourvus de caractère identifiant. À l'échelle du groupement, la loi prévoit un département de l'information médicale de territoire, dont le médecin responsable reçoit les données nécessaires à l'analyse de l'activité des établissements parties (même article L6132-3). Le DPO, enfin, est désigné par le responsable de traitement, rend compte au plus haut niveau de la direction, ne reçoit aucune instruction pour l'exercice de ses missions et ne peut être sanctionné pour les avoir exercées (articles 37 et 38 du RGPD) ; un même délégué peut être désigné pour plusieurs organismes publics, ce qui facilite la mutualisation au sein d'un groupement.
+
+| Fonction | Rattachement recommandé | À éviter | Instances où elle intervient |
+|---|---|---|---|
+| DSI | Directeur général, membre du comité de direction | Rattachement exclusif aux finances ou aux services techniques | Comité stratégique, directoire sur invitation |
+| RSSI | Directeur général ou direction qualité et risques, lien fonctionnel avec la DSI | Subordination au DSI sans accès direct à la direction | Comité de sécurité, comité stratégique |
+| Médecin DIM | Désigné par le directeur après avis de la CME | Dépendance envers les services qui exploitent ses données | CME, comité stratégique, identitovigilance |
+| DPO | Plus haut niveau de direction | Cumul avec la direction informatique | Comité de sécurité, comité stratégique à titre consultatif |
+| Médecin et soignant référents du numérique | CME et direction des soins | Référents sans temps dédié ni mandat écrit | Sous-commission numérique de la CME, comité de portefeuille |
+
+> **ATTENTION** — Confier la fonction de DPO au DSI paraît économe ; c'est une source de conflit d'intérêts, car le DSI détermine une partie des moyens des traitements que le DPO doit contrôler en toute indépendance. Les lignes directrices européennes relatives aux délégués à la protection des données citent d'ailleurs la direction informatique parmi les fonctions en principe incompatibles. Un cumul avec la fonction de RSSI s'examine au cas par cas, en vérifiant que la même personne n'a pas à contrôler ses propres choix.
 
 ### La sécurité du SI dans le couple MOA-MOE
 
@@ -204,12 +249,14 @@ Six mois plus tard, toujours dans ce scénario, le portefeuille compte douze dem
 - **Le projet sans exploitation** — le budget couvre l'achat et le déploiement, pas la maintenance, les habilitations, les montées de version ni la sortie. L'analyse en coût complet doit précéder la décision, pas la suivre.
 - **La convergence décrétée** — un SI de groupement est imposé sans instance commune capable d'arbitrer entre les usages des établissements ; chacun contourne localement. La gouvernance du GHT précède la convergence technique.
 - **La gouvernance de papier** — un organigramme d'instances impeccable, une charte validée, et des décisions qui continuent de se prendre dans les couloirs. Le test des trois décisions récentes révèle vite cet écart.
+- **La DSI cantonnée au budget** — rattachée à la seule direction financière et absente du comité de direction, la DSI découvre les projets de l'établissement au moment de les déployer. Le DSI rend compte au directeur général et participe aux décisions qui engagent le numérique.
 
 ### En résumé
 
 - La gouvernance du SIH attribue des droits de décision et des responsabilités : qui propose, instruit, arbitre, finance, accepte le risque et vérifie. Elle ne se confond pas avec la DSI.
 - Quelques instances suffisent — comité stratégique, comité de portefeuille, comités de projet, identitovigilance, sécurité, changements — à condition d'avoir un mandat, un rythme et un relevé de décisions.
 - La MOA répond de la pertinence, la MOE de la conformité ; à l'hôpital, la MOA est dispersée entre de nombreux métiers et la MOE fragmentée entre éditeur, intégrateur, DSI et hébergeur, ce qui impose un chef de file et un ensemblier désignés.
+- Le DSI rend compte au directeur général et siège au comité de direction ; la DSI tient six métiers, dont la sécurité opérationnelle, distincte du pilotage de la sécurité confié au RSSI. Le médecin DIM et le DPO exercent des missions qui supposent une indépendance réelle, à préserver dans l'organigramme comme dans la DSI de territoire.
 - Le RSSI n'est ni MOA ni MOE des risques métier : il fournit la méthode, conseille, coordonne et contrôle ; le risque résiduel est accepté par le propriétaire métier et, au-delà d'un seuil, par le directeur.
 - Le schéma directeur est un acte de gouvernance : porté par la direction, construit avec la communauté médicale et soignante, validé par les instances et révisé chaque année.
 - La priorisation sépare obligations, maintien et transformation, applique une grille publiée et respecte la capacité réelle de la DSI et des métiers.

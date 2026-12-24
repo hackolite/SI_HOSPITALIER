@@ -1,6 +1,6 @@
 ## Le cadre juridique de la sécurité du SI de santé
 
-La sécurité d'un SI hospitalier ne se décide pas seulement en salle serveurs : un empilement de textes européens et nationaux fixe des obligations, désigne des responsables et organise des contrôles. Ce chapitre parcourt ce cadre, de la protection des données aux règlements européens qui le redessinent d'ici 2030, en passant par le secret, l'hébergement, les certifications, les référentiels publics, les incidents, le droit pénal, les archives et le droit du travail. Il ne s'agit pas de faire du RSSI un juriste, mais de lui permettre de savoir quel texte fonde quelle exigence, qui en répond et quelle preuve produire. Les références sont arrêtées en décembre 2026 : tout point signalé « à vérifier » doit être confronté à la version en vigueur avec le juriste ou le DPO.
+La sécurité d'un SI hospitalier ne se décide pas seulement en salle serveurs : un empilement de textes européens et nationaux fixe des obligations, désigne des responsables et organise des contrôles. Ce chapitre parcourt ce cadre, de la protection des données aux règlements européens qui le redessinent d'ici 2030, en passant par le secret, l'hébergement, les certifications, les référentiels publics, les incidents, le droit pénal, les archives, le droit du travail, la responsabilité médicale face aux outils numériques et les logiciels dispositifs médicaux. Il ne s'agit pas de faire du RSSI un juriste, mais de lui permettre de savoir quel texte fonde quelle exigence, qui en répond et quelle preuve produire. Les références sont arrêtées en décembre 2026 : tout point signalé « à vérifier » doit être confronté à la version en vigueur avec le juriste ou le DPO.
 
 Trois étages coexistent. Les règlements européens (RGPD, règlement sur l'IA, *Cyber Resilience Act*, espace européen des données de santé) s'appliquent directement ; les directives, comme NIS 2, agissent par leur transposition. Le droit national les décline en lois, décrets, arrêtés et circulaires, complétés par des référentiels rendus opposables par arrêté (HDS, volets de la PGSSI-S, INS) et par une doctrine non contraignante (guides de l'ANSSI, recommandations de la CNIL) qui sert d'étalon de « l'état de l'art » lorsqu'un juge ou un contrôleur apprécie les mesures prises. La responsabilité pèse sur l'établissement, représenté par son directeur : il est responsable de traitement, signe les contrats et accepte les risques résiduels. Le RSSI et le DPO conseillent, alertent et contrôlent ; ils ne portent pas la responsabilité juridique à la place de la direction.
 
@@ -215,6 +215,56 @@ Par l'arrêt Nikon (Cass. soc., 2 octobre 2001, n° 99-42.942), la Cour de cassa
 
 **Scénario fictif — Mangot-Vulcin.** Une infirmière est hospitalisée dans une unité du site. Le contrôle mensuel des accès, qui cible les dossiers d'agents hospitalisés, révèle que onze professionnels sans lien avec sa prise en charge ont ouvert son dossier en trois jours, dont deux par bris de glace avec un motif « urgence » non circonstancié. Le DPO et le médecin responsable de l'information médicale écartent d'abord les faux positifs : un pharmacien validant une prescription relève de l'équipe de soins. Pour les autres, la procédure disciplinaire est engagée ; la charte, notifiée et rappelée à chaque connexion, annonçait les contrôles, ce qui rend les traces utilisables. Aucune révélation à un tiers n'étant établie, aucune suite pénale n'est engagée. Mesure structurelle : un marquage « dossier sensible » impose une confirmation explicite et alerte le cadre de l'unité.
 
+### Responsabilité médicale, outils numériques et intelligence artificielle
+
+Le dossier informatisé, l'aide à la prescription, les alertes, la télémédecine et désormais l'intelligence artificielle participent à la décision médicale. Ils ne changent pas les fondements de la responsabilité, mais ils déplacent les questions que posera un juge : qu'indiquait l'outil, le professionnel pouvait-il le savoir, qui l'avait paramétré, et qu'est-ce qui a été tracé ? Cette section donne les principes utiles à la direction, au DSI et à la CME ; elle ne remplace pas l'avis d'un juriste sur un cas donné.
+
+#### Les principes : la faute, l'aléa et le produit défectueux
+
+L'article L1142-1 du Code de la santé publique pose le principe de la responsabilité pour faute des professionnels et des établissements pour les actes de prévention, de diagnostic ou de soins, sous réserve de régimes particuliers, notamment pour les produits de santé défectueux et les infections nosocomiales. En l'absence de responsabilité engagée, un accident médical peut ouvrir droit à réparation au titre de la solidarité nationale par l'Office national d'indemnisation des accidents médicaux (ONIAM). La gravité ne suffit pas : il faut notamment que les dommages soient directement imputables aux actes en cause et que leurs conséquences soient anormales au regard de l'état de santé du patient et de son évolution prévisible.
+
+Dans un hôpital public, la demande d'indemnisation pour une faute de service est en principe dirigée contre l'établissement devant le juge administratif. La faute personnelle détachable du service et l'éventuelle responsabilité pénale de l'agent sont des questions distinctes. Le juge apprécie la conduite du professionnel au regard des données acquises de la science et des moyens dont il disposait, y compris les informations effectivement accessibles dans le dossier.
+
+Deux régimes concernent directement les outils. Le Conseil d'État juge, depuis un arrêt du 9 juillet 2003 (Assistance publique-Hôpitaux de Paris c/ Mme Marzouk), que le service public hospitalier est responsable, même sans faute, des conséquences dommageables de la défaillance des produits et appareils de santé qu'il utilise, sans préjudice de ses recours contre le fabricant. La Cour de justice de l'Union européenne a admis la compatibilité de ce régime avec le droit européen en 2011 (affaire C-495/10, CHU de Besançon). Son application à une défaillance logicielle s'apprécie au cas par cas.
+
+La responsabilité du producteur du fait des produits défectueux, issue d'une directive de 1985 transposée dans le Code civil, suppose un dommage, un défaut et un lien de causalité. La directive (UE) 2024/2853 vise explicitement les logiciels, y compris les systèmes d'IA, et prévoit sous conditions des présomptions facilitant la preuve. Elle concerne les produits mis sur le marché ou mis en service après le 9 décembre 2026 ; la transposition et le régime applicable à la date des faits sont à vérifier.
+
+#### Le professionnel face à l'outil
+
+Suivre la suggestion d'un logiciel ne met pas le médecin à l'abri d'une mise en cause ; s'en écarter ne constitue pas en soi une faute. Il faut reconstituer la situation au moment de la décision. Une alerte était-elle pertinente pour ce patient, lisible et disponible à temps ? Le professionnel disposait-il d'éléments qui la contredisaient ? Le dossier doit permettre de retrouver l'outil utilisé, le résultat qui a pesé dans la décision et, le cas échéant, la raison pour laquelle une alerte importante a été écartée.
+
+L'article L4001-3 du Code de la santé publique, issu de la loi n° 2021-1017 du 2 août 2021 relative à la bioéthique, vise certains dispositifs médicaux comportant un traitement algorithmique dont l'apprentissage a été réalisé à partir de données massives. Le professionnel qui décide d'y recourir pour un acte de prévention, de diagnostic ou de soin s'assure que la personne en a été informée et, le cas échéant, avertie de l'interprétation qui en résulte. Les professionnels concernés sont informés du recours au traitement et les concepteurs doivent en assurer l'explicabilité pour les utilisateurs.
+
+Pour les systèmes à haut risque, l'article 26 du règlement européen sur l'IA prévoit notamment un contrôle humain par des personnes compétentes. Le déployeur conserve les journaux générés automatiquement qui sont sous son contrôle pendant une durée adaptée à la destination du système, en principe au moins six mois, sauf disposition contraire du droit applicable. Il faut vérifier le calendrier d'application (voir {{ch:ia-innovation}}). Les traces techniques ne remplacent pas la justification clinique dans le dossier.
+
+Deux situations appellent une vigilance particulière. Le recours à un outil généraliste, par exemple un modèle de langage grand public interrogé sur un cas clinique, ne bénéficie d'aucune des garanties d'un dispositif médical, et l'envoi de données identifiantes à un service non autorisé peut constituer une violation du secret professionnel. En télémédecine, chaque professionnel répond de ses propres actes — le requérant de la question posée et de l'usage de l'avis, le requis de l'avis rendu — tandis que la défaillance technique relève de l'organisation du service et des contrats avec l'opérateur de la plateforme.
+
+#### L'établissement, l'éditeur et le fabricant
+
+Un dommage peut aussi trouver sa cause dans l'organisation : une alerte désactivée lors du paramétrage, une interface qui perd des résultats sans alerter, une formation absente, une procédure dégradée inexistante. Une telle défaillance peut constituer une faute dans l'organisation du service. L'établissement examine aussi les recours possibles contre l'éditeur ou le fabricant, d'où l'importance des clauses de garantie, de maintenance et de responsabilité négociées à l'achat (voir {{ch:achats-exploitation}}).
+
+| Situation | Responsabilité susceptible d'être recherchée | Prévention |
+|---|---|---|
+| Alerte d'interaction désactivée au paramétrage sans validation | Établissement, au titre de l'organisation du service | Paramétrage des alertes validé par la pharmacie et la CME, tracé |
+| Résultat critique perdu par une interface silencieuse | Établissement ; éditeur par recours contractuel | Supervision des flux et accusés applicatifs (voir {{ch:interoperabilite}}) |
+| Suggestion erronée d'un logiciel d'aide au diagnostic, suivie sans contrôle | Professionnel et établissement ; fabricant si le produit est défectueux | Formation, règles d'usage, information du patient, traçabilité |
+| Compte rendu rédigé avec un outil d'IA non autorisé | Professionnel et établissement, pour défaut d'encadrement | Charte, outils autorisés, sensibilisation |
+| Algorithme interne utilisé pour décider | Établissement, selon la destination et son rôle | Qualifier le logiciel et examiner le régime de fabrication interne |
+
+#### Les logiciels dispositifs médicaux
+
+Le règlement (UE) 2017/745 relatif aux dispositifs médicaux (RDM, en anglais MDR), applicable depuis le 26 mai 2021, prend en compte la destination assignée au logiciel par son fabricant : diagnostic, prévention, surveillance, prédiction, pronostic, traitement ou atténuation d'une maladie, par exemple. Le guide européen MDCG 2019-11 aide à qualifier le logiciel. Le simple stockage, l'archivage, la communication ou la recherche élémentaire d'informations ne suffisent pas à caractériser un dispositif médical. En revanche, un module conçu pour détecter une anomalie sur une image à des fins diagnostiques peut en être un. Dans un DPI, la qualification s'examine donc fonction par fonction, avec le périmètre et les interfaces de chaque module.
+
+La règle 11 de l'annexe VIII classe les logiciels destinés à fournir des informations utilisées pour prendre des décisions à des fins diagnostiques ou thérapeutiques en classe IIa, en classe IIb si ces décisions peuvent entraîner une détérioration grave de l'état de santé ou une intervention chirurgicale, en classe III si elles peuvent entraîner la mort ou une détérioration irréversible. Les logiciels de surveillance de processus physiologiques relèvent de la classe IIa, ou IIb pour des paramètres vitaux dont les variations peuvent présenter un danger immédiat ; les autres logiciels à finalité médicale sont en classe I. Dès la classe IIa, l'intervention d'un organisme notifié est requise, ce qui explique que beaucoup de logiciels autrefois autocertifiés aient dû être réévalués ; des dispositions transitoires, prolongées par le règlement (UE) 2023/607, permettent sous conditions de commercialiser certains dispositifs certifiés sous l'ancienne directive jusqu'en 2027 ou 2028 selon leur classe (à vérifier).
+
+Trois conséquences pratiques en découlent pour l'établissement :
+
+- **Achat et évolution** — Vérifier le marquage CE, la classe et la destination déclarée. Changer la destination d'un dispositif ou le modifier d'une manière susceptible d'affecter sa conformité peut entraîner les obligations du fabricant (article 16).
+- **Développement interne** — Examiner toutes les conditions de l'article 5, paragraphe 5, notamment l'absence de transfert à une autre entité juridique, le système de gestion de la qualité, la justification documentée du besoin non satisfait au niveau de performance approprié par un dispositif équivalent sur le marché, la déclaration publique et le suivi de l'expérience clinique. Les exigences générales pertinentes de sécurité et de performances restent applicables.
+- **Matériovigilance** — Organiser avec le correspondant local le signalement sans délai à l'Agence nationale de sécurité du médicament et des produits de santé (ANSM) des incidents ou risques d'incidents graves relevant de la matériovigilance, y compris pour les logiciels. Les exigences de cybersécurité imposées aux fabricants et leur traduction dans les achats sont traitées au {{ch:infrastructures-dm}}.
+
+> **ATTENTION** — Prévoir le nombre de lits à ouvrir et orienter la prise en charge d'un patient ne sont pas la même destination. Avant de réutiliser un prototype de recherche en clinique, documentez sa finalité, les décisions qu'il éclaire et son périmètre de diffusion avec l'ingénierie biomédicale, le DIM et la direction juridique. L'accord pour une étude ne vaut pas autorisation d'usage clinique.
+
 ### Prospectives : les textes qui redessinent le cadre d'ici 2030
 
 Le règlement (UE) 2025/327 sur l'espace européen des données de santé (EHDS) organise l'usage primaire des données (accès du patient, échanges transfrontières, exigences pour les logiciels de dossier, dont des composants harmonisés d'interopérabilité et de journalisation) et leur usage secondaire via des organismes d'accès. Le patient y gagne un droit d'information sur les accès des professionnels à ses données, ce qui renforce l'enjeu des traces ; l'application, étalée entre 2027 et le début de la décennie suivante, est à vérifier.
@@ -243,6 +293,9 @@ S'y ajoutent la fin de la transposition de NIS 2, la transition vers le référe
 | Code pénal 323-1 et s. ; 226-13 | Intrusions, secret | Plainte, preuves, mandat de test |
 | CSP R1112-7 ; Code du patrimoine | Archives | Durées, visa d'élimination, SAE |
 | Statut FPH ; arrêt Nikon | Contrôle des usages | Charte, information, vie privée |
+| CSP L1142-1 ; L4001-3 | Responsabilité médicale, IA | Principe de faute et régimes particuliers ; information sur certains dispositifs algorithmiques |
+| Règlement (UE) 2017/745 ; CSP L5212-2 | Dispositifs médicaux | Qualification des logiciels, développements internes, matériovigilance |
+| Directive (UE) 2024/2853 | Produits défectueux | Logiciels et IA couverts, recours contre le fabricant |
 | Règlements 2024/1689, 2024/2847, 2025/327 | IA, produits, EHDS | Déploiement d'IA, achats, journalisation |
 
 #### Erreurs fréquentes
@@ -252,6 +305,8 @@ S'y ajoutent la fin de la transposition de NIS 2, la transition vers le référe
 - **Notifier un seul destinataire** — ARS, CNIL, ANSSI et parquet ont des fondements et délais différents.
 - **Faire du RSSI le responsable juridique** — La direction accepte les risques et répond des manquements.
 - **Contrôler sans avoir informé** — Des traces collectées sans information préalable fragilisent toute procédure disciplinaire.
+- **Croire que l'outil décide** — Le professionnel répond de sa décision, l'établissement de l'organisation et du paramétrage, le fabricant des défauts de son produit ; aucun ne se décharge sur l'autre.
+- **Ignorer le statut de dispositif médical** — Un module de calcul de dose ou un algorithme interne utilisé pour décider relève du règlement (UE) 2017/745, avec ses obligations de qualification et de vigilance.
 - **Citer un texte de mémoire** — Une procédure qui vise une version périmée perd sa crédibilité au premier audit.
 
 #### Liste de contrôle
@@ -266,6 +321,8 @@ S'y ajoutent la fin de la transposition de NIS 2, la transition vers le référe
 - [ ] Fiche réflexe listant destinataires, délais et responsables de chaque notification.
 - [ ] Statut NIS de l'établissement ou du GHT connu et documenté.
 - [ ] Charte informatique adoptée après consultation des instances et notifiée.
+- [ ] Logiciels à finalité médicale qualifiés au regard du RDM, classe et destination vérifiées, développements internes encadrés.
+- [ ] Information des patients prévue lorsqu'un dispositif à traitement algorithmique est utilisé, et passages outre les alertes majeures tracés.
 
 ### En résumé
 
@@ -276,4 +333,6 @@ S'y ajoutent la fin de la transposition de NIS 2, la transition vers le référe
 - Certification HAS, certification des comptes, RGS et PGSSI-S produisent des exigences de preuve qui servent de levier au RSSI.
 - Un incident peut déclencher des signalements à l'ARS, à la CNIL, à l'ANSSI et une plainte : la fiche réflexe doit les prévoir.
 - Le contrôle des usages repose sur une charte adoptée selon le statut, l'information des agents et le respect de la vie privée résiduelle.
+- La responsabilité médicale reste fondée sur la faute : l'outil numérique ne la transfère pas, mais l'organisation, le paramétrage et la traçabilité de son usage engagent l'établissement, et le fabricant répond des défauts de son produit, logiciels compris.
+- Un logiciel à finalité médicale est un dispositif médical : qualification, classe, modifications locales, développements internes et matériovigilance relèvent du règlement (UE) 2017/745.
 - NIS 2, règlement sur l'IA, CRA et EHDS font de la sécurité une obligation de gouvernance et d'achat, à suivre par une veille datée.

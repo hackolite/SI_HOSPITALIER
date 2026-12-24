@@ -1,6 +1,6 @@
 ## Dossier patient, prescription et circuit du médicament
 
-Le dossier patient informatisé (DPI) est l'application que les soignants ouvrent le plus souvent et celle dont l'indisponibilité se ressent le plus vite. Il porte la continuité des soins, la coordination entre professionnels et la preuve de ce qui a été décidé et fait. Le circuit du médicament, qui va de la prescription à l'administration, en est la partie la plus exigeante : chaque étape engage un professionnel différent, et une erreur peut nuire directement au patient. Ce chapitre décrit le rôle du DPI, les spécificités du dossier en psychiatrie, le circuit du médicament et la conciliation des traitements, puis les droits d'accès, les droits des personnes, les tests en situation réelle et le cycle de vie des applications cliniques.
+Le dossier patient informatisé (DPI) est l'application que les soignants ouvrent le plus souvent et celle dont l'indisponibilité se ressent le plus vite. Il porte la continuité des soins, la coordination entre professionnels et la preuve de ce qui a été décidé et fait. Le circuit du médicament, qui va de la prescription à l'administration, en est la partie la plus exigeante : chaque étape engage un professionnel différent, et une erreur peut nuire directement au patient. Ce chapitre décrit le rôle du DPI et ses composantes, les spécificités du dossier en psychiatrie, le circuit du médicament et la conciliation des traitements, puis les droits d'accès, les droits des personnes, les tests en situation réelle et le cycle de vie des applications cliniques.
 
 ### Le rôle du dossier patient informatisé
 
@@ -19,6 +19,56 @@ Un dossier utile présente la bonne information au bon professionnel, au bon mom
 La structuration permet les contrôles, les calculs, les alertes et les échanges ; le texte libre reste indispensable au raisonnement clinique et à la nuance. Des champs obligatoires mal conçus produisent des valeurs fictives et du copier-coller, qui finit par présenter une observation ancienne comme nouvelle. La qualité clinique du contenu reste une responsabilité des professionnels : le logiciel facilite la complétude, il ne décide pas de la pertinence.
 
 > **NOTE** — Le DPI, le DMP et Mon espace santé ne sont pas des copies l'un de l'autre. Le DPI est l'outil de travail de l'établissement ; le DMP reçoit les documents utiles à la coordination, référencés par une INS qualifiée (voir {{ch:identite-admissions}}) ; leurs règles d'alimentation et de masquage sont décrites au {{ch:interoperabilite}}.
+
+### Les composantes du dossier patient informatisé
+
+Parler du DPI au singulier masque une réalité composite : observations, transmissions, prescriptions, plan de soins, feuille d'anesthésie ou courriers sont produits par des auteurs différents, à des rythmes différents, pour des lecteurs différents. L'article R1112-2 cité plus haut en donne une première carte : il mentionne notamment le dossier d'anesthésie, le compte rendu opératoire ou d'accouchement, les actes transfusionnels, le dossier de soins infirmiers, les correspondances et la lettre de liaison. Le tableau suivant propose une lecture fonctionnelle de ces composantes, et non un inventaire réglementaire.
+
+| Composante | Contenu type | Principaux auteurs | Exigence SI clé |
+|---|---|---|---|
+| Observations et synthèse | Observation d'entrée, évolution, problèmes actifs | Médecins, internes, sages-femmes | Distinguer le nouveau du repris |
+| Antécédents et allergies | Antécédents, facteurs de risque, allergies | Médecins, pharmaciens, infirmiers | Exemplaire unique, codage, alerte |
+| Comptes rendus et courriers | Consultation, hospitalisation, opératoire, lettre de liaison | Médecins, secrétariats | Modèles, signature, diffusion tracée |
+| Documents importés | Courriers et résultats externes, pièces numérisées | Secrétariats, archives | Identité vérifiée, source et date |
+| Dossier de soins | Recueil d'entrée, transmissions ciblées, diagramme de soins | Infirmiers, aides-soignants | Saisie au lit, synthèse par équipe |
+| Paramètres et échelles | Pancarte, douleur, escarre, chute, dépendance | Soignants, appareils connectés | Unités, seuils d'alerte, validation |
+| Dossiers paramédicaux et sociaux | Rééducation, diététique, social, psychologie | Professionnels concernés | Habilitations selon la prise en charge |
+| Prescriptions | Médicaments, examens, soins, régimes, surveillances | Médecins, sages-femmes, prescripteurs habilités | Statuts, aide à la décision |
+| Planification | Plan de soins horaire, rendez-vous, examens, sortie prévue | Infirmiers, secrétariats, cadres | Cohérence entre prévu et réalisé |
+| Dossiers de spécialité | Anesthésie, transfusion, obstétrique, soins critiques | Équipes spécialisées | Traçabilité réglementaire |
+| Production et partage | Modèles, validation, envoi au médecin traitant et au DMP | Médecins, secrétariats | Statut, preuve d'envoi |
+
+#### Le dossier médical
+
+L'observation reste le lieu du raisonnement clinique : observation d'entrée, notes d'évolution, avis. Elle s'appuie sur trois éléments structurés qui traversent les séjours : antécédents et facteurs de risque, allergies et intolérances, problèmes actifs. Ils ne valent que s'ils existent en un seul exemplaire, daté et tenu à jour : une allergie mentionnée dans une observation ancienne ne déclenche aucune alerte, alors qu'une allergie codée, avec sa nature (avérée, suspectée, intolérance) et la réaction observée, alimente les contrôles de prescription. La synthèse, souvent négligée, est ce que lit d'abord le médecin de garde ; sans elle, il reconstitue l'histoire à partir de dizaines de notes.
+
+Les comptes rendus (consultation, hospitalisation, opératoire, accouchement) et les courriers engagent leur auteur et circulent. Depuis 2016, le Code de la santé publique prévoit une lettre de liaison, rédigée par le médecin de l'établissement, remise au patient à sa sortie et transmise à son médecin traitant ; elle comporte notamment le motif d'hospitalisation, une synthèse du séjour, les traitements de sortie et ceux qui ont été arrêtés, avec leur motif, et les résultats attendus (article R1112-1-2, contenu et modalités à vérifier dans la version en vigueur). Le DPI peut en préremplir une partie, sans la réduire à un assemblage automatique. Les documents importés ne sont intégrés qu'après vérification de leur rattachement au bon patient. Enfin, les informations recueillies auprès de tiers n'intervenant pas dans la prise en charge, que l'article L1111-7 exclut de la communication au patient, doivent pouvoir être signalées comme telles dès la saisie.
+
+#### Le dossier de soins et les dossiers paramédicaux
+
+Le dossier de soins documente la prise en charge infirmière et aide-soignante. Il s'ouvre sur un recueil de données à l'entrée (habitudes de vie, autonomie, entourage, risques repérés). Les transmissions ciblées en sont la colonne vertébrale : chaque transmission porte sur une cible (douleur, chute, refus alimentaire, anxiété) et se structure en données, actions et résultats (DAR), ce qui permet de suivre la cible d'une équipe à l'autre puis de la clore. Le diagramme de soins planifie et trace les soins de base et techniques ; la pancarte regroupe les paramètres vitaux et leurs courbes. Les échelles évaluent la douleur, le risque d'escarre (échelles de Braden ou de Norton, par exemple), le risque de chute et la dépendance ; leurs scores déclenchent des actions et alimentent des indicateurs. S'y ajoutent les surveillances protocolisées et l'éducation thérapeutique, avec les objectifs convenus avec le patient.
+
+Trois exigences dominent. La saisie doit être possible au lit, sur poste mobile ou tablette, faute de quoi elle glisse en fin de poste et perd son horodatage réel. Chaque valeur porte son unité et son auteur, et une valeur captée par un appareil n'est retenue qu'après validation par un soignant (voir {{ch:plateaux-techniques-urgences}}). Les vues de synthèse restituent enfin à l'équipe suivante les cibles ouvertes, les scores hors seuil et les surveillances dues. Les dossiers de rééducation, de diététique, du service social et de psychologie obéissent aux mêmes règles, avec des habilitations propres à chaque profession : un bilan psychologique ne se partage pas comme une courbe de température.
+
+**Scénario fictif.** Au Centre hospitalier des Alizés (CHA), la nouvelle version du dossier de soins impose une liste de cibles jugée trop longue en médecine polyvalente ; les infirmiers de jour prennent l'habitude de saisir leurs transmissions dans le champ libre « divers ». La vue de synthèse consultée la nuit n'affiche que les cibles ouvertes : la transmission signalant qu'une patiente âgée s'est levée seule deux fois dans l'après-midi n'y figure pas, et la surveillance renforcée n'est pas reconduite. La patiente chute vers 3 heures, sans gravité. Un tiers des transmissions du service passait par ce champ. La correction associe une liste courte de cibles choisie avec les équipes, l'affichage du champ libre dans la synthèse jusqu'à sa suppression, un indicateur des transmissions hors cible et une recette rejouée avec une équipe de nuit.
+
+#### Des prescriptions au plan de soins
+
+La prescription médicamenteuse, dont le circuit est détaillé plus loin, s'appuie sur des logiciels d'aide à la prescription (LAP) pour lesquels la Haute Autorité de santé (HAS) a établi des référentiels de certification (article L161-38 du Code de la sécurité sociale ; portée et calendrier à vérifier avant tout achat). Le DPI porte aussi des prescriptions non médicamenteuses : examens de biologie et d'imagerie, dont la demande connectée transmet au plateau technique l'identité, le motif, les renseignements cliniques et l'urgence (voir {{ch:plateaux-techniques-urgences}}) ; soins infirmiers sur prescription, que le Code de la santé publique distingue du rôle propre de l'infirmier ; régimes ; rééducation ; surveillances à fréquence définie ; en psychiatrie, isolement et contention, traités plus loin. Toutes suivent le même cycle : prescrite, prise en compte, réalisée, arrêtée.
+
+Le plan de soins traduit ces prescriptions en tâches planifiées heure par heure, auxquelles s'ajoutent les soins relevant du rôle propre. Toute prescription nouvelle, modifiée ou arrêtée est signalée à l'infirmier responsable, qui la prend en compte de façon tracée après en avoir vérifié la cohérence ; l'écran montre ce qui a changé depuis son dernier passage, faute de quoi une modification de 14 heures reste invisible jusqu'au tour suivant. Chaque tâche est ensuite validée comme faite, reportée ou non faite, avec un motif, comme l'administration des médicaments. Au-delà de la journée, la planification couvre les rendez-vous, la programmation des examens et des interventions, et la date de sortie prévue, qui alimente la gestion des lits (voir {{ch:identite-admissions}}).
+
+#### Les dossiers de spécialité
+
+Certaines prises en charge appellent un dossier spécialisé, intégré au DPI ou fourni par une application dédiée qui doit alors s'y raccorder. Le dossier d'anesthésie documente la consultation et la visite pré-anesthésiques imposées par la réglementation, la surveillance per-opératoire, alimentée largement par les appareils, et la surveillance post-interventionnelle. Le dossier transfusionnel relie chaque produit sanguin au patient transfusé, avec le contrôle ultime prétransfusionnel au lit, la surveillance et les effets indésirables éventuels ; le devenir de chaque produit est retourné à l'établissement de transfusion sanguine, et ces données d'hémovigilance se conservent au moins trente ans selon le droit européen, bien au-delà du dossier médical (transposition à vérifier). Le dossier d'obstétrique suit la grossesse, l'accouchement, partogramme compris, et les suites de couches ; il ouvre au nouveau-né un dossier et une identité propres, liés à ceux de la mère. Les soins critiques et la capture des données des moniteurs sont traités au {{ch:plateaux-techniques-urgences}}, le dossier de santé mentale et ses actes juridiques dans la suite de ce chapitre. Pour chacun, la question décisive est la même : l'équipe qui prend le relais voit-elle, au bon niveau de détail, ce que le dossier spécialisé a enregistré ?
+
+#### Produire et partager les documents
+
+Les documents qui quittent l'unité (comptes rendus, lettres de liaison, ordonnances de sortie, certificats) naissent de modèles. Un bon modèle reprend l'identité, les traitements et les résultats utiles et laisse la place à la rédaction ; un modèle mal gouverné se multiplie, un par praticien puis par interne, et rend les documents incomparables. La validation engage l'auteur : le document signé n'est plus modifiable en place et toute correction produit une nouvelle version liée, selon les statuts présentés plus haut ; la signature électronique est traitée au {{ch:cryptographie}}.
+
+> **ATTENTION** — Un dossier plus volumineux n'est pas un dossier mieux tenu. Au copier-coller déjà évoqué s'ajoutent les comptes rendus générés à chaque passage et les documents importés en double : l'information utile se dilue et une erreur recopiée gagne l'autorité de la répétition. Limitez la reprise automatique aux rubriques qui s'y prêtent (antécédents, traitements), affichez l'origine et la date de tout texte repris, et auditez la lisibilité des dossiers autant que leur complétude.
+
+La diffusion suit la validation : envoi aux correspondants autorisés par messagerie sécurisée de santé (MSSanté), versement au DMP sous l'INS qualifiée, remise au patient. Les règles de ces échanges sont décrites au {{ch:interoperabilite}}. Côté DPI, rien ne part avant validation ; chaque envoi est tracé avec son destinataire et les accusés disponibles. En cas de correction, on vérifie la liste des destinataires avant de leur signaler la nouvelle version, en particulier si l'erreur portait sur l'identité ou l'adressage. L'équipe suit chaque mois la part des lettres de liaison remises au patient et transmises le jour de la sortie. Que ces composantes relèvent d'une seule application ou de plusieurs est un choix de conception, examiné ci-après.
 
 ### Familles applicatives et choix de conception
 
@@ -132,6 +182,8 @@ Une application clinique passe par la qualification du besoin, l'achat, le param
 
 ### Erreurs fréquentes
 
+- **Abandonner le dossier de soins au texte libre** — Laisser transmissions, évaluations et surveillances dans des champs libres que les vues de synthèse, les alertes et les indicateurs ignorent.
+- **Gonfler le dossier** — Multiplier modèles, documents générés et reprises automatiques jusqu'à noyer l'information utile sous les copies.
 - **Confondre prévu et réalisé** — Afficher une administration planifiée comme effectuée, ou un médicament dispensé comme administré.
 - **Laisser les alertes en l'état** — Activer toutes les alertes d'interaction par défaut et former les prescripteurs à les ignorer.
 - **Reconstituer les registres** — Tenir le registre d'isolement et de contention ou celui des soins sans consentement hors du dossier, par ressaisie.
@@ -141,6 +193,7 @@ Une application clinique passe par la qualification du besoin, l'achat, le param
 ### En résumé
 
 - Le DPI rend l'information disponible avec son auteur, sa date, sa provenance et son statut ; il ne se confond ni avec le dossier administratif ni avec le DMP.
+- Il réunit des composantes distinctes (dossier médical, dossier de soins, prescriptions, planification, dossiers de spécialité, documents produits), chacune avec ses auteurs et son exigence dominante : structuration, saisie au lit, synthèse, traçabilité ou diffusion.
 - Les écarts entre logiciel et pratique se qualifient avant d'être traités ; le développement spécifique reste le dernier recours.
 - En psychiatrie, le dossier porte des actes juridiques : échéances des soins sans consentement, notifications et registre d'isolement et de contention doivent être produits nativement.
 - Le circuit du médicament distingue prescrit, validé, dispensé, administré et refusé ; les prescriptions « si besoin » exigent condition, intervalle et dose maximale.
