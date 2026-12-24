@@ -1,6 +1,6 @@
 ## Conclusion
 
-Ce livre est parti d'une affirmation simple : un système d'information hospitalier n'est pas un catalogue de logiciels. C'est l'ensemble organisé des personnes, des règles, des données, des outils, des infrastructures et des décisions qui permet à un établissement de soigner, de coordonner, de rendre compte et de durer. Au fil des huit parties, nous avons suivi cette idée des parcours de soins jusqu'aux salles serveurs, de la gouvernance aux sauvegardes immuables, du dossier patient à la cellule de crise. Plutôt que de résumer chaque chapitre, cette conclusion retient quatre convictions qui traversent l'ensemble et qu'un directeur, un DSI, un RSSI, un DPO, un médecin DIM ou un chef de projet peut mettre en œuvre dès la semaine qui suit sa lecture.
+Ce livre est parti d'une affirmation simple : un système d'information hospitalier n'est pas un catalogue de logiciels. C'est l'ensemble organisé des personnes, des règles, des données, des outils, des infrastructures et des décisions qui permet à un établissement de soigner, de coordonner, de rendre compte et de durer. Au fil des huit parties, nous avons suivi cette idée des parcours de soins jusqu'aux salles serveurs, de la gouvernance aux sauvegardes immuables, du dossier patient à la cellule de crise. Plutôt que de résumer chaque chapitre, cette conclusion retient quatre convictions qui traversent l'ensemble et qu'un directeur, un DSI, un RSSI, un DPO, un médecin DIM ou un chef de projet peut mettre en œuvre dès la semaine qui suit sa lecture. Elle esquisse aussi l'hôpital vers lequel conduit la transformation numérique et rassemble, pour finir, les facteurs clés de succès en une grille unique.
 
 ### Tirer les leçons des erreurs des autres
 
@@ -54,6 +54,37 @@ La plupart des crises racontées dans ce livre ne résultent pas d'une menace in
 Ces fondamentaux ne sont pas seulement techniques. Le premier d'entre eux est méthodologique : partir du parcours et du travail réel, de l'infirmière de nuit qui cherche un traitement, du psychiatre qui prépare une audience devant le juge, de l'agent d'admission face à un patient sans papiers. Les critères de disponibilité, d'intégrité, de confidentialité et de preuve ne prennent leur sens qu'une fois traduits en conséquences pour ces personnes. L'incident compte moins que ses conséquences : une panne de dix minutes à trois heures du matin dans une unité d'hospitalisation calme n'a pas la même gravité qu'une panne de dix minutes en plein afflux aux urgences. Revenir aux fondamentaux, c'est aussi relire régulièrement les mesures d'hygiène informatique de l'ANSSI, dont une partie reste, des années après leur publication, incomplètement appliquée dans bien des établissements.
 
 > **ASTUCE** — Avant tout nouveau projet, posez trois questions : quel problème du travail réel résout-il, quel fondamental fragilise-t-il, et quelle preuve montrera dans un an qu'il a tenu sa promesse ? Un projet qui n'a pas de réponse à la troisième question n'est pas prêt.
+
+### Vers l'hôpital de demain : connecté, sobre et centré sur le patient
+
+Prédire l'hôpital de 2035 serait imprudent ; le {{ch:securite-a-travers-le-temps}} propose des scénarios prospectifs pour la sécurité, avec les précautions qui s'imposent. Trois tendances se dessinent néanmoins avec assez de netteté pour orienter les schémas directeurs dès aujourd'hui. L'hôpital sera plus connecté ; il devra être plus sobre ; il sera jugé sur sa capacité à mettre le patient au centre de l'information qui le concerne.
+
+**Un hôpital hyperconnecté.** Hors de ses murs, la télésurveillance, l'hospitalisation à domicile outillée et la téléexpertise prolongent la prise en charge jusqu'au domicile et au cabinet de ville. Dans ses murs, les équipements se localisent, les chambres s'instrumentent, les automates de pharmacie et la logistique se pilotent en temps réel, et la gestion des lits s'appuie sur des prévisions. La promesse est d'anticiper plutôt que de réagir. Sa condition est de traiter chaque connexion comme ce qu'elle est : une dépendance à inventorier, une surface d'attaque à cloisonner, un équipement dont il faut connaître la durée de support et, surtout, une organisation capable de traiter les alertes produites. Une alerte que personne ne lit est plus dangereuse que l'absence d'alerte, parce qu'elle rassure à tort (voir {{ch:infrastructures-dm}}). Plus l'hôpital est connecté, plus ses modes dégradés comptent : l'hyperconnexion ne garantit pas la disponibilité, elle multiplie les points de défaillance.
+
+**Un numérique sobre et durable.** Une nouvelle version du DPI qui oblige à remplacer tous les postes de soins a un coût environnemental, même si l'hôpital n'achète aucun serveur. Le numérique responsable en santé commence dès le cahier des charges : vérifier la compatibilité avec le parc existant, dimensionner au juste besoin, prévoir le réemploi et demander des engagements de maintenance. Il se poursuit dans l'exploitation : suivre la consommation des salles et des services externalisés, appliquer les durées de conservation, choisir des outils d'IA proportionnés à l'usage. La sobriété ne justifie ni de conserver un poste de soins devenu dangereux ni de supprimer une redondance indispensable à la continuité. Le {{ch:infrastructures-dm}} propose des indicateurs pour arbitrer ces choix.
+
+**Un SIH centré sur le patient.** Le patient peut consulter ses documents et l'historique des accès à son dossier médical partagé dans Mon espace santé, échanger avec ses soignants par messagerie sécurisée ou renseigner un questionnaire sur son expérience de soins. Organiser l'information autour de son parcours suppose d'associer des patients partenaires et la commission des usagers à la conception des services. Un bon test consiste à suivre une sortie avec un patient : retrouve-t-il sa lettre de liaison, sait-il qui joindre en cas de doute et peut-il prendre son prochain rendez-vous sans téléphone intelligent ? Les démarches en ligne doivent rester accessibles et avoir une alternative humaine. En santé mentale, la même exigence impose une vigilance particulière sur ce qui est partagé, avec qui et à quel moment.
+
+Ces trois tendances ne s'opposent pas aux fondamentaux qui précèdent ; elles les rendent plus nécessaires. Un hôpital plus connecté exige des identités plus fiables, un hôpital plus sobre un inventaire plus exact, un hôpital centré sur le patient des droits d'accès mieux maîtrisés et des échanges plus sûrs.
+
+### Synthèse des facteurs clés de succès
+
+Les chapitres de ce livre convergent vers un petit nombre de facteurs qui distinguent les SIH qui servent le soin de ceux qui le gênent. Ils se répartissent selon les trois axes de la gouvernance, de l'architecture et des usages ; chacun se vérifie par un signe observable, ce qui permet d'en faire la grille d'une revue annuelle du système d'information.
+
+| Axe | Facteur clé de succès | Signe qu'il est réuni | Pour approfondir |
+|---|---|---|---|
+| Gouvernance | Une direction qui décide et arbitre avec la communauté médicale et soignante | Relevé de décisions daté, sponsor présent aux étapes clés | {{ch:gouvernance-moa-moe}} |
+| Gouvernance | Un schéma directeur aligné sur le projet médical et sur la capacité réelle | Chaque projet rattaché à une orientation, portefeuille limité | {{ch:trajectoire-schema-directeur}} |
+| Gouvernance | Un coût complet et une valeur mesurés avant et après | Situation de référence, revue des bénéfices à un an | {{ch:financement-cout-complet}} |
+| Architecture | Des référentiels fiables : patients, structures, professionnels | Doublons suivis, INS qualifiée, comptes nominatifs | {{ch:identite-admissions}} |
+| Architecture | Des échanges normalisés et supervisés de bout en bout | Catalogue des flux, rejets traités dans le délai | {{ch:interoperabilite}} |
+| Architecture | Une infrastructure résiliente et un socle de sécurité éprouvé | Restauration chronométrée, exercice de crise annuel | {{ch:pca-pra}} |
+| Usages | Des outils conçus avec le travail réel et mesurés sur la charge | Temps de documentation suivi, irritants corrigés | {{ch:conduite-projet-adoption}} |
+| Usages | Des référents reconnus et un accompagnement de proximité | Référents de jour et de nuit, temps dédié | {{ch:conduite-projet-adoption}} |
+| Usages | Des données de qualité, réutilisées avec discernement | Fiches de données, comité d'entrepôt qui sait dire non | {{ch:donnees-pilotage}} |
+| Usages | Des modes dégradés appris et des patients informés | Exercice annuel par unité, droits des patients outillés | {{ch:incidents-crise}} |
+
+Aucun de ces facteurs ne s'achète. Tous se construisent, se mesurent et s'entretiennent, ce qui ramène à la dernière conviction de ce livre.
 
 ### Un SIH est une capacité collective
 

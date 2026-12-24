@@ -1,6 +1,6 @@
 ## Urgences, bloc opératoire, biologie et imagerie
 
-Les urgences, le bloc opératoire, la réanimation, le laboratoire et l'imagerie sont les secteurs où le temps compte le plus et où les flux informatiques sont les plus denses. Chacun dispose d'applications spécialisées, souvent reliées à des équipements biomédicaux, et échange en permanence avec le dossier patient. Une interface arrêtée, une file de messages bloquée ou une identité mal propagée s'y traduisent en minutes perdues ou en résultat attribué au mauvais patient. Ce chapitre prend ses exemples au CHA, établissement fictif de médecine, chirurgie et obstétrique ; un établissement exclusivement psychiatrique n'héberge en général ni bloc ni plateau lourd, mais il en consomme les résultats et en partage les règles. Il décrit la chaîne commune à ces secteurs, leurs particularités, la gestion des corrections, la criticité et les modes dégradés.
+Les urgences, le bloc opératoire, la réanimation, le laboratoire et l'imagerie sont les secteurs où le temps compte le plus et où les flux informatiques sont les plus denses. Chacun dispose d'applications spécialisées, souvent reliées à des équipements biomédicaux, et échange en permanence avec le dossier patient. Une interface arrêtée, une file de messages bloquée ou une identité mal propagée s'y traduisent en minutes perdues ou en résultat attribué au mauvais patient. Ce chapitre prend ses exemples au CHA, établissement fictif de médecine, chirurgie et obstétrique ; un établissement exclusivement psychiatrique n'héberge en général ni bloc ni plateau lourd, mais il en consomme les résultats et en partage les règles. Il décrit la chaîne commune à ces secteurs et leurs particularités, y compris celles de l'anatomie et de la cytologie pathologiques, moins visibles mais tout aussi dépendantes de la traçabilité, puis la gestion des corrections, la criticité et les modes dégradés.
 
 ### Une chaîne commune : demander, réaliser, valider, restituer
 
@@ -70,6 +70,39 @@ Un résultat critique, qui menace le pronostic vital à court terme, ne peut pas
 
 Les examens de biologie médicale délocalisés, réalisés hors du laboratoire avec des analyseurs installés dans les services (gaz du sang, glycémie capillaire), restent sous la responsabilité du laboratoire. Ils exigent l'identification de l'opérateur et du patient sur l'appareil, la connexion de celui-ci au SGL et un contrôle qualité tracé ; un analyseur non connecté produit des résultats sur papier qui échappent au dossier et à l'accréditation.
 
+### L'anatomie et la cytologie pathologiques
+
+#### Une spécialité distincte, une chaîne longue
+
+L'anatomie et la cytologie pathologiques (ACP) posent un diagnostic à partir de l'examen morphologique de tissus et de cellules : biopsies, pièces opératoires, frottis, liquides. Le compte rendu du pathologiste fonde souvent le diagnostic de cancer et le choix du traitement. Voisine du laboratoire, cette spécialité médicale ne relève pas, en règle générale, du régime de la biologie médicale issu de la réforme de 2010, ni donc de l'accréditation obligatoire selon la norme ISO 15189 (périmètre à vérifier, notamment pour les analyses moléculaires) ; nombre de structures s'engagent néanmoins dans une démarche qualité, voire une accréditation volontaire. Elle dispose en général de son propre système de gestion, distinct du SGL, car ses objets et ses délais diffèrent : un cas compte parfois plusieurs prélèvements, chacun plusieurs blocs, chaque bloc plusieurs lames, et le rendu prend des jours plutôt que des heures.
+
+Le système doit conserver les liens entre la demande clinique, le numéro d'examen attribué à réception et chaque objet produit. Si deux flacons donnent lieu à cinq blocs et à douze lames, le pathologiste doit pouvoir remonter de n'importe quelle lame au prélèvement d'origine. Le dossier conserve les horodatages pertinents et rattache les avis extérieurs ou les résultats complémentaires au bon examen. Le pathologiste valide et signe le compte rendu ; tout complément ultérieur crée une version liée. Pour un examen extemporané, le résultat communiqué au bloc pendant l'intervention est tracé avec l'heure et le destinataire. Une discordance avec le compte rendu définitif se signale comme une correction, selon les règles exposées plus loin.
+
+| Étape | Donnée tracée | Risque | Contrôle |
+|---|---|---|---|
+| Demande et prélèvement | Identité, renseignements cliniques, heures d'exérèse et de fixation | Flacon non identifié, contexte absent | Demande connectée, étiquette éditée au bloc |
+| Réception | Numéro d'examen, flacons reçus | Flacon manquant ou rattaché au mauvais cas | Rapprochement demande-flacons |
+| Macroscopie | Description, cassettes | Fragment égaré, cassette mal numérotée | Cassettes imprimées par le système |
+| Inclusion, coupe, coloration | Blocs, lames, techniques | Inversion de blocs ou de lames | Lecture du code à chaque poste |
+| Lecture et compte rendu | Diagnostic, version, signataire | Mauvais patient, addendum non vu | Validation, notification des compléments |
+| Archivage et prêt | Emplacement des blocs et lames | Bloc introuvable pour une analyse ultérieure | Inventaire, registre des prêts |
+
+La traçabilité repose sur un identifiant imprimé, en code-barres ou en code matriciel, lu à chaque étape du flacon à la lame. Une erreur de transcription peut inverser deux dossiers : un patient risque d'être traité à tort, l'autre privé du traitement dont il a besoin. La gestion de l'archive physique prolonge cette traçabilité : emplacement de chaque bloc et de chaque lame, prêts, retours et durée de conservation validée avec les responsables du service.
+
+#### Pathologie numérique et télépathologie
+
+La pathologie numérique permet de lire des lames numérisées sur des stations dédiées. Les volumes changent d'échelle : à raison de 60 000 lames par an et d'un gigaoctet par lame, l'archive croît de 60 téraoctets par an avant réplication et sauvegarde (hypothèses à recaler sur les données locales). La norme DICOM (*Digital Imaging and Communications in Medicine*), présentée plus loin avec l'imagerie, couvre ces images de lames entières (*whole slide imaging*, WSI), mais les formats propres aux scanners de lames restent courants : l'export en DICOM se vérifie à l'achat. La durée de conservation des images se décide avec les pathologistes, le département d'information médicale (DIM) et l'archiviste, sans la déduire automatiquement de celle des lames (voir {{ch:archivage}}).
+
+La numérisation ouvre la télépathologie. Un pathologiste peut par exemple demander à distance un second avis à un spécialiste d'une tumeur rare : c'est une téléexpertise (voir {{ch:ia-innovation}}). En territoire insulaire, le délai de réponse attendu tient compte du décalage horaire avec l'expert. Un visualiseur qui ne transmet que les zones consultées limite le volume à transférer.
+
+#### Cancérologie, délais et mode dégradé
+
+En cancérologie, l'Institut national du cancer (INCa) et les sociétés savantes définissent des données minimales par localisation tumorale. Un compte rendu structuré facilite la préparation de la réunion de concertation pluridisciplinaire (RCP), qui propose une stratégie de traitement. Le thésaurus de l'ADICAP, utilisé historiquement en France, décrit notamment le mode de prélèvement, la technique, l'organe et la lésion. Pour alimenter le dossier communicant de cancérologie (DCC), l'équipe vérifie les codes attendus, la version du modèle de compte rendu et les règles de partage avec le DMP (voir {{ch:interoperabilite}}). La réutilisation pour la recherche suit ses propres formalités ({{ch:donnees-pilotage}}).
+
+Le délai de rendu, de la réception à la signature, est l'indicateur que suivent d'abord cliniciens et patients ; il se mesure par type d'examen et se décompose par étape pour situer les goulets. En cas de panne, le mode dégradé repose sur un registre papier, des étiquettes prénumérotées, la transmission téléphonique des extemporanés et des résultats urgents, puis une double vérification à la ressaisie.
+
+> **ATTENTION** — Une panne du serveur de lames numérisées ne doit pas suspendre les diagnostics. Même après le passage au numérique, conservez des microscopes en état, des pathologistes entraînés à la lecture sur verre et un classement des lames retrouvable sans le logiciel.
+
 ### L'imagerie médicale
 
 #### RIS, PACS et DICOM
@@ -114,6 +147,7 @@ Tous les plateaux techniques ne tolèrent pas la même durée d'interruption, et
 | Bloc | Planning, traçabilité, anesthésie | Quelques heures | Feuilles d'anesthésie papier |
 | Réanimation | Moniteurs, passerelle, DPI | Très faible | Surveillance au moniteur, papier |
 | Laboratoire | SGL, middleware, étiquettes | Moins d'une heure | Bons papier, résultats téléphonés |
+| Anatomie pathologique | Système de gestion, étiquetage, serveur de lames | Quelques heures | Registre papier, étiquettes prénumérotées, extemporanés téléphonés |
 | Imagerie | RIS, PACS, worklist | Quelques heures | Saisie console, lecture en salle |
 
 Le mode dégradé ne se limite pas à la période de panne. Le retour à la normale impose de ressaisir ou de rapprocher ce qui a été produit sur papier, de rejouer les files de messages dans l'ordre et de contrôler les doublons créés pendant l'incident ; cette phase dure souvent plus longtemps que la panne elle-même.
@@ -133,6 +167,7 @@ Le mode dégradé ne se limite pas à la période de panne. Le retour à la norm
 - **Ignorer les horloges** — Accepter des équipements et serveurs non synchronisés, qui rendent les horodatages contradictoires.
 - **Oublier les appareils déconnectés** — Laisser des analyseurs ou des modalités hors du SI, dont les résultats échappent au dossier.
 - **Confondre interface active et flux réel** — Superviser l'état du service sans contrôler que les messages circulent effectivement.
+- **Assimiler l'anatomie pathologique à la biologie** — Lui appliquer les outils et les contrôles du laboratoire, sans traçabilité du flacon à la lame ni suivi des blocs archivés.
 
 ### Liste de contrôle
 
@@ -140,6 +175,7 @@ Le mode dégradé ne se limite pas à la période de panne. Le retour à la norm
 - [ ] Les identités des plateaux techniques proviennent du référentiel, sans saisie locale.
 - [ ] Les messages de correction et d'annulation sont testés et visibles dans le DPI.
 - [ ] Les résultats critiques font l'objet d'une communication directe tracée.
+- [ ] En anatomie pathologique, flacons, cassettes et lames portent un code lu à chaque étape, et l'emplacement des blocs archivés est connu.
 - [ ] Les files du moteur d'interfaces sont supervisées avec des seuils d'alerte.
 - [ ] Chaque secteur dispose d'un mode dégradé testé et d'une procédure de reprise.
 
@@ -150,6 +186,7 @@ Le mode dégradé ne se limite pas à la période de panne. Le retour à la norm
 - Le bloc trace la check-list, les implants par leur identifiant unique et le lien avec la stérilisation.
 - Les données des moniteurs sont validées par un soignant avant de devenir des données cliniques.
 - Le laboratoire distingue validation analytique et biologique, téléphone les résultats critiques et garde la biologie délocalisée sous son contrôle.
+- L'anatomie et la cytologie pathologiques, spécialité distincte de la biologie, tracent chaque cas du flacon à la lame, conservent blocs et lames et structurent les comptes rendus de cancérologie ; leur numérisation impose de dimensionner le stockage.
 - En imagerie, la liste de travail évite la ressaisie d'identité ; les modalités anciennes exigent segmentation et télémaintenance tracée.
 - Une correction de résultat doit être visible, versionnée et notifiée.
 - La criticité, les modes dégradés et la reprise se définissent secteur par secteur avec les équipes.

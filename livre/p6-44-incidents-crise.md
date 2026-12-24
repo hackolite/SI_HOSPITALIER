@@ -1,6 +1,6 @@
 ## Gérer un incident et une crise cyber
 
-Un établissement de santé traite des incidents de sécurité chaque semaine, le plus souvent sans bruit : un poste infecté isolé par l'EDR, un compte usurpé après un hameçonnage, un faux courriel de fournisseur. Quelques-uns basculent en crise, lorsque l'incident menace la continuité des soins, la confiance des patients ou la responsabilité de l'établissement. Les cyberattaques qui ont frappé des hôpitaux français depuis 2021, à Dax, Villefranche-sur-Saône, Corbeil-Essonnes, Versailles, Armentières ou Cannes, ont rappelé ce que signifie une crise cyber à l'hôpital : des jours ou des semaines de fonctionnement dégradé, une activité réorganisée, puis de longs mois de reconstruction. Ce chapitre suit l'incident de sa détection à son retour d'expérience : typologie et qualification, réponse technique, premières heures d'un rançongiciel, cellule de crise et plans sanitaires, signalements, communication, reprise et exercices. Il se termine par un scénario fictif déroulé heure par heure au Centre hospitalier des Alizés, avec ses effets sur le site de Mangot-Vulcin.
+Un établissement de santé traite des incidents de sécurité chaque semaine, le plus souvent sans bruit : un poste infecté isolé par l'EDR, un compte usurpé après un hameçonnage, un faux courriel de fournisseur. Quelques-uns basculent en crise, lorsque l'incident menace la continuité des soins, la confiance des patients ou la responsabilité de l'établissement. Les cyberattaques qui ont frappé des hôpitaux français depuis 2021, à Dax, Villefranche-sur-Saône, Corbeil-Essonnes, Versailles, Armentières ou Cannes, ont rappelé ce que signifie une crise cyber à l'hôpital : des jours ou des semaines de fonctionnement dégradé, une activité réorganisée, puis de longs mois de reconstruction. Ce chapitre suit l'incident de sa détection à son retour d'expérience : typologie et qualification, réponse technique, premières heures d'un rançongiciel, cellule de crise et plans sanitaires, signalements, communication, reprise et exercices, puis préparation des soignants par la sensibilisation et l'entraînement au mode dégradé. Il se termine par un scénario fictif déroulé heure par heure au Centre hospitalier des Alizés, avec ses effets sur le site de Mangot-Vulcin.
 
 ### Typologie : du signal faible à la crise
 
@@ -9,6 +9,7 @@ Le vocabulaire commande l'escalade. Un événement de sécurité est une observa
 | Type | Exemple hospitalier | Atteinte | Premier réflexe |
 |---|---|---|---|
 | Rançongiciel | Serveurs et annuaire chiffrés | Disponibilité, confidentialité | Isoler, déclencher la crise |
+| Suspicion d'intrusion persistante | Accès inexpliqués et répétés à des dossiers de recherche | Confidentialité, intégrité | Alerter le RSSI, préserver les traces |
 | Compte compromis | Messagerie d'un cadre qui hameçonne | Confidentialité, intégrité | Réinitialiser, révoquer les sessions |
 | Fraude au virement | Faux changement de RIB d'un fournisseur | Intégrité | Bloquer le paiement |
 | Violation de données | Export de dossiers mal adressé | Confidentialité | Qualifier le risque pour les personnes |
@@ -30,6 +31,12 @@ La panne non malveillante a sa place dans cette liste. En juillet 2024, la mise 
 Dans le doute, on monte d'un niveau : une cellule réunie à tort et dissoute deux heures plus tard coûte infiniment moins qu'une crise reconnue trop tard.
 
 ### Détecter et qualifier
+
+#### Quand les soins continuent malgré l'intrusion
+
+Un rançongiciel se manifeste souvent par une interruption brutale. Une menace persistante avancée (APT, *Advanced Persistent Threat*) désigne, elle, un adversaire organisé qui poursuit un objectif dans la durée. Un établissement qui mène des recherches cliniques ou conserve des dossiers sensibles peut subir un vol d'informations sans que le DPI cesse de fonctionner. Une restauration réussie ne répond alors pas à la question principale : quelles données ont été exposées, pendant combien de temps et pour quelles personnes ?
+
+**Scénario fictif.** Au CHA, une équipe de recherche remarque des consultations de dossiers après la fin d'une étude. L'explication peut être une habilitation non retirée, une erreur d'affectation des traces ou une intrusion. Le RSSI fait conserver les journaux et rapproche les dates d'accès des autorisations accordées. Le responsable de l'étude confirme le périmètre légitime ; le DPO aide à évaluer les conséquences pour les personnes et les obligations de notification. La direction mobilise, si nécessaire, le CERT Santé. Elle n'attend pas de connaître l'identité de l'auteur pour protéger les patients et ne conclut pas à une APT sur ce seul indice.
 
 #### D'où viennent les alertes
 
@@ -207,6 +214,27 @@ Une crise se gère comme on s'y est entraîné. Les guides de l'ANSSI consacrés
 
 Un exercice réussi révèle des faiblesses : numéro erroné, procédure introuvable, sauvegarde qui ne restaure pas. Associez-y la direction de garde, la communication, les soignants et, au moins une fois, l'ARS et le SAMU.
 
+### Préparer les soignants : sensibiliser et entraîner
+
+Les soignants sont à la fois les utilisateurs les plus exposés et la première ligne de détection. Ils ouvrent des centaines de messages, partagent des postes, reçoivent des appels de prétendus techniciens, branchent une clé pour récupérer un document ; ce sont aussi eux qui remarquent qu'un écran se comporte étrangement à trois heures du matin, et eux qui soigneront sur papier si le système s'arrête. Une campagne annuelle de diapositives ne les prépare à rien. La sensibilisation utile est un programme continu, centré sur quelques gestes, adapté aux horaires et aux contraintes du soin, et mesuré.
+
+Le contenu tient en peu de messages, ceux de l'affiche de l'{{ch:affiche-bonnes-pratiques}} : signaler sans délai à un numéro unique joignable jour et nuit, verrouiller sa session et ne jamais prêter ses moyens d'authentification, se méfier de toute demande d'identifiants ou de paiement, n'utiliser que les messageries et services autorisés pour les données de patients, savoir où se trouve la procédure dégradée de son unité. La forme compte davantage que l'exhaustivité : séquences de dix minutes pendant les relèves ou les réunions de service, module court intégré à l'accueil des nouveaux arrivants, rappel à chaque changement de semestre des internes, sessions organisées sur les horaires des équipes de nuit, exemples tirés de la vie de l'établissement plutôt que de la presse.
+
+| Public | Message prioritaire | Format | Fréquence | Indicateur |
+|---|---|---|---|---|
+| Tous les agents | Signaler, verrouiller, se méfier des demandes d'identifiants | Module court, affiche, hameçonnage simulé | Annuelle, campagnes ponctuelles | Taux et délai de signalement |
+| Nouveaux arrivants, internes, intérimaires | Compte nominatif, accès au dossier, procédure dégradée de l'unité | Séquence d'accueil de quinze minutes | À l'arrivée | Part formée la première semaine |
+| Équipes de soins, jour et nuit | Gestes du mode dégradé, kit papier, réconciliation | Exercice dans l'unité | Annuelle par unité | Part des unités exercées |
+| Cadres et médecins responsables | Décision de passer au papier, escalade, information des équipes | Exercice sur table | Annuelle | Délai de décision en exercice |
+| Secrétariats, admissions, finances | Fraude au faux fournisseur ou au virement, demandes de dossiers | Cas pratiques | Annuelle | Tentatives signalées |
+| Direction de garde | Premières décisions d'une crise cyber | Exercice de crise | Annuelle | Actions du retour d'expérience |
+
+L'hameçonnage simulé est utile à deux conditions. Il est annoncé aux instances et aux agents dans son principe, sans en dévoiler le calendrier ; et il mesure d'abord le signalement, pas seulement le clic. Un établissement où beaucoup cliquent mais où quelques agents signalent dans les cinq minutes détecte l'attaque réelle plus tôt qu'un établissement où personne ne clique ni ne signale. La culture juste s'applique ici comme au retour d'expérience : l'agent qui a cliqué puis signalé aussitôt est remercié, jamais exposé ; la peur produit le silence, qui laisse à l'attaquant les heures dont il a besoin.
+
+Le mode dégradé, enfin, s'apprend par la pratique. Pour un premier exercice d'une heure, l'équipe de nuit peut suivre un patient fictif de l'admission au retour du système : retrouver le kit papier, attribuer une identité provisoire, tracer prescription et administration, transmettre un résultat puis rapprocher les documents avant la ressaisie. Les écarts observés déterminent les points à rejouer. Le contenu de ces procédures est décrit au {{ch:pca-pra}}, et l'annexe consacrée à la cellule de crise propose une liste de contrôle de préparation unité par unité ({{ch:cellule-de-crise}}).
+
+**Scénario fictif.** Lors de sa première campagne d'hameçonnage simulé, le CHA mesure 14 % de clics et 4 % de signalements, le premier arrivant au bout de quarante minutes. Plutôt que de multiplier les campagnes, l'établissement ajoute un bouton de signalement dans la messagerie, intègre une séquence de dix minutes à l'accueil des internes et des intérimaires, et diffuse chaque mois un exemple réel, anonymisé, de message frauduleux reçu par l'établissement. Un an plus tard, le taux de clics a peu baissé, autour de 9 %, mais près d'un tiers des destinataires signalent et le premier signalement arrive en moins de cinq minutes. C'est ce délai que l'équipe de sécurité suit désormais, car c'est lui qui conditionne l'isolement d'une boîte compromise avant qu'elle ne serve de relais.
+
 ### Scénario fictif : une nuit de septembre au CHA
 
 #### La chronologie
@@ -252,6 +280,7 @@ Le retour d'expérience pointe d'abord l'alerte du samedi soir : un analyste san
 - **Restaurer trop vite** — Sans éradication, la porte dérobée revient avec les données.
 - **Oublier les délais** — CNIL, plainte et assureur ont leurs horloges, week-end compris.
 - **Épuiser l'équipe** — Sans relèves, les erreurs graves surviennent au quatrième jour.
+- **Sensibiliser par la peur** — Exposer les agents piégés par un hameçonnage simulé décourage le signalement, qui est pourtant le premier détecteur de l'établissement.
 - **Bâcler le retour d'expérience** — Les mêmes failles serviront au prochain attaquant.
 
 Pour vérifier que l'établissement est prêt avant la prochaine nuit difficile :
@@ -263,6 +292,7 @@ Pour vérifier que l'établissement est prêt avant la prochaine nuit difficile 
 - [ ] Canal de communication de secours indépendant de l'annuaire
 - [ ] Kit de crise dans deux lieux, modèles de signalement prêts
 - [ ] Procédures dégradées imprimées dans chaque unité
+- [ ] Programme de sensibilisation ciblé par public, accueil des nouveaux arrivants compris, et taux de signalement suivi
 - [ ] Dépendances entre sites du GHT recensées, solutions de secours prévues
 - [ ] Exercice de crise réalisé dans l'année
 
@@ -276,3 +306,4 @@ Pour vérifier que l'établissement est prêt avant la prochaine nuit difficile 
 - Signalements à l'ARS et au CERT Santé, à la CNIL, à l'ANSSI si l'établissement est régulé, plainte et assureur : chaque horloge court dès la prise de connaissance.
 - La communication passe par des canaux hors du SI compromis, dit ce qui est su et fixe le prochain point.
 - Reprise, retour d'expérience sans recherche de coupable et exercices réguliers transforment la crise en progrès.
+- La sensibilisation des soignants est un programme continu, court et ciblé, qui mesure d'abord le signalement ; le mode dégradé papier s'apprend par un exercice annuel dans chaque unité.

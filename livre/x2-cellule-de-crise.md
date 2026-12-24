@@ -1,6 +1,6 @@
 ## Cellule de crise : organisation et fiches réflexes
 
-Cette annexe fournit le matériel prêt à l'emploi d'une cellule de crise numérique : composition et rôles, salle et moyens de secours, tenue de la main courante, cinq fiches réflexes, modèles de messages et liste de contrôle de préparation. La démarche de réponse à incident est développée au {{ch:incidents-crise}} et la continuité des activités au {{ch:pca-pra}}. Les fiches sont volontairement courtes : elles servent dans les premières heures, quand personne n'a le temps de lire un plan de quarante pages. Elles s'adaptent à l'organisation locale, aux astreintes et aux dispositifs de gestion des situations sanitaires exceptionnelles de l'établissement.
+Cette annexe fournit le matériel prêt à l'emploi d'une cellule de crise numérique : composition et rôles, salle et moyens de secours, tenue de la main courante, cinq fiches réflexes, modèles de messages, liste de contrôle de préparation de la cellule et liste de contrôle du mode dégradé, unité par unité. La démarche de réponse à incident est développée au {{ch:incidents-crise}} et la continuité des activités au {{ch:pca-pra}}. Les fiches sont volontairement courtes : elles servent dans les premières heures, quand personne n'a le temps de lire un plan de quarante pages. Elles s'adaptent à l'organisation locale, aux astreintes et aux dispositifs de gestion des situations sanitaires exceptionnelles de l'établissement.
 
 > **ATTENTION** — Un plan de crise stocké uniquement sur l'intranet, la messagerie ou un partage réseau disparaît avec le SI qu'il est censé secourir. Conservez des exemplaires papier à jour dans la salle de crise, chez l'administrateur de garde et dans la mallette d'astreinte de la DSI.
 
@@ -185,3 +185,37 @@ La fin de crise est une décision du directeur de crise, consignée dans la main
 - [ ] Le contrat d'assurance et la procédure de plainte sont connus de la cellule.
 - [ ] Un exercice de crise a eu lieu dans les douze derniers mois et ses actions sont suivies.
 - [ ] Les procédures cycloniques numériques sont revues avant chaque saison, en juin.
+
+### Liste de contrôle du mode dégradé, unité par unité
+
+La liste précédente vérifie la préparation de la cellule de crise ; celle-ci vérifie celle des unités, là où le mode dégradé se joue. Le cadre de l'unité la renseigne chaque trimestre avec un référent, et les résultats remontent au comité de sécurité. Elle décline les principes du {{ch:pca-pra}} et complète la préparation des équipes décrite au {{ch:incidents-crise}}. Les durées et seuils indiqués sont des exemples, à aligner sur le plan de continuité de l'établissement.
+
+**Avant : le kit et les informations**
+
+- [ ] Le classeur du mode dégradé est à l'emplacement indiqué par l'affiche de l'unité et sa version date de moins d'un an.
+- [ ] Les formulaires préimprimés couvrent au moins soixante-douze heures : prescription, administration, transmissions, demandes d'examens, commandes à la pharmacie.
+- [ ] La plage d'identités provisoires réservée à l'unité est connue, non consommée, et la procédure de rapprochement y est jointe.
+- [ ] Une liste récente des patients présents, de leurs traitements en cours et de leurs allergies est disponible sur papier ou sur un poste de secours, à la fréquence fixée par le plan de continuité.
+- [ ] L'annuaire papier — garde, astreintes, pharmacie, laboratoire, imagerie, cellule de crise — a été vérifié au cours du trimestre.
+- [ ] Le poste de consultation et l'imprimante de secours ont été testés au cours du trimestre.
+
+**Pendant : décider et tracer**
+
+- [ ] Les seuils de passage au papier et la personne qui décide sont affichés, ainsi que le délai au-delà duquel la direction de garde est prévenue.
+- [ ] Le circuit des résultats critiques par téléphone est connu : qui appelle, qui reçoit, où l'appel est noté.
+- [ ] Chaque feuille porte l'identité vérifiée du patient, la date, l'heure et l'auteur de chaque acte ; les feuilles sont numérotées et conservées hors de portée des personnes non habilitées.
+- [ ] Dans les unités concernées, un échéancier papier suit les échéances juridiques des soins sans consentement et des mesures d'isolement et de contention.
+
+**Après : revenir sans erreur**
+
+- [ ] Le responsable annonce l'heure de retour au SI et désigne le support de référence pour éviter deux prescriptions ou deux administrations du même traitement.
+- [ ] L'ordre de ressaisie est fixé avec les soignants selon les urgences : traitements actifs et administrations déjà faites, résultats critiques, échéances juridiques, puis actes facturables.
+- [ ] La pharmacie relit les prescriptions ressaisies et la cellule d'identitovigilance contrôle les identités provisoires avant clôture.
+- [ ] Les pièces à conserver sont versées au dossier ; seules les copies dont la destruction est autorisée sont éliminées par la filière confidentielle.
+
+**S'entraîner**
+
+- [ ] L'unité a réalisé un exercice de mode dégradé dans les douze derniers mois, de nuit au moins une année sur deux.
+- [ ] Les nouveaux arrivants ont été informés de l'emplacement du kit et des seuils de déclenchement dès leur première semaine.
+
+Une case non cochée n'est pas une faute de l'unité mais une action à porter. Le comité de sécurité consolide les résultats par pôle et suit la part des unités prêtes, indicateur qui trouve sa place dans le tableau de bord de l'{{ch:tableau-de-bord-securite}}.

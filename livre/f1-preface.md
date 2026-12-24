@@ -18,7 +18,7 @@ L'intention, elle, n'a pas changé. Ce livre ne décrit pas un hôpital idéal ;
 
 ### À qui s'adresse ce livre
 
-L'ouvrage s'adresse d'abord à ceux qui font vivre le SIH au quotidien : directeurs des systèmes d'information (DSI) et leurs équipes, responsables de la sécurité des systèmes d'information (RSSI), délégués à la protection des données (DPO), chefs de projet applicatifs et d'infrastructure. Il s'adresse aussi à ceux qui en décident ou en dépendent : directeurs d'établissement et directeurs fonctionnels, présidents et membres de commission médicale d'établissement (CME), médecins responsables de l'information médicale (DIM), responsables qualité et gestion des risques, cadres de santé, ingénieurs biomédicaux. Il est enfin conçu comme un support de formation pour les étudiants de l'École des hautes études en santé publique (EHESP), des masters de systèmes d'information en santé et des écoles d'ingénieurs qui préparent aux métiers du numérique en santé.
+L'ouvrage s'adresse d'abord à ceux qui font vivre le SIH au quotidien : directeurs des systèmes d'information (DSI) et leurs équipes, responsables de la sécurité des systèmes d'information (RSSI), délégués à la protection des données (DPO), chefs de projet applicatifs et d'infrastructure. Il s'adresse aussi à ceux qui en décident ou en dépendent : directeurs d'établissement et directeurs fonctionnels, présidents et membres de commission médicale d'établissement (CME), médecins et équipes soignantes, professionnels du département d'information médicale (DIM), responsables qualité et gestion des risques, cadres de santé, ingénieurs biomédicaux. Il est enfin conçu comme un support de formation pour les étudiants de l'École des hautes études en santé publique (EHESP), des masters de systèmes d'information en santé et des écoles d'ingénieurs qui préparent aux métiers du numérique en santé.
 
 Aucune compétence en programmation n'est requise. Les extraits de code, peu nombreux, illustrent un calcul ou un contrôle (indicateur, empreinte de sauvegarde, revue de droits) et peuvent être sautés sans perdre le fil. À l'inverse, aucune connaissance clinique n'est supposée : les notions de soin nécessaires sont expliquées à leur première apparition. Ce livre n'est ni un traité juridique, ni un manuel de soins, ni un comparatif de produits ; il ne nomme d'ailleurs aucun éditeur de logiciel hospitalier et ne cite que des standards et des outils ouverts.
 
@@ -34,12 +34,13 @@ La partie VII, « Économie, domaines connexes et territoire », chiffre la séc
 
 ### Parcours de lecture
 
-Le livre se lit dans l'ordre, mais il est conçu pour être consulté. Le tableau suivant propose six parcours, des chapitres indispensables à ceux qui éclairent les décisions.
+Le livre se lit dans l'ordre, mais il est conçu pour être consulté. Le tableau suivant propose sept parcours, des chapitres indispensables à ceux qui éclairent les décisions.
 
 | Profil | Lire en priorité | Approfondir ensuite |
 |---|---|---|
 | Directeur | {{ch:sih-fondamentaux}}, {{ch:gouvernance-moa-moe}}, {{ch:strategie-securite}}, {{ch:incidents-crise}} | {{ch:financement-cout-complet}}, {{ch:aspects-financiers-securite}}, {{ch:ght}} |
 | DSI | {{ch:cartographie-processus}}, {{ch:trajectoire-schema-directeur}}, {{ch:achats-exploitation}}, {{ch:pca-pra}} | {{ch:interoperabilite}}, {{ch:infrastructures-dm}}, {{ch:hebergement-hds-cloud}} |
+| Médecin ou soignant | {{ch:parcours-travail-reel}}, {{ch:dossier-patient-medicament}}, {{ch:plateaux-techniques-urgences}} | {{ch:conduite-projet-adoption}}, {{ch:ia-innovation}}, {{ch:incidents-crise}} |
 | RSSI | {{ch:dicp-risque}}, {{ch:rssi-organisation}}, {{ch:smsi}}, {{ch:appreciation-risques}} | Partie VI, {{ch:tableau-de-bord-securite}} |
 | Chef de projet | {{ch:parcours-travail-reel}}, {{ch:conduite-projet-adoption}}, {{ch:interoperabilite}} | {{ch:domaines-connexes}}, {{ch:cas-fil-rouge}} |
 | DIM et DPO | {{ch:identite-admissions}}, {{ch:donnees-pilotage}}, {{ch:cadre-juridique}} | {{ch:traces-journalisation}}, {{ch:archivage}}, {{ch:audits-conformite}} |
@@ -47,7 +48,31 @@ Le livre se lit dans l'ordre, mais il est conçu pour être consulté. Le tablea
 
 Le directeur cherche d'abord à comprendre ce qu'il gouverne et ce qu'il risque : la répartition des responsabilités, la stratégie de sécurité et ce qu'il aura à décider dans les premières heures d'une attaque, puis les ordres de grandeur financiers et les leviers d'une politique de groupement. Le DSI trouve dans la cartographie, la trajectoire et l'exploitation les outils de son pilotage courant, et dans le plan de continuité la discipline qui conditionne tous les autres projets. Le RSSI parcourt la partie VI comme un catalogue de projets structurés de la même façon, ce qui facilite la comparaison et la programmation pluriannuelle.
 
-Le chef de projet part du travail réel et finit par le cas fil rouge, qui applique toute la démarche à une situation unique. Le médecin DIM et le DPO partagent la responsabilité de la donnée, de l'identité jusqu'à la démonstration de la conformité. L'étudiant suit la partie I dans l'ordre, puis s'exerce sur les cas corrigés. Les responsables qualité trouveront leurs repères dans les chapitres sur la maturité ({{ch:modeles-maturite}}) et le système de management ({{ch:smsi}}) ; les ingénieurs biomédicaux dans ceux consacrés aux dispositifs médicaux connectés ({{ch:infrastructures-dm}}) et à la sécurisation du parc ({{ch:securisation-parc}}).
+Le médecin ou le soignant suit les informations d'un patient, de la prescription à la restitution des résultats, puis examine ce qui change en cas de panne. Le chef de projet part du travail réel et finit par le cas fil rouge, qui applique toute la démarche à une situation unique. Le médecin du DIM étudie la qualité et les usages de l'information médicale ; le DPO y apporte son regard sur les finalités et les droits des personnes. L'étudiant suit la partie I dans l'ordre, puis s'exerce sur les cas corrigés. Les responsables qualité trouveront leurs repères dans les chapitres sur la maturité ({{ch:modeles-maturite}}) et le système de management ({{ch:smsi}}) ; les ingénieurs biomédicaux dans ceux consacrés aux dispositifs médicaux connectés ({{ch:infrastructures-dm}}) et à la sécurisation du parc ({{ch:securisation-parc}}).
+
+### Lire par thèmes : gouvernance, architecture et usages
+
+Le lecteur qui aborde le SIH par ses grandes questions — comment il se gouverne, comment il est construit, à quoi et à qui il sert — peut aussi le parcourir par thèmes. Entre l'introduction historique et les perspectives, les quatorze thèmes du tableau forment un parcours de formation. La dernière ligne donne accès aux outils à utiliser en atelier.
+
+| Thème | Ce que le lecteur y trouve | Où le lire |
+|---|---|---|
+| Transformation et histoire du SIH | De la gestion administrative au dossier patient informatisé, jalons des politiques publiques | {{ch:introduction}}, {{ch:histoire-informatique-securite}} |
+| L'hôpital et son écosystème | Missions, criticité vitale, continuité 24 heures sur 24, diversité des métiers, acteurs et attentes | {{ch:sih-fondamentaux}}, {{ch:hopital-acteurs}}, {{ch:parcours-travail-reel}} |
+| Stratégie et schéma directeur | Alignement sur le projet médical, SDSI, budget, coût complet, retour sur investissement, financements nationaux | {{ch:modeles-maturite}}, {{ch:financement-cout-complet}}, {{ch:trajectoire-schema-directeur}} |
+| Gouvernance et organisation | Instances, CME et directoire, place du DSI, du RSSI, du DIM et du DPO, GHT et convergence | {{ch:gouvernance-moa-moe}}, {{ch:rssi-organisation}}, {{ch:mutualisation-veille}}, {{ch:ght}} |
+| Dossier patient et soins | Composantes du DPI, circuit du médicament, urgences, réanimation, bloc opératoire | {{ch:dossier-patient-medicament}}, {{ch:plateaux-techniques-urgences}} |
+| Systèmes médico-techniques | RIS et PACS, biologie, anatomopathologie, télémédecine, objets connectés | {{ch:plateaux-techniques-urgences}}, {{ch:infrastructures-dm}}, {{ch:ia-innovation}} |
+| Gestion administrative et facturation | Identitovigilance, mouvements, PMSI, CCAM, CIM-10, T2A, facturation | {{ch:identite-admissions}}, {{ch:activite-facturation-supports}} |
+| Fonctions support | Finances, achats, logistique, ressources humaines, gestion des temps, biomédical, bâtiment | {{ch:activite-facturation-supports}}, {{ch:infrastructures-dm}} |
+| Urbanisation et interopérabilité | HL7, FHIR, DICOM, IHE, moteur d'intégration, Mon espace santé, DMP, MSSanté | {{ch:cartographie-processus}}, {{ch:interoperabilite}} |
+| Infrastructures et disponibilité | Hébergement sur site, cloud et hybride, HDS, haute disponibilité, PCA et PRA | {{ch:architecture-technique-osi}}, {{ch:infrastructures-dm}}, {{ch:pca-pra}}, {{ch:hebergement-hds-cloud}} |
+| Données et intelligence artificielle | Entrepôts de données, informatique décisionnelle, recherche clinique, cas d'usage de l'IA | {{ch:donnees-pilotage}}, {{ch:ia-innovation}} |
+| Cybersécurité | Rançongiciels, menaces persistantes, identités et accès, sensibilisation des soignants, crise et mode dégradé | {{ch:dicp-risque}}, {{ch:iam}}, {{ch:incidents-crise}} et parties IV à VI |
+| Droit et conformité | RGPD et DPO, responsabilité médicale, dispositifs médicaux logiciels, hébergement | {{ch:ia-innovation}}, {{ch:cadre-juridique}}, {{ch:corpus-normatif}}, {{ch:textes-jurisprudences}} |
+| Conduite de projet | Appel d'offres, choix de l'éditeur, cycle en V et agilité, risques, recette et qualification des interfaces | {{ch:conduite-projet-adoption}}, {{ch:achats-exploitation}}, {{ch:interoperabilite}}, {{ch:domaines-connexes}} |
+| Changement et ergonomie | Formation, accompagnement de terrain, référents métiers, ergonomie, fatigue numérique | {{ch:parcours-travail-reel}}, {{ch:conduite-projet-adoption}} |
+| Perspectives | Hôpital de demain, numérique responsable, facteurs clés de succès | {{ch:infrastructures-dm}}, {{ch:securite-a-travers-le-temps}}, {{ch:conclusion}} |
+| Outils et références | Liste de contrôle du mode dégradé, matrice de risques, bibliographie et glossaire | {{ch:cellule-de-crise}}, {{ch:metriques-risques}}, {{ch:references}}, {{ch:lexique}} |
 
 ### Avertissement sur le cas d'étude
 

@@ -37,12 +37,12 @@ L'ordonnance n° 2017-27 du 12 janvier 2017 et le décret n° 2018-137 du 26 fé
 
 Le critère décisif est l'intervention d'un tiers. Un établissement qui conserve ses propres données dans ses propres salles n'est pas hébergeur au sens du CSP ; il le devient dès qu'il héberge pour le compte d'un autre producteur de données : clinique, EHPAD, centre de santé. Un éditeur qui fournit son logiciel en SaaS est hébergeur pour les activités qu'il réalise et doit s'appuyer sur des sous-traitants certifiés pour les autres. Un prestataire de télémaintenance n'est en général pas hébergeur, mais reste un sous-traitant au sens du RGPD.
 
-Dans la rédaction issue du décret de 2018, le CSP distingue six activités, usuellement numérotées de 1 à 6 dans l'ordre du tableau, et deux certificats : « hébergeur d'infrastructure physique » pour la première, « hébergeur infogéreur » pour les cinq autres. Le référentiel de 2024 a précisé plusieurs définitions ; numérotation et intitulés sont à vérifier dans la version en vigueur avant de les reprendre dans un marché.
+Le CSP distingue six activités d'hébergement numérique (article R1111-9). Elles se répartissent entre deux périmètres : « hébergeur d'infrastructure physique » pour les sites et les matériels, « hébergeur infogéreur » pour les quatre autres activités. Avant de rédiger un marché, on vérifie dans le référentiel en vigueur les intitulés exacts et, sur le certificat de chaque prestataire, les activités effectivement couvertes.
 
 | Activité (rédaction de 2018) | Exemple de prestation | Certificat |
 | --- | --- | --- |
 | Sites physiques | Salle en colocation, énergie, froid | Infrastructure physique |
-| Infrastructure matérielle | Serveurs et baies dédiés | Infogéreur |
+| Infrastructure matérielle | Serveurs et baies dédiés | Infrastructure physique |
 | Infrastructure virtuelle | Machines virtuelles (IaaS) | Infogéreur |
 | Plateforme applicative | Bases de données gérées (PaaS) | Infogéreur |
 | Administration et exploitation | DPI exploité en SaaS | Infogéreur |

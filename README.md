@@ -40,6 +40,30 @@ Le livre ne décrit pas le SI réel du CHMD : aucun audit ni inventaire interne 
 | Que mutualiser dans un GHT et que conserver sur chaque site ? | 28, 32, 35, 38, 47 | Répartition des responsabilités et solutions de repli locales |
 | Quels choix réexaminer à l'horizon 2030 ? | 49–51 | Feuille de route, indicateurs et scénarios prospectifs |
 
+### Parcours thématique : gouvernance, architecture et usages
+
+La [préface](livre/f1-preface.md) propose un second parcours de lecture, **Le système d'information hospitalier : gouvernance, architecture et usages**. Le tableau situe les quatorze thèmes dans les huit parties du livre. Dans le PDF, les renvois de la préface sont cliquables.
+
+| Thème du plan | Où le trouver |
+|---|---|
+| Transformation numérique de l'hôpital, brève histoire du SIH, objectifs et public | Préface, introduction, chapitre 2 |
+| Écosystème et missions de l'hôpital : criticité vitale, continuité 24 h/24, métiers, acteurs et attentes | Chapitres 1, 3 et 4 |
+| Stratégie numérique et schéma directeur : alignement sur le projet médical, SDSI, budget, coût complet, ROI, Ségur, CaRE | Chapitres 8, 9 et 10 |
+| Gouvernance et organisation de la DSI : DSI, RSSI, DIM et DPO dans l'organigramme, CME, directoire, GHT et convergence | Chapitres 7, 27, 28 et 47 |
+| Dossier patient informatisé : composantes, circuit du médicament, urgences, réanimation, bloc opératoire | Chapitres 14 et 15 |
+| Systèmes médico-techniques : RIS, PACS et partage d'images, biologie, anatomopathologie, télémédecine, IoMT | Chapitres 15, 18 et 20 |
+| Gestion administrative du patient et facturation : identitovigilance, mouvements, PMSI, CCAM, CIM-10, T2A | Chapitres 13 et 16 |
+| Fonctions support : ERP, GEF, achats, logistique, GRH, GTA, biomédical, GTB | Chapitres 16 et 18 |
+| Urbanisation et interopérabilité : HL7, FHIR, DICOM, IHE, EAI, Mon espace santé, DMP, MSSanté | Chapitres 5 et 17 |
+| Infrastructures, cloud et disponibilité : sur site, souveraineté, hybride, HDS, haute disponibilité, PCA, PRA | Chapitres 6, 18, 32, 34 et 41 |
+| Données, BI et IA : entrepôts, pilotage médico-économique, cas d'usage de l'IA, recherche clinique | Chapitres 19 et 20 |
+| Cybersécurité : rançongiciels, menaces persistantes, IAM, sensibilisation des soignants, crise et mode dégradé papier | Introduction, chapitres 2, 21, 33 et 44, et plus largement parties IV à VI |
+| Conformité juridique : RGPD et DPO, responsabilité médicale face au numérique et à l'IA, dispositifs médicaux logiciels | Chapitres 20, 22 et 23, annexe A |
+| Conduite de projet : appel d'offres, choix de l'éditeur, cycle en V et agilité, risques, recette, qualification des interfaces | Chapitres 11, 12, 17 et 46 |
+| Conduite du changement et ergonomie : formation, accompagnement de terrain, référents métiers, fatigue numérique | Chapitres 4 et 11 |
+| Conclusion : hôpital de demain, numérique responsable, facteurs clés de succès | Conclusion, chapitres 18 et 51 |
+| Annexes : glossaire, matrice de risques, liste de contrôle du mode dégradé, références et organismes | [Lexique](livre/y0-lexique.md), annexes [E](livre/x5-metriques-risques.md), [B](livre/x2-cellule-de-crise.md) et [H](livre/x8-references.md) |
+
 ## Guide terrain synthétique
 
 **Public** : chef de projet applicatif, Data ou IA, responsables métiers et partenaires du SI.
